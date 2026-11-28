@@ -1,0 +1,72 @@
+export type Lang = 'ar' | 'en';
+
+export type LocalizedText = {
+  ar: string;
+  en: string;
+};
+
+export type ServiceId = 'networking' | 'cctv' | 'hvac' | 'power';
+
+export type ShowcaseCategory = 'datacenter' | 'cabling' | 'power';
+
+export interface ServicePillar {
+  id: ServiceId;
+  badge: LocalizedText;
+  title: LocalizedText;
+  shortTitle: LocalizedText;
+  tagline: LocalizedText;
+  description: LocalizedText;
+  specs: LocalizedText[];
+  standards: string[];
+  deliverables: LocalizedText[];
+  metricLabel: LocalizedText;
+  metricValue: string;
+}
+
+export interface ShowcaseItem {
+  id: string;
+  category: ShowcaseCategory;
+  title: LocalizedText;
+  summary: LocalizedText;
+  date: LocalizedText;
+  location: LocalizedText;
+  image: string;
+  imageAlt: LocalizedText;
+  tags: LocalizedText[];
+  sourceUrl?: string;
+}
+
+export interface ClientItem {
+  id: string;
+  name: LocalizedText;
+  sector: LocalizedText;
+  logo: string;
+}
+
+export interface EquipmentItem {
+  id: string;
+  name: string;
+  role: LocalizedText;
+  description: LocalizedText;
+  image: string;
+}
+
+export interface BranchInfo {
+  label: LocalizedText;
+  address: LocalizedText;
+}
+
+export interface CompanyInfo {
+  name: LocalizedText;
+  shortName: LocalizedText;
+  tagline: LocalizedText;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappNumber: string;
+  email: string;
+  branches: BranchInfo[];
+  workingHours: LocalizedText;
+  facebookUrl: string;
+  instagramUrl: string;
+  websiteUrl: string;
+}

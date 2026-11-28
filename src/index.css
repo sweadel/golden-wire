@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gw-gold: #C9A24D;
+    --gw-gold-bright: #D4AF37;
+    --gw-gold-deep: #967222;
+    --gw-obsidian: #0B1117;
+    --gw-obsidian-elevated: #121A24;
+    --gw-obsidian-card: #182230;
+    --gw-canvas: #F8F7F4;
+    --gw-surface: #FFFFFF;
+    --gw-surface-subtle: #F0EDE6;
+    --gw-border: rgba(11, 17, 23, 0.09);
+    --gw-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang="en"] {
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--gw-canvas);
+    color: var(--gw-obsidian);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.25;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gw-gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle engineering blueprint grid pattern for dark hero & CTA surfaces */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 162, 77, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 162, 77, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-gold-shimmer {
+  background: linear-gradient(135deg, #D4AF37 0%, #C9A24D 50%, #B38A35 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E8CA7A 0%, #D4AF37 50%, #C9A24D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
