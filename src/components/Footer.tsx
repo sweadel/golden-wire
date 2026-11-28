@@ -19,7 +19,7 @@ export function Footer({ lang, onSelectService }: FooterProps) {
           <div className="lg:col-span-4">
             <div className="inline-flex rounded-2xl bg-white p-2.5 ring-1 ring-[#C9A24D]/40 shadow-sm">
               <img
-                src="/assets/logo.png"
+                src={`${import.meta.env.BASE_URL}assets/logo.png`}
                 alt={COMPANY_INFO.name[lang]}
                 className="h-12 w-auto object-contain"
               />

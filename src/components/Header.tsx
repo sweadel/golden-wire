@@ -54,7 +54,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
         >
           <div className="flex items-center justify-center rounded-xl bg-white px-2.5 py-1.5 ring-1 ring-[#C9A24D]/40 shadow-sm transition-transform duration-200 group-hover:scale-[1.02]">
             <img
-              src="/assets/logo.png"
+              src={`${import.meta.env.BASE_URL}assets/logo.png`}
               alt={COMPANY_INFO.name[lang]}
               className="h-9 w-auto object-contain sm:h-10"
             />

@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   ClientItem,
   CompanyInfo,
   EquipmentItem,
@@ -7,6 +7,9 @@ import type {
   ShowcaseCategory,
   ShowcaseItem,
 } from '../types';
+
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 export const COMPANY_INFO: CompanyInfo = {
   name: {
@@ -289,7 +292,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'مشاريع السلك الذهبي', en: 'Golden Wire Field Project' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-01-micro-datacenter.jpg',
+    image: asset('assets/from-company/project-01-micro-datacenter.jpg'),
     imageAlt: {
       ar: 'تنفيذ وتشغيل وحدة مركز بيانات مصغر بشاشة تحكم',
       en: 'Turnkey Micro Data Center cabinet installation with integrated monitoring display',
@@ -313,7 +316,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'فريق السلك الذهبي', en: 'Golden Wire Engineering Team' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: '/assets/from-company/project-05-fr.jpg',
+    image: asset('assets/from-company/project-05-fr.jpg'),
     imageAlt: {
       ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية',
       en: 'Golden Wire engineer performing OM3/OM4 fiber optic patching inside a Data Center',
@@ -337,7 +340,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'مشاريع الشبكات المهيكلة', en: 'Structured Cabling' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: '/assets/from-company/project-13-oiuh.jpg',
+    image: asset('assets/from-company/project-13-oiuh.jpg'),
     imageAlt: {
       ar: 'تنسيق وتجميع كابلات الشبكة عالية الكثافة بدقة هندسية',
       en: 'High-density Cat6A/Cat7 structured cabling combed and dressed into patch panels',
@@ -361,7 +364,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'اختبارات الجودة الميدانية', en: 'Field QA Certification' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-14-ojihg.jpg',
+    image: asset('assets/from-company/project-14-ojihg.jpg'),
     imageAlt: {
       ar: 'فحص واعتماد نقاط الشبكة ميدانياً بجهاز Fluke Networks DSX-8000',
       en: 'Live field certification of structured cabling using Fluke Networks DSX-8000',
@@ -385,7 +388,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'مشاريع الطاقة والمولدات', en: 'Backup Power Projects' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-16-tumuy.jpg',
+    image: asset('assets/from-company/project-16-tumuy.jpg'),
     imageAlt: {
       ar: 'توريد وتركيب مولد كهربائي صناعي Cummins داخل غرفة مجهزة',
       en: 'Industrial Cummins backup power generator installation in dedicated room',
@@ -409,7 +412,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-18-yu.jpg',
+    image: asset('assets/from-company/project-18-yu.jpg'),
     imageAlt: {
       ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
       en: 'Main electrical distribution and control panel assembly with neat trunking',
@@ -433,7 +436,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'فريق السلك الذهبي', en: 'Field Engineering' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: '/assets/from-company/project-15-s.jpg',
+    image: asset('assets/from-company/project-15-s.jpg'),
     imageAlt: {
       ar: 'مهندس السلك الذهبي بالزي الرسمي أثناء تجهيز خزائن مركز البيانات',
       en: 'Certified Golden Wire engineer on-site commissioning a Data Center cabinet',
@@ -457,7 +460,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'طاقة مراكز البيانات', en: 'Data Center Power' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-12-nh.jpg',
+    image: asset('assets/from-company/project-12-nh.jpg'),
     imageAlt: {
       ar: 'تمديدات الطاقة الاحتياطية ووحدات التغذية الكهربائية خلف خزائن الخوادم',
       en: 'Redundant rack power distribution and UPS cabling inside a Data Center',
@@ -481,7 +484,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     },
     date: { ar: 'الكابلات المهيكلة', en: 'Structured Cabling' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: '/assets/from-company/project-02-micro-datacenter-4.jpg',
+    image: asset('assets/from-company/project-02-micro-datacenter-4.jpg'),
     imageAlt: {
       ar: 'تنظيم وتمديد كابلات الشبكة داخل خزانة مركز البيانات المصغر',
       en: 'Precision orange structured cabling harness inside Micro Data Center rack',
@@ -506,7 +509,7 @@ export const CERTIFIED_EQUIPMENT: EquipmentItem[] = [
       ar: 'نمتلك أحدث إصدار معاير لفحص واعتماد كابلات UTP و FTP والألياف الضوئية حتى Cat8 وإصدار تقارير قبول رسمية لكل نقطة.',
       en: 'Latest calibrated unit for certifying UTP, FTP, and Fiber links up to Cat8 with official per-port compliance reports.',
     },
-    image: '/assets/from-company/equipment-fluke-dsx8000.jpg',
+    image: asset('assets/from-company/equipment-fluke-dsx8000.jpg'),
   },
   {
     id: 'fujikura-fsm70r',
@@ -519,7 +522,7 @@ export const CERTIFIED_EQUIPMENT: EquipmentItem[] = [
       ar: 'جهاز لحام ألياف ضوئية صناعي عالي الدقة لضمان أقل فقد إشارة (Ultra-low Splice Loss) في شبكات الـ Backbone ومراكز البيانات.',
       en: 'Industrial-grade fusion splicer delivering ultra-low splice loss across enterprise fiber backbones and data centers.',
     },
-    image: '/assets/from-company/equipment-fujikura-fsm70r.jpg',
+    image: asset('assets/from-company/equipment-fujikura-fsm70r.jpg'),
   },
   {
     id: 'fitel-s178',
@@ -532,7 +535,7 @@ export const CERTIFIED_EQUIPMENT: EquipmentItem[] = [
       ar: 'أداء ميداني سريع وموثوق في لحام الألياف الضوئية للربط بين المباني والجامعات والمشاريع الكبرى.',
       en: 'Fast, field-proven core-alignment fusion splicer for multi-building campus and enterprise fiber deployments.',
     },
-    image: '/assets/from-company/equipment-fitel-s178.jpg',
+    image: asset('assets/from-company/equipment-fitel-s178.jpg'),
   },
 ];
 
@@ -541,55 +544,55 @@ export const REAL_CLIENTS: ClientItem[] = [
     id: 'client-jepco',
     name: { ar: 'شركة الكهرباء الأردنية', en: 'Jordanian Electric Power Co. (JEPCO)' },
     sector: { ar: 'الطاقة والمرافق', en: 'Energy & Utility' },
-    logo: '/assets/from-company/clients/client-6.jpg',
+    logo: asset('assets/from-company/clients/client-6.jpg'),
   },
   {
     id: 'client-miyahuna',
     name: { ar: 'شركة مياهنا', en: 'Miyahuna (Jordan Water Co.)' },
     sector: { ar: 'المياه والمرافق', en: 'Water Utility' },
-    logo: '/assets/from-company/clients/client-9.jpg',
+    logo: asset('assets/from-company/clients/client-9.jpg'),
   },
   {
     id: 'client-hakeem',
     name: { ar: 'حكيم — البرنامج الوطني لحوسبة القطاع الصحي', en: 'Hakeem — National E-Health Program' },
     sector: { ar: 'الصحة والتكنولوجيا الوطنية', en: 'National Healthcare IT' },
-    logo: '/assets/from-company/clients/client-8.png',
+    logo: asset('assets/from-company/clients/client-8.png'),
   },
   {
     id: 'client-court',
     name: { ar: 'المحكمة الدستورية', en: 'Constitutional Court of Jordan' },
     sector: { ar: 'القطاع القضائي والحكومي', en: 'Judiciary / Government' },
-    logo: '/assets/from-company/clients/client-7.jpg',
+    logo: asset('assets/from-company/clients/client-7.jpg'),
   },
   {
     id: 'client-jiacc',
     name: { ar: 'هيئة النزاهة ومكافحة الفساد', en: 'Integrity & Anti-Corruption Commission' },
     sector: { ar: 'مؤسسة حكومية', en: 'Government' },
-    logo: '/assets/from-company/clients/client-3.jpg',
+    logo: asset('assets/from-company/clients/client-3.jpg'),
   },
   {
     id: 'client-jcc',
     name: { ar: 'المؤسسة التعاونية الأردنية', en: 'Jordan Co-operative Corporation (JCC)' },
     sector: { ar: 'القطاع العام', en: 'Public Sector' },
-    logo: '/assets/from-company/clients/client-5.png',
+    logo: asset('assets/from-company/clients/client-5.png'),
   },
   {
     id: 'client-mutah',
     name: { ar: 'جامعة مؤتة', en: 'Mutah University' },
     sector: { ar: 'التعليم العالي', en: 'Higher Education' },
-    logo: '/assets/from-company/clients/client-4.png',
+    logo: asset('assets/from-company/clients/client-4.png'),
   },
   {
     id: 'client-zarqa',
     name: { ar: 'جامعة الزرقاء', en: 'Zarqa University' },
     sector: { ar: 'التعليم العالي', en: 'Higher Education' },
-    logo: '/assets/from-company/clients/client-1.jpg',
+    logo: asset('assets/from-company/clients/client-1.jpg'),
   },
   {
     id: 'client-adtech',
     name: { ar: 'أدتك (adtech)', en: 'adtech' },
     sector: { ar: 'التكنولوجيا والأعمال', en: 'Technology / Enterprise' },
-    logo: '/assets/from-company/clients/client-2.jpg',
+    logo: asset('assets/from-company/clients/client-2.jpg'),
   },
 ];
 
