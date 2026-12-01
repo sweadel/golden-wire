@@ -84,6 +84,24 @@ input[type="range"].gw-slider {
   accent-color: #D4AF37;
 }
 
+@keyframes gwKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: gwKenBurns 6.5s ease-out forwards;
+}
+
+.animate-ken-burns-paused {
+  animation: gwKenBurns 6.5s ease-out forwards;
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

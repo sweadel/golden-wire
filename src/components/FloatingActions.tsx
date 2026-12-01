@@ -1,19 +1,15 @@
-import { MessageCircle, Phone } from 'lucide-react';
-import type { Lang } from '../types';
+import { Mail, Phone } from 'lucide-react';
+import type { Lang, PageRoute } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
-import { UI_COPY } from '../data/translations';
 
 interface FloatingActionsProps {
   lang: Lang;
+  onNavigate: (route: PageRoute) => void;
 }
 
-export function FloatingActions({ lang }: FloatingActionsProps) {
-  const copy = UI_COPY[lang];
-  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-    lang === 'ar'
-      ? 'مرحباً فريق السلك الذهبي، أرغب بالاستفسار عن خدماتكم الهندسية.'
-      : 'Hello Golden Wire team, I would like to inquire about your engineering services.'
-  )}`;
+export function FloatingActions({ lang, onNavigate }: FloatingActionsProps) {
+  const emailLabel = lang === 'ar' ? 'طلب عرض سعر' : 'Email Quote';
+  const callLabel = lang === 'ar' ? 'اتصال مباشر' : 'Call Now';
 
   return (
     <div
@@ -23,24 +19,23 @@ export function FloatingActions({ lang }: FloatingActionsProps) {
       <a
         href={`tel:${COMPANY_INFO.phoneHref}`}
         className="group min-h-12 min-w-12 inline-flex items-center justify-center gap-2 rounded-full border border-[#C9A24D]/40 bg-[#0B1117]/95 px-3.5 text-white shadow-lg shadow-black/30 backdrop-blur-md transition-all hover:border-[#D4AF37] hover:bg-[#182230] active:scale-[0.96]"
-        aria-label={copy.floating.call}
-        title={copy.floating.call}
+        aria-label={callLabel}
+        title={callLabel}
       >
         <Phone className="h-5 w-5 text-[#E8CA7A]" aria-hidden="true" />
-        <span className="hidden text-xs font-bold sm:inline">{copy.floating.call}</span>
+        <span className="hidden text-xs font-bold sm:inline">{callLabel}</span>
       </a>
 
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group min-h-12 min-w-12 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[#072312] shadow-lg shadow-emerald-950/30 transition-all hover:brightness-105 active:scale-[0.96]"
-        aria-label={copy.floating.whatsapp}
-        title={copy.floating.whatsapp}
+      <button
+        type="button"
+        onClick={() => onNavigate('/contact')}
+        className="group min-h-12 min-w-12 inline-flex items-center justify-center gap-2 rounded-full bg-gold-shimmer px-4 text-[#0B1117] shadow-lg shadow-[#C9A24D]/30 transition-all hover:brightness-105 active:scale-[0.96]"
+        aria-label={emailLabel}
+        title={emailLabel}
       >
-        <MessageCircle className="h-5 w-5 fill-current" aria-hidden="true" />
-        <span className="hidden text-xs font-extrabold sm:inline">{copy.floating.whatsapp}</span>
-      </a>
+        <Mail className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden text-xs font-extrabold sm:inline">{emailLabel}</span>
+      </button>
     </div>
   );
 }

@@ -2,21 +2,20 @@ import { useState, useEffect } from 'react';
 import type { Lang, QuotePrefill, ServiceId } from './types';
 import { COMPANY_INFO } from './data/companyData';
 import { UI_COPY } from './data/translations';
+import { useHashRoute } from './hooks/useHashRoute';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { ServicesSection } from './components/ServicesSection';
-import { EstimatorsSection } from './components/EstimatorsSection';
-import { ShowcaseSection } from './components/ShowcaseSection';
-import { MethodologySection } from './components/MethodologySection';
-import { PackagesSection } from './components/PackagesSection';
-import { FaqSection } from './components/FaqSection';
-import { QuoteFormSection } from './components/QuoteFormSection';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { CompanyProfileModal } from './components/CompanyProfileModal';
+import { HomePage } from './pages/HomePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ProjectsPage } from './pages/ProjectsPage';
+import { ToolsPage } from './pages/ToolsPage';
+import { ContactPage } from './pages/ContactPage';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('ar');
+  const { route, navigate } = useHashRoute();
   const [activeService, setActiveService] = useState<ServiceId>('networking');
   const [quoteServices, setQuoteServices] = useState<ServiceId[]>(['networking']);
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
@@ -41,9 +40,14 @@ export function App() {
     );
   };
 
+  const handleSelectServiceAndGo = (id: ServiceId) => {
+    setActiveService(id);
+    navigate('/services');
+  };
+
   const handleRequestQuoteForService = (id: ServiceId) => {
     setQuoteServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
-    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/contact');
   };
 
   const handleApplySpecToQuote = (
@@ -61,12 +65,12 @@ export function App() {
       sourceLabel,
       timestamp: Date.now(),
     });
-    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/contact');
   };
 
   return (
     <>
-      <div className="no-print min-h-screen bg-[#F8F7F4] text-[#0B1117]">
+      <div className="no-print flex min-h-screen flex-col bg-[#F8F7F4] text-[#0B1117]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#0B1117] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#E8CA7A]"
@@ -76,50 +80,63 @@ export function App() {
 
         <Header
           lang={lang}
+          route={route}
+          onNavigate={navigate}
           onToggleLang={handleToggleLang}
           onOpenProfile={() => setProfileOpen(true)}
         />
 
-        <main id="main-content">
-          <Hero
-            lang={lang}
-            onSelectService={setActiveService}
-            onOpenProfile={() => setProfileOpen(true)}
-          />
-          <ServicesSection
-            lang={lang}
-            activeService={activeService}
-            onSelectService={setActiveService}
-            onRequestQuoteForService={handleRequestQuoteForService}
-          />
-          <EstimatorsSection
-            lang={lang}
-            onApplySpecToQuote={handleApplySpecToQuote}
-          />
-          <ShowcaseSection
-            lang={lang}
-            onRequestSimilarProject={handleApplySpecToQuote}
-          />
-          <MethodologySection lang={lang} />
-          <PackagesSection
-            lang={lang}
-            onSelectPackage={handleApplySpecToQuote}
-          />
-          <FaqSection lang={lang} />
-          <QuoteFormSection
-            lang={lang}
-            selectedServices={quoteServices}
-            onToggleService={handleToggleQuoteService}
-            prefill={quotePrefill}
-          />
+        <main id="main-content" className="flex-1">
+          {route === '/' && (
+            <HomePage
+              lang={lang}
+              onNavigate={navigate}
+              onSelectServiceAndGo={handleSelectServiceAndGo}
+              onOpenProfile={() => setProfileOpen(true)}
+            />
+          )}
+
+          {route === '/services' && (
+            <ServicesPage
+              lang={lang}
+              activeService={activeService}
+              onSelectService={setActiveService}
+              onRequestQuoteForService={handleRequestQuoteForService}
+            />
+          )}
+
+          {route === '/projects' && (
+            <ProjectsPage
+              lang={lang}
+              onRequestSimilarProject={handleApplySpecToQuote}
+            />
+          )}
+
+          {route === '/tools' && (
+            <ToolsPage
+              lang={lang}
+              onApplySpecToQuote={handleApplySpecToQuote}
+            />
+          )}
+
+          {route === '/contact' && (
+            <ContactPage
+              lang={lang}
+              selectedServices={quoteServices}
+              onToggleService={handleToggleQuoteService}
+              prefill={quotePrefill}
+              onOpenProfile={() => setProfileOpen(true)}
+            />
+          )}
         </main>
 
         <Footer
           lang={lang}
-          onSelectService={setActiveService}
+          onNavigate={navigate}
+          onSelectServiceAndGo={handleSelectServiceAndGo}
           onOpenProfile={() => setProfileOpen(true)}
         />
-        <FloatingActions lang={lang} />
+        <FloatingActions lang={lang} onNavigate={navigate} />
       </div>
 
       <CompanyProfileModal

@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import {
   Check,
-  MessageCircle,
+  Mail,
   Copy,
   CheckCircle2,
   AlertCircle,
@@ -9,6 +9,9 @@ import {
   MapPin,
   Layers,
   Sparkles,
+  Loader2,
+  Send,
+  ExternalLink,
 } from 'lucide-react';
 import type { Lang, QuotePrefill, ServiceId } from '../types';
 import {
@@ -36,12 +39,15 @@ export function QuoteFormSection({
   const [facilityId, setFacilityId] = useState<string>(FACILITY_TYPES[0].id);
   const [cityId, setCityId] = useState<string>(JORDAN_CITIES[0].id);
   const [name, setName] = useState('');
+  const [clientEmail, setClientEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendSuccess, setSendSuccess] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   useEffect(() => {
     if (!prefill) return;
@@ -70,40 +76,52 @@ export function QuoteFormSection({
 
     if (lang === 'ar') {
       return [
-        'مرحباً فريق السلك الذهبي لتجارة المعدات الإلكترونية،',
-        'أرغب بطلب عرض سعر هندسي بالتفاصيل التالية:',
+        'طلب عرض سعر هندسي جديد — السلك الذهبي لتجارة المعدات الإلكترونية',
         '',
         `الخدمات المطلوبة:\n${svcList || '—'}`,
         `نوع المنشأة: ${facilityLabel}`,
         `المدينة: ${cityLabel}`,
         name.trim() ? `الاسم: ${name.trim()}` : null,
+        clientEmail.trim() ? `البريد الإلكتروني: ${clientEmail.trim()}` : null,
         phone.trim() ? `رقم الهاتف: ${phone.trim()}` : null,
-        company.trim() ? `الشركة / المشروع: ${company.trim()}` : null,
-        notes.trim() ? `ملاحظات إضافية:\n${notes.trim()}` : null,
+        company.trim() ? `الشركة / المؤسسة: ${company.trim()}` : null,
+        notes.trim() ? `التفاصيل والملاحظات:\n${notes.trim()}` : null,
       ]
         .filter(Boolean)
         .join('\n');
     }
 
     return [
-      'Hello Golden Wire Electronic Equipment Trading team,',
-      'I would like to request an engineering quote with the following details:',
+      'New Engineering Quote Request — Golden Wire Electronic Equipment Trading',
       '',
       `Selected Services:\n${svcList || '—'}`,
       `Facility Type: ${facilityLabel}`,
       `City: ${cityLabel}`,
-      name.trim() ? `Name: ${name.trim()}` : null,
+      name.trim() ? `Client Name: ${name.trim()}` : null,
+      clientEmail.trim() ? `Client Email: ${clientEmail.trim()}` : null,
       phone.trim() ? `Phone: ${phone.trim()}` : null,
-      company.trim() ? `Company / Project: ${company.trim()}` : null,
-      notes.trim() ? `Additional Notes:\n${notes.trim()}` : null,
+      company.trim() ? `Company / Organization: ${company.trim()}` : null,
+      notes.trim() ? `Technical Notes:\n${notes.trim()}` : null,
     ]
       .filter(Boolean)
       .join('\n');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const mailtoHref = useMemo(() => {
+    const subject =
+      lang === 'ar'
+        ? `طلب عرض سعر هندسي — ${company.trim() || name.trim() || 'موقع السلك الذهبي'}`
+        : `Engineering Quote Request — ${company.trim() || name.trim() || 'Golden Wire Website'}`;
+    return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(buildSummaryText())}`;
+  }, [lang, company, name, clientEmail, phone, notes, facilityLabel, cityLabel, selectedServiceObjects]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSendSuccess(false);
+    setSendFailed(false);
 
     if (selectedServices.length === 0) {
       setError(copy.quote.errorServices);
@@ -113,18 +131,56 @@ export function QuoteFormSection({
       setError(copy.quote.errorName);
       return;
     }
+    if (!clientEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim())) {
+      setError(
+        lang === 'ar'
+          ? 'يرجى إدخال بريد إلكتروني صحيح للتواصل وإرسال عرض السعر.'
+          : 'Please enter a valid email address so we can reply with your quote.'
+      );
+      return;
+    }
     if (phone.replace(/\D/g, '').length < 8) {
       setError(copy.quote.errorPhone);
       return;
     }
 
-    const message = buildSummaryText();
-    const url = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-    setSubmitted(true);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setTimeout(() => setSubmitted(false), 5000);
+    setSending(true);
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${COMPANY_INFO.email}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Golden Wire Quote Request — ${company.trim() || name.trim()}`,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: clientEmail.trim(),
+            name: name.trim(),
+            email: clientEmail.trim(),
+            phone: phone.trim(),
+            company: company.trim() || '—',
+            facility_type: facilityLabel,
+            city: cityLabel,
+            services: selectedServiceObjects.map((s) => s.shortTitle.en).join(', '),
+            notes: notes.trim() || '—',
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      setSendSuccess(true);
+    } catch {
+      setSendFailed(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleCopy = async () => {
@@ -133,26 +189,29 @@ export function QuoteFormSection({
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard API may be unavailable in non-HTTPS contexts
+      // Clipboard API may be unavailable
     }
   };
 
   return (
     <section
       id="quote"
-      className="relative overflow-hidden bg-[#0B1117] py-16 text-white sm:py-24"
+      className="relative overflow-hidden bg-[#0B1117] py-16 text-white sm:py-20"
     >
       <div className="bg-blueprint-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/35 bg-[#C9A24D]/15 px-3.5 py-1 text-xs font-bold text-[#E8CA7A] sm:text-sm">
-            {copy.quote.eyebrow}
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{copy.quote.eyebrow}</span>
           </span>
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
             {copy.quote.title}
           </h2>
           <p className="mt-3 text-base text-slate-300 sm:text-lg">
-            {copy.quote.subtitle}
+            {lang === 'ar'
+              ? `حدد الخدمات المطلوبة ونوع المنشأة والمدينة لإرسال طلب عرض السعر مباشرة إلى البريد الرسمي للفريق الهندسي (${COMPANY_INFO.email}).`
+              : `Select your required divisions, facility type, and city to submit your engineering quote brief directly to our official email (${COMPANY_INFO.email}).`}
           </p>
         </div>
 
@@ -284,10 +343,34 @@ export function QuoteFormSection({
 
                 <div>
                   <label
+                    htmlFor="quote-email"
+                    className="block text-xs font-semibold text-slate-300 sm:text-sm"
+                  >
+                    {lang === 'ar' ? 'البريد الإلكتروني *' : 'Work Email *'}
+                  </label>
+                  <input
+                    id="quote-email"
+                    type="email"
+                    dir="ltr"
+                    required
+                    value={clientEmail}
+                    onChange={(e) => {
+                      setClientEmail(e.target.value);
+                      setError(null);
+                    }}
+                    placeholder="name@company.com"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D4AF37] focus:outline-none text-start"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
                     htmlFor="quote-phone"
                     className="block text-xs font-semibold text-slate-300 sm:text-sm"
                   >
-                    {copy.quote.phoneLabel}
+                    {lang === 'ar' ? 'رقم الهاتف *' : 'Phone Number *'}
                   </label>
                   <input
                     id="quote-phone"
@@ -303,23 +386,23 @@ export function QuoteFormSection({
                     className="mt-1.5 min-h-11 w-full rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D4AF37] focus:outline-none text-start"
                   />
                 </div>
-              </div>
 
-              <div className="mt-4">
-                <label
-                  htmlFor="quote-company"
-                  className="block text-xs font-semibold text-slate-300 sm:text-sm"
-                >
-                  {copy.quote.companyLabel}
-                </label>
-                <input
-                  id="quote-company"
-                  type="text"
-                  value={company}
-                  onChange={(e) => setCompany(e.target.value)}
-                  placeholder={copy.quote.companyPlaceholder}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D4AF37] focus:outline-none"
-                />
+                <div>
+                  <label
+                    htmlFor="quote-company"
+                    className="block text-xs font-semibold text-slate-300 sm:text-sm"
+                  >
+                    {copy.quote.companyLabel}
+                  </label>
+                  <input
+                    id="quote-company"
+                    type="text"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder={copy.quote.companyPlaceholder}
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-white/15 bg-[#0B1117] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#D4AF37] focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div className="mt-4">
@@ -350,13 +433,59 @@ export function QuoteFormSection({
               </div>
             )}
 
-            {submitted && (
+            {sendSuccess && (
               <div
                 role="status"
-                className="flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-200"
+                className="space-y-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3.5 text-sm text-emerald-200"
               >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
-                <span>{copy.quote.successToast}</span>
+                <div className="flex items-center gap-2 font-bold text-emerald-100">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <span>
+                    {lang === 'ar'
+                      ? `تم إرسال طلب عرض السعر بنجاح إلى ${COMPANY_INFO.email}`
+                      : `Your quote request was sent successfully to ${COMPANY_INFO.email}`}
+                  </span>
+                </div>
+                <p className="text-xs text-emerald-200/80">
+                  {lang === 'ar'
+                    ? 'ملاحظة: عند الإرسال لأول مرة عبر FormSubmit، يتطلب الأمر تأكيد رسالة التفعيل المرسلة إلى moh.jaraa@goldenwire.net لاستقبال الطلبات تلقائياً.'
+                    : 'Note: On first-time FormSubmit delivery, please confirm the activation email sent to moh.jaraa@goldenwire.net so all subsequent requests arrive automatically.'}
+                </p>
+              </div>
+            )}
+
+            {sendFailed && (
+              <div
+                role="alert"
+                className="space-y-3 rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-3.5 text-sm text-amber-100"
+              >
+                <div className="flex items-center gap-2 font-bold">
+                  <AlertCircle className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+                  <span>
+                    {lang === 'ar'
+                      ? 'تعذّر الإرسال المباشر حالياً — يمكنك الإرسال فوراً عبر تطبيق البريد أو نسخ الملخص.'
+                      : 'Direct email dispatch could not connect — send immediately via your email client or copy the brief.'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={mailtoHref}
+                    className="min-h-10 inline-flex items-center gap-1.5 rounded-lg bg-gold-shimmer px-3.5 py-2 text-xs font-extrabold text-[#0B1117]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {lang === 'ar' ? 'فتح تطبيق البريد (mailto)' : 'Open Email App (mailto)'}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="min-h-10 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white"
+                  >
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{copied ? copy.quote.copied : copy.quote.copySummary}</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -425,36 +554,56 @@ export function QuoteFormSection({
                   </div>
                 )}
 
-                {(name.trim() || phone.trim() || company.trim()) && (
-                  <div className="rounded-2xl bg-[#0B1117]/70 p-4 text-xs text-slate-300 space-y-1">
-                    {name.trim() && <div className="font-bold text-white">{name.trim()}</div>}
-                    {company.trim() && <div>{company.trim()}</div>}
-                    {phone.trim() && (
-                      <div dir="ltr" className="inline-block font-mono text-[#E8CA7A]">
-                        {phone.trim()}
-                      </div>
-                    )}
-                  </div>
-                )}
+                <div className="rounded-2xl border border-white/8 bg-[#0B1117]/50 p-3.5 text-xs text-slate-300">
+                  <span className="text-slate-400">
+                    {lang === 'ar' ? 'البريد المستلم:' : 'Recipient Email:'}{' '}
+                  </span>
+                  <span dir="ltr" className="font-mono font-bold text-[#E8CA7A]">
+                    {COMPANY_INFO.email}
+                  </span>
+                </div>
               </div>
 
               <div className="mt-6 space-y-3">
                 <button
                   type="submit"
-                  className="min-h-12 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-5 py-3.5 text-base font-bold text-[#0B1117] shadow-lg shadow-[#C9A24D]/25 transition-all hover:brightness-105 active:scale-[0.98]"
+                  disabled={sending}
+                  className="min-h-12 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-5 py-3.5 text-base font-bold text-[#0B1117] shadow-lg shadow-[#C9A24D]/25 transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-65"
                 >
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                  <span>{copy.quote.submitWhatsapp}</span>
+                  {sending ? (
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="h-5 w-5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {sending
+                      ? lang === 'ar'
+                        ? 'جارٍ الإرسال...'
+                        : 'Sending...'
+                      : lang === 'ar'
+                      ? 'إرسال الطلب عبر البريد الإلكتروني'
+                      : 'Send Request via Email'}
+                  </span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="min-h-11 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10 active:scale-[0.98]"
-                >
-                  <Copy className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
-                  <span>{copied ? copy.quote.copied : copy.quote.copySummary}</span>
-                </button>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="min-h-11 flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 active:scale-[0.98]"
+                  >
+                    <Copy className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{copied ? copy.quote.copied : copy.quote.copySummary}</span>
+                  </button>
+
+                  <a
+                    href={mailtoHref}
+                    className="min-h-11 flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10 active:scale-[0.98]"
+                  >
+                    <Mail className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{lang === 'ar' ? 'فتح البريد' : 'Mailto Fallback'}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

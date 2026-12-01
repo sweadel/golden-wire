@@ -1,16 +1,24 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Globe, ArrowUpLeft, ArrowUpRight, FileText } from 'lucide-react';
-import type { Lang } from '../types';
+import type { Lang, PageRoute } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
 
 interface HeaderProps {
   lang: Lang;
+  route: PageRoute;
+  onNavigate: (route: PageRoute) => void;
   onToggleLang: () => void;
   onOpenProfile: () => void;
 }
 
-export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
+export function Header({
+  lang,
+  route,
+  onNavigate,
+  onToggleLang,
+  onOpenProfile,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const copy = UI_COPY[lang];
@@ -30,26 +38,33 @@ export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const navLinks = [
-    { href: '#services', label: copy.nav.services },
-    { href: '#estimators', label: copy.nav.estimators },
-    { href: '#showcase', label: copy.nav.showcase },
-    { href: '#packages', label: copy.nav.packages },
-    { href: '#faq', label: copy.nav.faq },
+  const navLinks: { route: PageRoute; label: string }[] = [
+    { route: '/', label: lang === 'ar' ? 'الرئيسية' : 'Home' },
+    { route: '/services', label: lang === 'ar' ? 'الخدمات والمعدات' : 'Services' },
+    { route: '/projects', label: lang === 'ar' ? 'المشاريع والفيديو' : 'Projects & Media' },
+    { route: '/tools', label: lang === 'ar' ? 'الحاسبة والصيانة' : 'Tools & AMC' },
+    { route: '/contact', label: lang === 'ar' ? 'تواصل وعرض سعر' : 'Contact & Quote' },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent, target: PageRoute) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(target);
+  };
 
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0B1117]/94 backdrop-blur-xl border-b border-[#C9A24D]/25 shadow-lg shadow-black/25'
-          : 'bg-[#0B1117]/88 backdrop-blur-md border-b border-white/10'
+          ? 'bg-[#0B1117]/95 backdrop-blur-xl border-b border-[#C9A24D]/25 shadow-lg shadow-black/25'
+          : 'bg-[#0B1117]/90 backdrop-blur-md border-b border-white/10'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
-          href="#top"
+          href="#/"
+          onClick={(e) => handleLinkClick(e, '/')}
           className="group flex items-center gap-3 rounded-xl focus-visible:outline-none"
           aria-label={COMPANY_INFO.name[lang]}
         >
@@ -72,15 +87,24 @@ export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="min-h-11 inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/8 hover:text-[#E8CA7A]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const active = route === link.route;
+            return (
+              <a
+                key={link.route}
+                href={`#${link.route}`}
+                onClick={(e) => handleLinkClick(e, link.route)}
+                aria-current={active ? 'page' : undefined}
+                className={`min-h-11 inline-flex items-center rounded-xl px-3 py-2 text-sm font-semibold transition-all ${
+                  active
+                    ? 'bg-[#C9A24D]/18 text-[#E8CA7A] ring-1 ring-[#C9A24D]/35'
+                    : 'text-slate-200 hover:bg-white/8 hover:text-[#E8CA7A]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Actions */}
@@ -105,7 +129,8 @@ export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
           </button>
 
           <a
-            href="#quote"
+            href="#/contact"
+            onClick={(e) => handleLinkClick(e, '/contact')}
             className="hidden min-h-11 items-center gap-1.5 rounded-xl bg-gold-shimmer px-4 py-2 text-sm font-bold text-[#0B1117] shadow-md shadow-[#C9A24D]/20 transition-all hover:brightness-105 active:scale-[0.97] sm:inline-flex"
           >
             <span>{copy.nav.requestQuote}</span>
@@ -129,16 +154,24 @@ export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#0B1117] px-4 pb-5 pt-3 lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="min-h-11 flex items-center rounded-xl px-4 py-2.5 text-base font-medium text-slate-100 transition-colors hover:bg-white/8 hover:text-[#E8CA7A]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const active = route === link.route;
+              return (
+                <a
+                  key={link.route}
+                  href={`#${link.route}`}
+                  onClick={(e) => handleLinkClick(e, link.route)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`min-h-11 flex items-center rounded-xl px-4 py-2.5 text-base font-semibold transition-colors ${
+                    active
+                      ? 'bg-[#C9A24D]/18 text-[#E8CA7A]'
+                      : 'text-slate-100 hover:bg-white/8 hover:text-[#E8CA7A]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => {
@@ -151,8 +184,8 @@ export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
               <span>{copy.nav.companyProfile}</span>
             </button>
             <a
-              href="#quote"
-              onClick={() => setMobileOpen(false)}
+              href="#/contact"
+              onClick={(e) => handleLinkClick(e, '/contact')}
               className="mt-2 min-h-12 flex items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-4 py-3 text-base font-bold text-[#0B1117] shadow-md active:scale-[0.98]"
             >
               <span>{copy.nav.requestQuote}</span>

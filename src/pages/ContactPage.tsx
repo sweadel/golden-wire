@@ -1,0 +1,110 @@
+import { MapPin, Phone, Mail, Clock, FileText } from 'lucide-react';
+import type { Lang, QuotePrefill, ServiceId } from '../types';
+import { COMPANY_INFO } from '../data/companyData';
+import { QuoteFormSection } from '../components/QuoteFormSection';
+
+interface ContactPageProps {
+  lang: Lang;
+  selectedServices: ServiceId[];
+  onToggleService: (id: ServiceId) => void;
+  prefill: QuotePrefill | null;
+  onOpenProfile: () => void;
+}
+
+export function ContactPage({
+  lang,
+  selectedServices,
+  onToggleService,
+  prefill,
+  onOpenProfile,
+}: ContactPageProps) {
+  return (
+    <div>
+      {/* Email-First Smart Quote Request Form */}
+      <QuoteFormSection
+        lang={lang}
+        selectedServices={selectedServices}
+        onToggleService={onToggleService}
+        prefill={prefill}
+      />
+
+      {/* Branches, Working Hours & RFP Company Profile */}
+      <section className="bg-[#F8F7F4] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex rounded-full bg-[#C9A24D]/15 px-3.5 py-1 text-xs font-bold text-[#8A6719]">
+                {lang === 'ar' ? 'فروعنا الرسمية في الأردن' : 'Official Branches in Jordan'}
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0B1117] sm:text-3xl">
+                {lang === 'ar' ? 'تواصل مباشر مع فريق السلك الذهبي' : 'Direct Engineering & Procurement Contacts'}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenProfile}
+              className="min-h-11 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0B1117] px-5 py-2.5 text-sm font-bold text-[#E8CA7A] transition-colors hover:bg-[#182230]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>{lang === 'ar' ? 'ملف الشركة (PDF / طباعة)' : 'Company Profile (PDF / Print)'}</span>
+            </button>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {COMPANY_INFO.branches.map((branch, idx) => (
+              <div
+                key={idx}
+                className="rounded-3xl border border-black/8 bg-white p-6 shadow-sm"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A]">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-base font-extrabold text-[#0B1117]">
+                  {branch.label[lang]}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {branch.address[lang]}
+                </p>
+              </div>
+            ))}
+
+            {/* Direct Channels & Working Hours */}
+            <div className="rounded-3xl border border-[#C9A24D]/30 bg-[#0B1117] p-6 text-white shadow-lg">
+              <h3 className="text-base font-extrabold text-[#E8CA7A]">
+                {lang === 'ar' ? 'قنوات التواصل وساعات العمل' : 'Direct Channels & Hours'}
+              </h3>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li className="flex items-center gap-2.5">
+                  <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    dir="ltr"
+                    className="font-semibold text-white hover:text-[#E8CA7A]"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                  <a
+                    href={`tel:${COMPANY_INFO.phoneHref}`}
+                    dir="ltr"
+                    className="font-semibold text-white hover:text-[#E8CA7A] tabular-nums"
+                  >
+                    {COMPANY_INFO.phoneDisplay}
+                  </a>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                  <span className="text-xs leading-relaxed text-slate-300">
+                    {COMPANY_INFO.workingHours[lang]}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

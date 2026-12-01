@@ -3,14 +3,14 @@ import {
   ShieldCheck,
   Wind,
   Zap,
-  MessageCircle,
   ArrowUpLeft,
   ArrowUpRight,
   CheckCircle2,
   FileText,
+  Layers,
 } from 'lucide-react';
-import type { Lang, ServiceId } from '../types';
-import { COMPANY_INFO, SERVICES, TRUST_METRICS } from '../data/companyData';
+import type { Lang, PageRoute, ServiceId } from '../types';
+import { SERVICES, TRUST_METRICS } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
 import { useReveal, useCountUp } from '../hooks/useReveal';
 
@@ -18,6 +18,7 @@ interface HeroProps {
   lang: Lang;
   onSelectService: (id: ServiceId) => void;
   onOpenProfile: () => void;
+  onNavigate: (route: PageRoute) => void;
 }
 
 const SERVICE_ICONS: Record<ServiceId, typeof Network> = {
@@ -50,16 +51,10 @@ function AnimatedMetricValue({
   );
 }
 
-export function Hero({ lang, onSelectService, onOpenProfile }: HeroProps) {
+export function Hero({ lang, onSelectService, onOpenProfile, onNavigate }: HeroProps) {
   const copy = UI_COPY[lang];
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const { ref: metricsRef, visible: metricsVisible } = useReveal(0.1);
-
-  const whatsappDirectUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-    lang === 'ar'
-      ? 'مرحباً فريق السلك الذهبي، أرغب بالاستفسار وطلب عرض سعر هندسي.'
-      : 'Hello Golden Wire team, I would like to inquire and request an engineering quote.'
-  )}`;
 
   return (
     <section
@@ -69,12 +64,12 @@ export function Hero({ lang, onSelectService, onOpenProfile }: HeroProps) {
       {/* Engineering Blueprint Grid + Metallic Gold Glow */}
       <div className="bg-blueprint-grid pointer-events-none absolute inset-0 opacity-90" />
       <div
-        className="pointer-events-none absolute -top-32 start-1/4 h-[420px] w-[420px] rounded-full blur-[120px]"
-        style={{ background: 'radial-gradient(circle, rgba(201,162,77,0.22) 0%, rgba(11,17,23,0) 70%)' }}
+        className="pointer-events-none absolute -top-32 start-1/4 h-[440px] w-[440px] rounded-full blur-[120px]"
+        style={{ background: 'radial-gradient(circle, rgba(201,162,77,0.24) 0%, rgba(11,17,23,0) 70%)' }}
       />
       <div
         className="pointer-events-none absolute bottom-0 end-0 h-[360px] w-[360px] rounded-full blur-[120px]"
-        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.12) 0%, rgba(11,17,23,0) 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.14) 0%, rgba(11,17,23,0) 70%)' }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
@@ -97,25 +92,25 @@ export function Hero({ lang, onSelectService, onOpenProfile }: HeroProps) {
               {copy.hero.subtitle}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Luxury Multi-Page CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#quote"
+              <button
+                type="button"
+                onClick={() => onNavigate('/contact')}
                 className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-6 py-3.5 text-base font-bold text-[#0B1117] shadow-lg shadow-[#C9A24D]/25 transition-all hover:brightness-105 active:scale-[0.98]"
               >
                 <span>{copy.hero.primaryCta}</span>
                 <ArrowIcon className="h-5 w-5" aria-hidden="true" />
-              </a>
+              </button>
 
-              <a
-                href={whatsappDirectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => onNavigate('/services')}
                 className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/6 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-[#C9A24D]/60 hover:bg-white/12 active:scale-[0.98] sm:text-base"
               >
-                <MessageCircle className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
-                <span>{copy.hero.whatsappCta}</span>
-              </a>
+                <Layers className="h-4 w-4 text-[#E8CA7A]" aria-hidden="true" />
+                <span>{lang === 'ar' ? 'استكشف الخدمات' : 'Explore Services'}</span>
+              </button>
 
               <button
                 type="button"
@@ -153,10 +148,7 @@ export function Hero({ lang, onSelectService, onOpenProfile }: HeroProps) {
                     <button
                       key={service.id}
                       type="button"
-                      onClick={() => {
-                        onSelectService(service.id);
-                        document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
-                      }}
+                      onClick={() => onSelectService(service.id)}
                       className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-white/8 bg-[#182230]/80 p-3.5 text-start transition-all hover:border-[#C9A24D]/45 hover:bg-[#1E2A3B] active:scale-[0.99]"
                     >
                       <div className="flex items-center gap-3.5">

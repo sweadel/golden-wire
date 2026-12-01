@@ -1,30 +1,45 @@
 import { Phone, Mail, MapPin, Clock, ExternalLink, Globe, FileText } from 'lucide-react';
-import type { Lang, ServiceId } from '../types';
+import type { Lang, PageRoute, ServiceId } from '../types';
 import { COMPANY_INFO, SERVICES } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
 
 interface FooterProps {
   lang: Lang;
-  onSelectService: (id: ServiceId) => void;
+  onNavigate: (route: PageRoute) => void;
+  onSelectServiceAndGo: (id: ServiceId) => void;
   onOpenProfile: () => void;
 }
 
-export function Footer({ lang, onSelectService, onOpenProfile }: FooterProps) {
+export function Footer({
+  lang,
+  onNavigate,
+  onSelectServiceAndGo,
+  onOpenProfile,
+}: FooterProps) {
   const copy = UI_COPY[lang];
 
+  const handleLink = (e: React.MouseEvent, target: PageRoute) => {
+    e.preventDefault();
+    onNavigate(target);
+  };
+
   return (
-    <footer id="contact" className="border-t border-white/10 bg-[#080D12] text-slate-300">
+    <footer id="contact-footer" className="border-t border-white/10 bg-[#080D12] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <div className="inline-flex rounded-2xl bg-white p-2.5 ring-1 ring-[#C9A24D]/40 shadow-sm">
+            <a
+              href="#/"
+              onClick={(e) => handleLink(e, '/')}
+              className="inline-flex rounded-2xl bg-white p-2.5 ring-1 ring-[#C9A24D]/40 shadow-sm"
+            >
               <img
                 src={`${import.meta.env.BASE_URL}assets/logo.png`}
                 alt={COMPANY_INFO.name[lang]}
                 className="h-12 w-auto object-contain"
               />
-            </div>
+            </a>
             <h3 className="mt-4 text-base font-bold text-white">
               {COMPANY_INFO.name[lang]}
             </h3>
@@ -66,33 +81,28 @@ export function Footer({ lang, onSelectService, onOpenProfile }: FooterProps) {
             <h4 className="text-sm font-bold text-white">{copy.footer.quickLinks}</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#services" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.services}
+                <a href="#/" onClick={(e) => handleLink(e, '/')} className="transition-colors hover:text-[#E8CA7A]">
+                  {lang === 'ar' ? 'الرئيسية' : 'Home'}
                 </a>
               </li>
               <li>
-                <a href="#estimators" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.estimators}
+                <a href="#/services" onClick={(e) => handleLink(e, '/services')} className="transition-colors hover:text-[#E8CA7A]">
+                  {lang === 'ar' ? 'الخدمات والمعدات' : 'Services & Equipment'}
                 </a>
               </li>
               <li>
-                <a href="#showcase" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.showcase}
+                <a href="#/projects" onClick={(e) => handleLink(e, '/projects')} className="transition-colors hover:text-[#E8CA7A]">
+                  {lang === 'ar' ? 'المشاريع والفيديو' : 'Projects & Media'}
                 </a>
               </li>
               <li>
-                <a href="#packages" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.packages}
+                <a href="#/tools" onClick={(e) => handleLink(e, '/tools')} className="transition-colors hover:text-[#E8CA7A]">
+                  {lang === 'ar' ? 'الحاسبة والصيانة' : 'Tools & AMC'}
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.faq}
-                </a>
-              </li>
-              <li>
-                <a href="#quote" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.quote}
+                <a href="#/contact" onClick={(e) => handleLink(e, '/contact')} className="transition-colors hover:text-[#E8CA7A]">
+                  {lang === 'ar' ? 'طلب عرض سعر' : 'Request Quote'}
                 </a>
               </li>
             </ul>
@@ -104,13 +114,13 @@ export function Footer({ lang, onSelectService, onOpenProfile }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
-                  <a
-                    href="#services"
-                    onClick={() => onSelectService(svc.id)}
-                    className="transition-colors hover:text-[#E8CA7A]"
+                  <button
+                    type="button"
+                    onClick={() => onSelectServiceAndGo(svc.id)}
+                    className="text-start transition-colors hover:text-[#E8CA7A]"
                   >
                     {svc.shortTitle[lang]}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>

@@ -1,5 +1,7 @@
 export type Lang = 'ar' | 'en';
 
+export type PageRoute = '/' | '/services' | '/projects' | '/tools' | '/contact';
+
 export type LocalizedText = {
   ar: string;
   en: string;
