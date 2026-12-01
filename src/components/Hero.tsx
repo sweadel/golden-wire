@@ -7,14 +7,17 @@ import {
   ArrowUpLeft,
   ArrowUpRight,
   CheckCircle2,
+  FileText,
 } from 'lucide-react';
 import type { Lang, ServiceId } from '../types';
 import { COMPANY_INFO, SERVICES, TRUST_METRICS } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
+import { useReveal, useCountUp } from '../hooks/useReveal';
 
 interface HeroProps {
   lang: Lang;
   onSelectService: (id: ServiceId) => void;
+  onOpenProfile: () => void;
 }
 
 const SERVICE_ICONS: Record<ServiceId, typeof Network> = {
@@ -24,9 +27,33 @@ const SERVICE_ICONS: Record<ServiceId, typeof Network> = {
   power: Zap,
 };
 
-export function Hero({ lang, onSelectService }: HeroProps) {
+function AnimatedMetricValue({
+  value,
+  numericTarget,
+  suffix = '',
+  active,
+}: {
+  value: string;
+  numericTarget?: number;
+  suffix?: string;
+  active: boolean;
+}) {
+  const counted = useCountUp(numericTarget ?? 0, active && numericTarget !== undefined);
+  if (numericTarget === undefined) {
+    return <>{value}</>;
+  }
+  return (
+    <>
+      {counted}
+      {suffix}
+    </>
+  );
+}
+
+export function Hero({ lang, onSelectService, onOpenProfile }: HeroProps) {
   const copy = UI_COPY[lang];
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
+  const { ref: metricsRef, visible: metricsVisible } = useReveal(0.1);
 
   const whatsappDirectUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
     lang === 'ar'
@@ -70,8 +97,8 @@ export function Hero({ lang, onSelectService }: HeroProps) {
               {copy.hero.subtitle}
             </p>
 
-            {/* Dual High-Impact CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#quote"
                 className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-6 py-3.5 text-base font-bold text-[#0B1117] shadow-lg shadow-[#C9A24D]/25 transition-all hover:brightness-105 active:scale-[0.98]"
@@ -84,11 +111,20 @@ export function Hero({ lang, onSelectService }: HeroProps) {
                 href={whatsappDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/6 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all hover:border-[#C9A24D]/60 hover:bg-white/12 active:scale-[0.98]"
+                className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/6 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:border-[#C9A24D]/60 hover:bg-white/12 active:scale-[0.98] sm:text-base"
               >
                 <MessageCircle className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
                 <span>{copy.hero.whatsappCta}</span>
               </a>
+
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                className="min-h-12 inline-flex items-center justify-center gap-2 rounded-xl border border-[#C9A24D]/35 bg-[#C9A24D]/10 px-4 py-3 text-sm font-bold text-[#E8CA7A] transition-all hover:bg-[#C9A24D]/20 active:scale-[0.98]"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                <span>{copy.hero.profileCta}</span>
+              </button>
             </div>
           </div>
 
@@ -147,15 +183,23 @@ export function Hero({ lang, onSelectService }: HeroProps) {
           </div>
         </div>
 
-        {/* Trust Metrics Bar */}
-        <div className="mt-12 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 sm:gap-5 lg:mt-16 lg:grid-cols-4">
+        {/* Animated Trust Metrics Bar */}
+        <div
+          ref={metricsRef}
+          className="mt-12 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 sm:gap-5 lg:mt-16 lg:grid-cols-4"
+        >
           {TRUST_METRICS.map((metric, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:p-5"
+              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 transition-colors hover:border-[#C9A24D]/30 sm:p-5"
             >
               <div className="text-2xl font-extrabold text-[#E8CA7A] tabular-nums sm:text-3xl">
-                {metric.value}
+                <AnimatedMetricValue
+                  value={metric.value}
+                  numericTarget={metric.numericTarget}
+                  suffix={metric.suffix}
+                  active={metricsVisible}
+                />
               </div>
               <div className="mt-1.5 text-xs font-medium leading-snug text-slate-300 sm:text-sm">
                 {metric.label[lang]}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Globe, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Globe, ArrowUpLeft, ArrowUpRight, FileText } from 'lucide-react';
 import type { Lang } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
@@ -7,9 +7,10 @@ import { UI_COPY } from '../data/translations';
 interface HeaderProps {
   lang: Lang;
   onToggleLang: () => void;
+  onOpenProfile: () => void;
 }
 
-export function Header({ lang, onToggleLang }: HeaderProps) {
+export function Header({ lang, onToggleLang, onOpenProfile }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const copy = UI_COPY[lang];
@@ -31,22 +32,22 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
 
   const navLinks = [
     { href: '#services', label: copy.nav.services },
+    { href: '#estimators', label: copy.nav.estimators },
     { href: '#showcase', label: copy.nav.showcase },
-    { href: '#methodology', label: copy.nav.methodology },
-    { href: '#quote', label: copy.nav.quote },
-    { href: '#contact', label: copy.nav.contact },
+    { href: '#packages', label: copy.nav.packages },
+    { href: '#faq', label: copy.nav.faq },
   ];
 
   return (
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0B1117]/92 backdrop-blur-xl border-b border-[#C9A24D]/20 shadow-lg shadow-black/20'
-          : 'bg-[#0B1117]/85 backdrop-blur-md border-b border-white/10'
+          ? 'bg-[#0B1117]/94 backdrop-blur-xl border-b border-[#C9A24D]/25 shadow-lg shadow-black/25'
+          : 'bg-[#0B1117]/88 backdrop-blur-md border-b border-white/10'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Logo inside refined light pill so white-bg logo looks razor-sharp */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
         <a
           href="#top"
           className="group flex items-center gap-3 rounded-xl focus-visible:outline-none"
@@ -59,7 +60,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
               className="h-9 w-auto object-contain sm:h-10"
             />
           </div>
-          <div className="hidden flex-col sm:flex">
+          <div className="hidden flex-col xl:flex">
             <span className="text-sm font-bold tracking-tight text-white">
               {lang === 'ar' ? 'السلك الذهبي' : 'Golden Wire'}
             </span>
@@ -75,7 +76,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
             <a
               key={link.href}
               href={link.href}
-              className="min-h-11 inline-flex items-center rounded-lg px-3.5 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/8 hover:text-[#E8CA7A]"
+              className="min-h-11 inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/8 hover:text-[#E8CA7A]"
             >
               {link.label}
             </a>
@@ -83,7 +84,16 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            className="hidden min-h-11 items-center gap-1.5 rounded-xl border border-[#C9A24D]/35 bg-[#C9A24D]/10 px-3 text-xs font-bold text-[#E8CA7A] transition-all hover:bg-[#C9A24D]/20 active:scale-[0.97] md:inline-flex"
+          >
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            <span>{copy.nav.companyProfile}</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleLang}
@@ -129,6 +139,17 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenProfile();
+              }}
+              className="mt-1 min-h-11 flex items-center gap-2 rounded-xl border border-[#C9A24D]/35 bg-[#C9A24D]/10 px-4 py-2.5 text-sm font-bold text-[#E8CA7A]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>{copy.nav.companyProfile}</span>
+            </button>
             <a
               href="#quote"
               onClick={() => setMobileOpen(false)}

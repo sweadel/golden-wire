@@ -1,7 +1,9 @@
 ﻿import type {
+  AmcPackage,
   ClientItem,
   CompanyInfo,
   EquipmentItem,
+  FaqItem,
   LocalizedText,
   ServicePillar,
   ShowcaseCategory,
@@ -53,9 +55,16 @@ export const COMPANY_INFO: CompanyInfo = {
   websiteUrl: 'https://goldenwire.net',
 };
 
-export const TRUST_METRICS: { value: string; label: LocalizedText }[] = [
+export const TRUST_METRICS: {
+  value: string;
+  numericTarget?: number;
+  suffix?: string;
+  label: LocalizedText;
+}[] = [
   {
     value: '9+',
+    numericTarget: 9,
+    suffix: '+',
     label: {
       ar: 'مؤسسات حكومية وجامعات وشركات كبرى تثق بنا',
       en: 'Major Jordanian Institutions & Universities Served',
@@ -70,6 +79,8 @@ export const TRUST_METRICS: { value: string; label: LocalizedText }[] = [
   },
   {
     value: '2',
+    numericTarget: 2,
+    suffix: '',
     label: {
       ar: 'فروع في عمّان ومادبا لتغطية كافة محافظات المملكة',
       en: 'Branches in Amman & Madaba Serving All of Jordan',
@@ -77,6 +88,8 @@ export const TRUST_METRICS: { value: string; label: LocalizedText }[] = [
   },
   {
     value: '100%',
+    numericTarget: 100,
+    suffix: '%',
     label: {
       ar: 'معاينة ميدانية مجانية وتوثيق As-Built كامل',
       en: 'Free Site Surveys & Full As-Built Documentation',
@@ -278,6 +291,21 @@ export const SHOWCASE_CATEGORIES: { id: ShowcaseCategory | 'all'; label: Localiz
   { id: 'power', label: { ar: 'المولدات واللوحات الكهربائية', en: 'Generators & Power' } },
 ];
 
+export const BEFORE_AFTER_SHOWCASE = {
+  beforeImage: asset('assets/from-company/project-04-7itg.jpg'),
+  afterImage: asset('assets/from-company/project-01-micro-datacenter.jpg'),
+  beforeLabel: { ar: 'مرحلة التأسيس والتمديد الداخلي', en: 'Internal Wiring & Build Phase' },
+  afterLabel: { ar: 'التسليم النهائي والتشغيل الذكي', en: 'Commissioned Turnkey Handover' },
+  title: {
+    ar: 'تحوّل البنية التحتية: من التأسيس الداخلي إلى مركز بيانات مصغر جاهز للتشغيل',
+    en: 'Infrastructure Transformation: From Internal Cabling Build to Turnkey Micro Data Center',
+  },
+  subtitle: {
+    ar: 'اسحب المؤشر لمقارنة مرحلة تمديد الكابلات والتجهيز الداخلي مع النتيجة النهائية بعد التشغيل والاختبار المعتمد.',
+    en: 'Drag the slider to compare the internal dual-pathway cabling build against the finished, commissioned Micro Data Center.',
+  },
+};
+
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'project-01',
@@ -290,6 +318,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تنفيذ وتشغيل وحدة مركز بيانات مصغر متكاملة بشاشة تحكم ذكية وإضاءة داخلية وتبريد وإدارة طاقة مدمجة.',
       en: 'Complete turnkey Micro Data Center installation equipped with integrated smart monitoring display, cooling, and internal power management.',
     },
+    challenge: {
+      ar: 'توفير بيئة خوادم مؤمّنة بالكامل (طاقة، تبريد، مراقبة بيئية) داخل مساحة مكتبية محدودة دون الحاجة لبناء غرفة سيرفرات تقليدية مكلفة.',
+      en: 'Delivering a fully protected server environment (power, cooling, environmental monitoring) inside limited office floor space without costly civil construction.',
+    },
+    solution: {
+      ar: 'توريد وتركيب خزانة Micro Data Center مغلقة مزودة بشاشة تحكم ذكية، وحدات UPS/PDU مدمجة، مسارات كابلات منفصلة للطاقة والبيانات، واختبار شامل للتشغيل.',
+      en: 'Supplied and commissioned a sealed Micro Data Center with touchscreen environmental telemetry, redundant UPS/PDU, separated power/data trays, and full load testing.',
+    },
+    standardsUsed: ['Micro Data Center', 'UPS/PDU Redundancy', 'Smart Monitoring', 'As-Built Handover'],
     date: { ar: 'مشاريع السلك الذهبي', en: 'Golden Wire Field Project' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-01-micro-datacenter.jpg'),
@@ -314,6 +351,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية عالية السرعة داخل خزائن الخوادم وفق المعايير العالمية.',
       en: 'Golden Wire certified engineer performing high-speed OM3/OM4 fiber optic patching inside an enterprise Data Center.',
     },
+    challenge: {
+      ar: 'ربط خزائن التوزيع الرئيسية بسرعات 10G/40G دون انحناءات ضارة بالألياف أو فقد في الإشارة الضوئية.',
+      en: 'Interconnecting core distribution racks at 10G/40G throughput while maintaining strict bend-radius limits and minimal optical attenuation.',
+    },
+    solution: {
+      ar: 'تنفيذ لحام وتوصيل الألياف الضوئية OM3/OM4 بأجهزة Fujikura و FITEL مع إدارة دقيقة لمسارات الباتش كورد واختبار الفقد الضوئي لكل مسار.',
+      en: 'Precision OM3/OM4 fiber splicing with Fujikura & FITEL splicers, dedicated bend-radius management trays, and optical loss certification.',
+    },
+    standardsUsed: ['OM3/OM4 Fiber', 'Fujikura FSM-70R+', 'FITEL S178', 'TIA-942'],
     date: { ar: 'فريق السلك الذهبي', en: 'Golden Wire Engineering Team' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
     image: asset('assets/from-company/project-05-fr.jpg'),
@@ -338,6 +384,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تنسيق وتنظيم كابلات الشبكة عالية الكثافة بدقة هندسية فائقة مع ربط احترافي على لوحات التوزيع (Patch Panels).',
       en: 'Precision-combed high-density Cat6A/Cat7 structured cabling harness terminated neatly into horizontal patch panels.',
     },
+    challenge: {
+      ar: 'تجميع مئات نقاط الشبكة عالية الكثافة داخل خزانة واحدة مع منع التداخل الكهرومغناطيسي وتسهيل الصيانة المستقبلية.',
+      en: 'Managing hundreds of high-density copper drops inside a single cabinet while preventing alien crosstalk and keeping every port serviceable.',
+    },
+    solution: {
+      ar: 'تمشيط وتجميع الحزم بأربطة فيلكرو قياسية (Velcro) دون شد زائد، فصل تام بين مسارات البيانات والطاقة، وترقيم صناعي موحّد لكل منفذ.',
+      en: 'Combed bundles secured with zero-crush Velcro ties, strict power/data separation, and permanent industrial port labeling.',
+    },
+    standardsUsed: ['Cat6A / Cat7', 'TIA/EIA-568', 'ISO/IEC 11801', 'Industrial Labeling'],
     date: { ar: 'مشاريع الشبكات المهيكلة', en: 'Structured Cabling' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
     image: asset('assets/from-company/project-13-oiuh.jpg'),
@@ -362,6 +417,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'اختبار واعتماد نقاط الشبكة ميدانياً باستخدام جهاز Fluke Networks DSX-8000 لضمان مطابقة الأداء وإصدار تقارير رسمية.',
       en: 'On-site certification testing of every network drop using Fluke Networks DSX-8000 with full compliance handover reports.',
     },
+    challenge: {
+      ar: 'التأكد من خلو جميع الوصلات من أخطاء التوصيل أو ضعف الإشارة قبل تسليم المشروع لجهة مؤسسية تطلب اعتماداً موثقاً.',
+      en: 'Verifying zero wiring faults, return-loss compliance, and full channel bandwidth for an institutional client requiring certified handover.',
+    },
+    solution: {
+      ar: 'فحص 100% من نقاط المشروع ميدانياً بجهاز Fluke DSX-8000 المعاير وتسليم ملف تقارير PDF كامل ومختوم لكل منفذ.',
+      en: 'Certified 100% of installed links on-site using calibrated Fluke Networks DSX-8000 and delivered per-port pass reports.',
+    },
+    standardsUsed: ['Fluke DSX-8000', '100% Pass Certification', 'TIA Cat6A/Cat8'],
     date: { ar: 'اختبارات الجودة الميدانية', en: 'Field QA Certification' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-14-ojihg.jpg'),
@@ -386,6 +450,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'توريد وتركيب وتشغيل مولد كهربائي صناعي Cummins داخل غرفة مولدات مجهزة لتأمين استمرارية الطاقة للمنشأة.',
       en: 'Turnkey supply, installation, and commissioning of an industrial Cummins diesel backup generator in a dedicated plant room.',
     },
+    challenge: {
+      ar: 'تأمين تغذية كهربائية احتياطية فورية ومستقرة لكامل المنشأة مع تكييف وتهوية غرفة المولد وتقليل الاهتزازات.',
+      en: 'Securing immediate, stable backup power for the entire facility while engineering proper plant-room exhaust, ventilation, and vibration isolation.',
+    },
+    solution: {
+      ar: 'توريد وتركيب مولد Cummins صناعي على قواعد مانعة للاهتزاز مع ربطه بلوحة تحويل أوتوماتيكي (ATS) وإجراء اختبار تحميل كامل.',
+      en: 'Installed an industrial Cummins diesel generator on anti-vibration mounts, integrated with an ATS panel, and completed full load commissioning.',
+    },
+    standardsUsed: ['Cummins Diesel', 'ISO 8528', 'ATS Auto-Transfer', 'Load Commissioning'],
     date: { ar: 'مشاريع الطاقة والمولدات', en: 'Backup Power Projects' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-16-tumuy.jpg'),
@@ -410,6 +483,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تجميع وتوصيل لوحة توزيع وتحكم كهربائي رئيسية بمسارات منظمة ومعايير سلامة وحماية صناعية عالية.',
       en: 'Precision assembly and wiring of a main electrical distribution and control board engineered to industrial safety standards.',
     },
+    challenge: {
+      ar: 'توزيع الأحمال الحساسة والتجارية بأمان تام مع حماية ضد ارتفاع التيار وسهولة تتبع القواطع والأسلاك.',
+      en: 'Safely distributing mixed commercial and critical IT loads with overcurrent protection and clear circuit traceability.',
+    },
+    solution: {
+      ar: 'تجميع لوحة MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
+      en: 'Built a clean MDB/control panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
+    },
+    standardsUsed: ['IEC 61439', 'MDB / ATS', 'Circuit Labeling', 'Insulation Tested'],
     date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-18-yu.jpg'),
@@ -434,6 +516,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'فريقنا الهندسي بالزي الرسمي أثناء تجهيز وفحص خزائن مركز البيانات وتنفيذ اختبارات التشغيل النهائية في الموقع.',
       en: 'Uniformed Golden Wire field engineer commissioning enterprise Data Center cabinets on-site prior to handover.',
     },
+    challenge: {
+      ar: 'تنفيذ أعمال التركيب والتشغيل داخل منشأة حيوية وفق جدول زمني صارم ودون تعطيل الأنظمة القائمة.',
+      en: 'Executing live cabinet installation and commissioning inside an active enterprise facility on a strict zero-downtime schedule.',
+    },
+    solution: {
+      ar: 'تنفيذ منضبط عبر فريق السلك الذهبي المعتمد وفق خطة عمل (Method Statement) موثقة وتسليم الموقع جاهزاً للتشغيل الفوري.',
+      en: 'Delivered by Golden Wire certified engineers following an approved installation method statement and structured QA sign-off.',
+    },
+    standardsUsed: ['Certified Engineers', 'Method Statement', 'Zero-Downtime Cutover'],
     date: { ar: 'فريق السلك الذهبي', en: 'Field Engineering' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
     image: asset('assets/from-company/project-15-s.jpg'),
@@ -458,6 +549,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تنظيم تمديدات الطاقة الاحتياطية ووحدات التغذية الكهربائية المزدوجة (UPS / PDU) لضمان استقرار الخوادم دون انقطاع.',
       en: 'Clean redundant rack power distribution and UPS cabling behind Data Center server cabinets for zero-downtime operation.',
     },
+    challenge: {
+      ar: 'منع انقطاع الخوادم عند صيانة أحد مصادر الطاقة أو حدوث تذبذب مفاجئ في التيار الكهربائي.',
+      en: 'Eliminating single points of power failure during source maintenance or utility voltage disturbances.',
+    },
+    solution: {
+      ar: 'تصميم وتنفيذ مساري طاقة مزدوجين (Dual-Feed A/B) عبر وحدات PDU عمودية مربوطة بأنظمة Online UPS مع تثبيت منظم لا يعيق تدفق هواء التبريد.',
+      en: 'Implemented dual-feed A/B vertical rack PDUs backed by Online UPS systems with airflow-clear rear cable management.',
+    },
+    standardsUsed: ['Dual-Feed A/B PDU', 'Online UPS', 'Hot-Aisle Airflow'],
     date: { ar: 'طاقة مراكز البيانات', en: 'Data Center Power' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-12-nh.jpg'),
@@ -482,6 +582,15 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'ترتيب وتثبيت حزم كابلات الشبكة والربط الداخلي بمسارات هندسية واضحة تسهل الصيانة والتوسع المستقبلي.',
       en: 'Color-coded structured cabling bundles cleanly routed inside a Micro Data Center cabinet for effortless maintenance.',
     },
+    challenge: {
+      ar: 'استغلال المساحة الداخلية الضيقة لخزانة مركز البيانات المصغر دون تشابك الكابلات أو إعاقة التهوية.',
+      en: 'Routing dense internal connections inside a compact Micro Data Center enclosure without clutter or airflow blockage.',
+    },
+    solution: {
+      ar: 'استخدام كابلات مرمّزة بالألوان ومسارات تثبيت جانبية منتظمة تتيح الوصول السريع لأي منفذ خلال ثوانٍ.',
+      en: 'Color-coded, side-routed cabling harnesses engineered for rapid tracing and seamless future expansion.',
+    },
+    standardsUsed: ['Color-Coded Cabling', 'TIA/EIA-606', 'Airflow Optimized'],
     date: { ar: 'الكابلات المهيكلة', en: 'Structured Cabling' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-02-micro-datacenter-4.jpg'),
@@ -494,6 +603,144 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'معايير احترافية', en: 'TIA Standard' },
     ],
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+];
+
+export const AMC_PACKAGES: AmcPackage[] = [
+  {
+    id: 'amc-business',
+    name: { ar: 'باقة الأعمال الأساسية', en: 'Business Care' },
+    audience: {
+      ar: 'للشركات والمكاتب المتوسطة والعيادات والمعارض التجارية',
+      en: 'For SMEs, corporate offices, clinics, and commercial branches',
+    },
+    slaResponse: { ar: 'استجابة في يوم العمل التالي (NBD)', en: 'Next Business Day (NBD) Response' },
+    visitFrequency: { ar: '4 زيارات وقائية سنوياً (ربع سنوية)', en: 'Quarterly Preventive Visits (4/yr)' },
+    servicesIncluded: ['networking', 'cctv'],
+    features: [
+      { ar: 'فحص دوري لخزائن الشبكة والسويتشات ونقاط Wi-Fi', en: 'Quarterly network cabinet, switch & Wi-Fi health audits' },
+      { ar: 'فحص كاميرات المراقبة وأجهزة NVR وسلامة التخزين', en: 'CCTV camera alignment, NVR & storage retention checks' },
+      { ar: 'تنظيف وتنظيم خزائن الاتصالات وتحديث توثيق المنافذ', en: 'Rack cleaning, dressing touch-ups & port map updates' },
+      { ar: 'دعم فني عن بُعد وتقارير حالة فصلية للإدارة', en: 'Remote helpdesk support & quarterly health reports' },
+    ],
+  },
+  {
+    id: 'amc-enterprise',
+    name: { ar: 'باقة المؤسسات المتكاملة', en: 'Enterprise Infrastructure' },
+    badge: { ar: 'الأكثر طلباً للمؤسسات', en: 'Most Popular' },
+    audience: {
+      ar: 'للشركات الكبرى والجامعات والفنادق والمستشفيات والمباني الإدارية',
+      en: 'For enterprises, universities, hospitals, and multi-floor headquarters',
+    },
+    slaResponse: { ar: 'استجابة ميدانية خلال 4 ساعات عمل', en: '4-Hour On-Site SLA Response' },
+    visitFrequency: { ar: '12 زيارة وقائية سنوياً (شهرية)', en: 'Monthly Preventive Visits (12/yr)' },
+    highlighted: true,
+    servicesIncluded: ['networking', 'cctv', 'hvac', 'power'],
+    features: [
+      { ar: 'فحص وتشخيص دوري للشبكات بأجهزة Fluke DSX-8000', en: 'Periodic network diagnostics with Fluke DSX-8000' },
+      { ar: 'صيانة وقائية لأنظمة CCTV والتحكم بالدخول والتيار الخفيف', en: 'Preventive servicing for CCTV, Access Control & low-current' },
+      { ar: 'صيانة موسمية للمكيفات المركزية وتبريد غرف السيرفرات', en: 'Seasonal Central HVAC & server room cooling maintenance' },
+      { ar: 'فحص بطاريات UPS واختبار جاهزية لوحات التحويل ATS', en: 'UPS battery health testing & ATS transfer readiness checks' },
+      { ar: 'أولوية في توريد قطع الغيار والبدائل المؤقتة', en: 'Priority spare-parts sourcing & interim loaner units' },
+    ],
+  },
+  {
+    id: 'amc-mission-critical',
+    name: { ar: 'باقة المهام الحرجة 24/7 SLA', en: 'Mission-Critical 24/7 SLA' },
+    audience: {
+      ar: 'لمراكز البيانات والمصانع والمؤسسات الحكومية والبنوك والمرافق الحيوية',
+      en: 'For Data Centers, factories, government entities, and critical utilities',
+    },
+    slaResponse: { ar: 'طوارئ 24/7 واستجابة فورية خلال ساعتين', en: '24/7 Emergency Dispatch (< 2 Hours)' },
+    visitFrequency: { ar: '24 زيارة وقائية سنوياً (نصف شهرية)', en: 'Bi-Weekly Audits & Monitoring (24/yr)' },
+    servicesIncluded: ['networking', 'cctv', 'hvac', 'power'],
+    features: [
+      { ar: 'مهندس حساب مخصص ومراقبة استباقية لأنظمة الطاقة والتبريد', en: 'Dedicated account engineer & proactive power/thermal audits' },
+      { ar: 'تنظيف متخصص لمراكز البيانات وفحص حراري للوحات MDB/ATS', en: 'Specialized Data Center cleaning & MDB/ATS thermal checks' },
+      { ar: 'اختبارات تحميل المولدات (Load Testing) وصيانة وقائية شاملة', en: 'Diesel generator load testing & full mechanical/electrical service' },
+      { ar: 'فحص شامل للألياف الضوئية ولحام طوارئ بأجهزة Fujikura/FITEL', en: 'Emergency fiber restoration with Fujikura/FITEL fusion splicers' },
+      { ar: 'تقارير امتثال هندسية شهرية معتمدة للإدارة والتدقيق', en: 'Executive monthly SLA & compliance audit reporting' },
+    ],
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-fluke',
+    question: {
+      ar: 'هل تشمل مشاريع الشبكات فحص وتقارير Fluke DSX-8000 المعتمدة؟',
+      en: 'Do your structured cabling projects include certified Fluke DSX-8000 test reports?',
+    },
+    answer: {
+      ar: 'نعم، نمتلك في السلك الذهبي جهاز Fluke Networks DSX-8000 المعاير بأحدث إصدار، ونفحص 100% من نقاط الشبكة النحاسية (Cat6–Cat8) والألياف الضوئية ونسلّم تقارير قبول رسمية (Pass Reports) لكل منفذ عند التسليم.',
+      en: 'Yes. Golden Wire owns a calibrated Fluke Networks DSX-8000 CableAnalyzer and certifies 100% of installed copper (Cat6–Cat8) and fiber links, delivering official per-port pass reports at handover.',
+    },
+  },
+  {
+    id: 'faq-survey',
+    question: {
+      ar: 'هل المعاينة الميدانية وإعداد العرض الفني مجانية؟',
+      en: 'Are on-site engineering surveys and technical proposals free of charge?',
+    },
+    answer: {
+      ar: 'نعم، نقدم معاينة ميدانية مجانية بالكامل لموقع مشروعكم، متبوعة بعرض فني ومالي شفاف يشمل قائمة الكميات (BOQ) والمخططات الأولية وخيارات العلامات التجارية المعتمدة.',
+      en: 'Yes, we provide complimentary on-site engineering surveys followed by a transparent technical and financial proposal, complete with BOQ, recommended equipment specs, and project timeline.',
+    },
+  },
+  {
+    id: 'faq-coverage',
+    question: {
+      ar: 'ما هي المناطق التي تغطيها خدماتكم في الأردن؟',
+      en: 'Which regions across Jordan do you cover?',
+    },
+    answer: {
+      ar: 'نعمل من خلال فرعينا في عمّان (شارع الحرية، عمارة 272) ومادبا (شارع ماعين)، وتغطي فرقنا الهندسية الميدانية جميع محافظات المملكة الأردنية الهاشمية بما فيها الزرقاء، إربد، الكرك، السلط والعقبة.',
+      en: 'We operate from two branches in Amman (Al-Hurreya St., Bldg 272) and Madaba (Ma’in St.), with mobile engineering teams covering all governorates across Jordan including Zarqa, Irbid, Al-Karak, Al-Salt, and Aqaba.',
+    },
+  },
+  {
+    id: 'faq-power',
+    question: {
+      ar: 'كيف يتم تحديد قدرة المولد الكهربائي ونظام UPS المناسب لمنشأتنا؟',
+      en: 'How do you size the right UPS and diesel generator for our facility?',
+    },
+    answer: {
+      ar: 'يقوم مهندسونا بحساب الأحمال الفعلية والحرجة (خوادم، حواسيب، تكييف، إنارة، خطوط إنتاج) وإضافة هامش أمان هندسي 25% مع دراسة تيار الإقلاع (Inrush Current)، ثم تصميم لوحة ATS ونظام Online UPS لضمان تحويل صفري (0ms) للأجهزة الحساسة.',
+      en: 'Our engineers calculate both critical IT and total facility loads, add a 25% engineering safety margin accounting for motor/HVAC inrush current, and specify matched ATS panels and 0ms Online Double-Conversion UPS systems.',
+    },
+  },
+  {
+    id: 'faq-hvac',
+    question: {
+      ar: 'هل توفرون حلول التكييف المركزي وتبريد غرف السيرفرات (Precision Cooling)؟',
+      en: 'Do you handle both commercial Central HVAC and 24/7 Server Room cooling?',
+    },
+    answer: {
+      ar: 'نعم، ننفذ أنظمة التكييف المركزي VRF/VRV الموفرة للطاقة وأعمال الدكت المعزول للمباني الإدارية والتجارية، إضافة إلى حلول التبريد الدقيق لغرف الخوادم ومراكز البيانات المصغرة للعمل المتواصل 24/7.',
+      en: 'Yes. We engineer and install energy-efficient VRF/VRV central systems and insulated ductwork for commercial buildings, alongside 24/7 precision cooling tailored for server rooms and Micro Data Centers.',
+    },
+  },
+  {
+    id: 'faq-cctv',
+    question: {
+      ar: 'هل يمكن متابعة كاميرات المراقبة عن بُعد عبر الهاتف وكم مدة التسجيل؟',
+      en: 'Can we monitor CCTV cameras remotely on mobile, and how long is footage retained?',
+    },
+    answer: {
+      ar: 'بالتأكيد؛ نربط أنظمة المراقبة بشكل آمن ومشفّر على الهواتف الذكية وغرف التحكم مع تنبيهات فورية للحركة، ونصمم سعة التخزين (NVR / RAID) حسب حاجتكم لفترات حفظ تمتد من 15 إلى 90 يوماً أو أكثر.',
+      en: 'Absolutely. We configure encrypted mobile and control-room viewing with smart motion alerts, and size NVR/RAID storage to meet your exact retention policy from 15 to 90+ days.',
+    },
+  },
+  {
+    id: 'faq-warranty',
+    question: {
+      ar: 'ما هي الضمانات وعقود الصيانة السنوية (AMC) التي تقدمونها بعد التسليم؟',
+      en: 'What warranties and Annual Maintenance Contracts (AMC) are available post-handover?',
+    },
+    answer: {
+      ar: 'تخضع جميع التوريدات والأعمال لكفالة مصنعية وتنفيذية معتمدة مع تسليم مخططات As-Built، كما نوفر 3 مستويات من عقود الصيانة السنوية (AMC) بزمن استجابة محدد يبدأ من ساعتين للطوارئ 24/7.',
+      en: 'All equipment and workmanship carry certified warranties with full As-Built documentation. We also offer 3 Annual Maintenance Contract (AMC) SLA tiers with guaranteed response times down to 2-hour 24/7 emergency dispatch.',
+    },
   },
 ];
 

@@ -1,21 +1,38 @@
 import { useState, useEffect } from 'react';
-import { ExternalLink, MapPin, Calendar, X, ZoomIn } from 'lucide-react';
-import type { Lang, ShowcaseCategory, ShowcaseItem } from '../types';
 import {
+  ExternalLink,
+  MapPin,
+  Calendar,
+  X,
+  ZoomIn,
+  ArrowLeftRight,
+  Wrench,
+  CheckCircle2,
+  ArrowUpLeft,
+  ArrowUpRight,
+} from 'lucide-react';
+import type { Lang, ServiceId, ShowcaseCategory, ShowcaseItem } from '../types';
+import {
+  BEFORE_AFTER_SHOWCASE,
   COMPANY_INFO,
   SHOWCASE_CATEGORIES,
   SHOWCASE_ITEMS,
 } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
+import { useReveal } from '../hooks/useReveal';
 
 interface ShowcaseSectionProps {
   lang: Lang;
+  onRequestSimilarProject: (services: ServiceId[], note: string, sourceLabel: string) => void;
 }
 
-export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
+export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSectionProps) {
+  const { ref, visible } = useReveal();
   const [filter, setFilter] = useState<ShowcaseCategory | 'all'>('all');
   const [selectedItem, setSelectedItem] = useState<ShowcaseItem | null>(null);
+  const [sliderPos, setSliderPos] = useState(50);
   const copy = UI_COPY[lang];
+  const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -30,9 +47,23 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
       ? SHOWCASE_ITEMS
       : SHOWCASE_ITEMS.filter((item) => item.category === filter);
 
+  const handleRequestSimilar = (item: ShowcaseItem) => {
+    const mappedServices: ServiceId[] =
+      item.category === 'power' ? ['power'] : ['networking'];
+    const note =
+      lang === 'ar'
+        ? `[استفسار عن مشروع مماثل] ${item.title.ar} — المعايير: ${item.standardsUsed.join(', ')}`
+        : `[Similar Project Inquiry] ${item.title.en} — Standards: ${item.standardsUsed.join(', ')}`;
+    setSelectedItem(null);
+    onRequestSimilarProject(mappedServices, note, item.title[lang]);
+  };
+
   return (
     <section id="showcase" className="bg-[#F0EDE6]/70 py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        ref={ref}
+        className={`reveal ${visible ? 'reveal-visible' : ''} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+      >
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#C9A24D]/15 px-3.5 py-1 text-xs font-bold text-[#8A6719] sm:text-sm">
@@ -57,8 +88,98 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
           </a>
         </div>
 
+        {/* Interactive Before / After Infrastructure Transformation Card */}
+        <div className="mt-10 overflow-hidden rounded-3xl border border-black/10 bg-[#0B1117] text-white shadow-xl">
+          <div className="grid items-center lg:grid-cols-12">
+            <div className="p-6 sm:p-8 lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24D]/35 bg-[#C9A24D]/15 px-3 py-1 text-xs font-bold text-[#E8CA7A]">
+                <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{copy.showcase.sliderInstruction}</span>
+              </span>
+              <h3 className="mt-4 text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                {BEFORE_AFTER_SHOWCASE.title[lang]}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                {BEFORE_AFTER_SHOWCASE.subtitle[lang]}
+              </p>
+
+              <div className="mt-6 space-y-2.5">
+                <div className="flex items-center justify-between text-xs font-bold text-[#E8CA7A]">
+                  <span>{BEFORE_AFTER_SHOWCASE.beforeLabel[lang]}</span>
+                  <span>{BEFORE_AFTER_SHOWCASE.afterLabel[lang]}</span>
+                </div>
+                <input
+                  type="range"
+                  min={5}
+                  max={95}
+                  value={sliderPos}
+                  onChange={(e) => setSliderPos(Number(e.target.value))}
+                  aria-label={copy.showcase.sliderInstruction}
+                  className="gw-slider h-2 w-full cursor-ew-resize rounded-lg bg-white/20"
+                />
+              </div>
+            </div>
+
+            {/* Visual Split Comparison (forced dir="ltr" internally so clip math is deterministic) */}
+            <div
+              dir="ltr"
+              className="relative aspect-[16/10] w-full overflow-hidden bg-[#121A24] select-none lg:col-span-7"
+            >
+              {/* After (Full Base Layer) */}
+              <img
+                src={BEFORE_AFTER_SHOWCASE.afterImage}
+                alt={BEFORE_AFTER_SHOWCASE.afterLabel[lang]}
+                loading="lazy"
+                className="h-full w-full object-cover object-center"
+              />
+
+              {/* Before (Clipped Layer) */}
+              <div
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+              >
+                <img
+                  src={BEFORE_AFTER_SHOWCASE.beforeImage}
+                  alt={BEFORE_AFTER_SHOWCASE.beforeLabel[lang]}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+
+              {/* Divider Line & Handle */}
+              <div
+                className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.85)]"
+                style={{ left: `${sliderPos}%` }}
+              >
+                <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0B1117] bg-gold-shimmer text-[#0B1117] shadow-lg">
+                  <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+                </div>
+              </div>
+
+              {/* Labels */}
+              <span className="pointer-events-none absolute left-3 top-3 rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-xs font-bold text-[#E8CA7A] backdrop-blur-sm">
+                {BEFORE_AFTER_SHOWCASE.beforeLabel[lang]}
+              </span>
+              <span className="pointer-events-none absolute right-3 top-3 rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-sm">
+                {BEFORE_AFTER_SHOWCASE.afterLabel[lang]}
+              </span>
+
+              {/* Transparent Full-Overlay Range Input for Direct Dragging */}
+              <input
+                type="range"
+                min={5}
+                max={95}
+                value={sliderPos}
+                onChange={(e) => setSliderPos(Number(e.target.value))}
+                aria-label={copy.showcase.sliderInstruction}
+                className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+              />
+            </div>
+          </div>
+        </div>
+
         {/* Category Filter Pills */}
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-10 flex flex-wrap gap-2">
           {SHOWCASE_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
@@ -157,7 +278,7 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
         </div>
       </div>
 
-      {/* Full-Resolution Lightbox Modal */}
+      {/* Structured Case Study Lightbox Modal */}
       {selectedItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
@@ -167,7 +288,7 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -183,7 +304,7 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
               <img
                 src={selectedItem.image}
                 alt={selectedItem.imageAlt[lang]}
-                className="max-h-[460px] w-full object-contain"
+                className="max-h-[420px] w-full object-contain"
               />
             </div>
 
@@ -199,34 +320,71 @@ export function ShowcaseSection({ lang }: ShowcaseSectionProps) {
               >
                 {selectedItem.title[lang]}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
-                {selectedItem.summary[lang]}
-              </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {selectedItem.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="rounded-lg bg-[#F0EDE6] px-3 py-1 text-xs font-bold text-[#8A6719]"
-                  >
-                    {tag[lang]}
-                  </span>
-                ))}
+              {/* Challenge & Solution Grid */}
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-black/8 bg-[#F8F7F4] p-4">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#8A6719]">
+                    <Wrench className="h-4 w-4" aria-hidden="true" />
+                    <span>{copy.showcase.challengeHeading}</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                    {selectedItem.challenge[lang]}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-[#C9A24D]/30 bg-[#0B1117] p-4 text-white">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#E8CA7A]">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>{copy.showcase.solutionHeading}</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200">
+                    {selectedItem.solution[lang]}
+                  </p>
+                </div>
               </div>
 
-              {selectedItem.sourceUrl && (
-                <div className="mt-6 border-t border-black/8 pt-5">
+              {/* Standards & Equipment Used */}
+              <div className="mt-5">
+                <div className="text-xs font-bold text-slate-500">
+                  {copy.showcase.standardsHeading}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {selectedItem.standardsUsed.map((std, idx) => (
+                    <span
+                      key={idx}
+                      dir="ltr"
+                      className="rounded-lg bg-[#F0EDE6] px-3 py-1 text-xs font-bold text-[#8A6719]"
+                    >
+                      {std}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Modal Actions */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/8 pt-5">
+                <button
+                  type="button"
+                  onClick={() => handleRequestSimilar(selectedItem)}
+                  className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-5 py-2.5 text-sm font-extrabold text-[#0B1117] shadow-md transition-all hover:brightness-105 active:scale-[0.98]"
+                >
+                  <span>{copy.showcase.requestSimilar}</span>
+                  <ArrowIcon className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                {selectedItem.sourceUrl && (
                   <a
                     href={selectedItem.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-[#0B1117] px-5 py-2.5 text-sm font-bold text-[#E8CA7A] transition-colors hover:bg-[#182230]"
+                    className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-black/15 px-4 py-2.5 text-sm font-bold text-[#0B1117] transition-colors hover:bg-[#F8F7F4]"
                   >
                     <span>{copy.showcase.sourcePost}</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>

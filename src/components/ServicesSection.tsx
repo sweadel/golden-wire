@@ -11,6 +11,7 @@ import {
 import type { Lang, ServiceId } from '../types';
 import { SERVICES } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
+import { useReveal } from '../hooks/useReveal';
 
 interface ServicesSectionProps {
   lang: Lang;
@@ -32,6 +33,7 @@ export function ServicesSection({
   onSelectService,
   onRequestQuoteForService,
 }: ServicesSectionProps) {
+  const { ref, visible } = useReveal();
   const copy = UI_COPY[lang];
   const ArrowIcon = lang === 'ar' ? ArrowUpLeft : ArrowUpRight;
   const current = SERVICES.find((s) => s.id === activeService) ?? SERVICES[0];
@@ -39,7 +41,10 @@ export function ServicesSection({
 
   return (
     <section id="services" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        ref={ref}
+        className={`reveal ${visible ? 'reveal-visible' : ''} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+      >
         {/* Section Heading */}
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#C9A24D]/15 px-3.5 py-1 text-xs font-bold text-[#8A6719] sm:text-sm">

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Check,
   MessageCircle,
@@ -8,8 +8,9 @@ import {
   Building2,
   MapPin,
   Layers,
+  Sparkles,
 } from 'lucide-react';
-import type { Lang, ServiceId } from '../types';
+import type { Lang, QuotePrefill, ServiceId } from '../types';
 import {
   COMPANY_INFO,
   FACILITY_TYPES,
@@ -22,12 +23,14 @@ interface QuoteFormSectionProps {
   lang: Lang;
   selectedServices: ServiceId[];
   onToggleService: (id: ServiceId) => void;
+  prefill: QuotePrefill | null;
 }
 
 export function QuoteFormSection({
   lang,
   selectedServices,
   onToggleService,
+  prefill,
 }: QuoteFormSectionProps) {
   const copy = UI_COPY[lang];
   const [facilityId, setFacilityId] = useState<string>(FACILITY_TYPES[0].id);
@@ -39,6 +42,16 @@ export function QuoteFormSection({
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!prefill) return;
+    setNotes((prev) => {
+      if (!prev.trim()) return prefill.note;
+      if (prev.includes(prefill.note)) return prev;
+      return `${prefill.note}\n${prev}`;
+    });
+    setError(null);
+  }, [prefill]);
 
   const selectedServiceObjects = useMemo(
     () => SERVICES.filter((s) => selectedServices.includes(s.id)),
@@ -66,7 +79,7 @@ export function QuoteFormSection({
         name.trim() ? `الاسم: ${name.trim()}` : null,
         phone.trim() ? `رقم الهاتف: ${phone.trim()}` : null,
         company.trim() ? `الشركة / المشروع: ${company.trim()}` : null,
-        notes.trim() ? `ملاحظات إضافية: ${notes.trim()}` : null,
+        notes.trim() ? `ملاحظات إضافية:\n${notes.trim()}` : null,
       ]
         .filter(Boolean)
         .join('\n');
@@ -82,7 +95,7 @@ export function QuoteFormSection({
       name.trim() ? `Name: ${name.trim()}` : null,
       phone.trim() ? `Phone: ${phone.trim()}` : null,
       company.trim() ? `Company / Project: ${company.trim()}` : null,
-      notes.trim() ? `Additional Notes: ${notes.trim()}` : null,
+      notes.trim() ? `Additional Notes:\n${notes.trim()}` : null,
     ]
       .filter(Boolean)
       .join('\n');
@@ -143,7 +156,17 @@ export function QuoteFormSection({
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-10 grid gap-8 lg:grid-cols-12" noValidate>
+        {prefill && (
+          <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#C9A24D]/40 bg-[#C9A24D]/15 px-4 py-3 text-xs font-semibold text-[#F4DDA0] sm:text-sm">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+            <span>
+              {copy.quote.prefillNotice}{' '}
+              <strong className="text-white">{prefill.sourceLabel}</strong>
+            </span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-8 grid gap-8 lg:grid-cols-12" noValidate>
           {/* Left / Main Form */}
           <div className="space-y-7 rounded-3xl border border-white/10 bg-[#121A24]/95 p-6 shadow-2xl sm:p-8 lg:col-span-7">
             {/* Step 1: Services */}
@@ -308,7 +331,7 @@ export function QuoteFormSection({
                 </label>
                 <textarea
                   id="quote-notes"
-                  rows={3}
+                  rows={4}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={copy.quote.notesPlaceholder}
@@ -317,7 +340,6 @@ export function QuoteFormSection({
               </div>
             </div>
 
-            {/* Inline Error */}
             {error && (
               <div
                 role="alert"
@@ -328,7 +350,6 @@ export function QuoteFormSection({
               </div>
             )}
 
-            {/* Inline Success Feedback */}
             {submitted && (
               <div
                 role="status"
@@ -353,7 +374,6 @@ export function QuoteFormSection({
               </div>
 
               <div className="mt-5 space-y-4">
-                {/* Selected Services */}
                 <div className="rounded-2xl bg-[#0B1117]/70 p-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-400">
                     <Layers className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
@@ -377,7 +397,6 @@ export function QuoteFormSection({
                   )}
                 </div>
 
-                {/* Facility & City */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-2xl bg-[#0B1117]/70 p-4">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
@@ -400,7 +419,12 @@ export function QuoteFormSection({
                   </div>
                 </div>
 
-                {/* Contact Preview */}
+                {notes.trim() && (
+                  <div className="rounded-2xl border border-[#C9A24D]/20 bg-[#0B1117]/70 p-3.5 text-xs leading-relaxed text-slate-300 whitespace-pre-line line-clamp-4">
+                    {notes.trim()}
+                  </div>
+                )}
+
                 {(name.trim() || phone.trim() || company.trim()) && (
                   <div className="rounded-2xl bg-[#0B1117]/70 p-4 text-xs text-slate-300 space-y-1">
                     {name.trim() && <div className="font-bold text-white">{name.trim()}</div>}
@@ -414,7 +438,6 @@ export function QuoteFormSection({
                 )}
               </div>
 
-              {/* Action Buttons */}
               <div className="mt-6 space-y-3">
                 <button
                   type="submit"

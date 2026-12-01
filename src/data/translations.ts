@@ -6,11 +6,12 @@ export const UI_COPY: Record<
     skipToContent: string;
     nav: {
       services: string;
+      estimators: string;
       showcase: string;
-      methodology: string;
-      clients: string;
+      packages: string;
+      faq: string;
       quote: string;
-      contact: string;
+      companyProfile: string;
       requestQuote: string;
     };
     hero: {
@@ -20,6 +21,7 @@ export const UI_COPY: Record<
       subtitle: string;
       primaryCta: string;
       whatsappCta: string;
+      profileCta: string;
       cardTitle: string;
       cardSubtitle: string;
       cardBadge: string;
@@ -33,6 +35,40 @@ export const UI_COPY: Record<
       standardsHeading: string;
       requestThisService: string;
     };
+    estimators: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      tabPower: string;
+      tabNetwork: string;
+      disclaimer: string;
+      power: {
+        workstations: string;
+        servers: string;
+        hvacTons: string;
+        runtime: string;
+        runtimes: { id: string; label: string }[];
+        estLoadKw: string;
+        recUpsKva: string;
+        recGenKva: string;
+        recAts: string;
+        upsOnlyNote: string;
+        headroomNote: string;
+        cta: string;
+      };
+      network: {
+        drops: string;
+        cameras: string;
+        retention: string;
+        daysUnit: string;
+        recSwitches: string;
+        recNvr: string;
+        estStorage: string;
+        flukeCert: string;
+        patchPanels: string;
+        cta: string;
+      };
+    };
     showcase: {
       eyebrow: string;
       title: string;
@@ -41,6 +77,19 @@ export const UI_COPY: Record<
       viewDetails: string;
       closeModal: string;
       sourcePost: string;
+      challengeHeading: string;
+      solutionHeading: string;
+      standardsHeading: string;
+      requestSimilar: string;
+      sliderInstruction: string;
+    };
+    packages: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      slaLabel: string;
+      visitsLabel: string;
+      cta: string;
     };
     methodology: {
       eyebrow: string;
@@ -53,10 +102,28 @@ export const UI_COPY: Record<
       clientsTitle: string;
       clientsSubtitle: string;
     };
+    faq: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+    };
+    profile: {
+      modalTitle: string;
+      modalSubtitle: string;
+      printButton: string;
+      closeButton: string;
+      tenderTag: string;
+      overviewHeading: string;
+      servicesHeading: string;
+      equipmentHeading: string;
+      clientsHeading: string;
+      branchesHeading: string;
+    };
     quote: {
       eyebrow: string;
       title: string;
       subtitle: string;
+      prefillNotice: string;
       step1: string;
       step2: string;
       step3: string;
@@ -88,6 +155,7 @@ export const UI_COPY: Record<
       contactUs: string;
       followFacebook: string;
       followInstagram: string;
+      downloadProfile: string;
       rights: string;
     };
     floating: {
@@ -99,12 +167,13 @@ export const UI_COPY: Record<
   ar: {
     skipToContent: 'الانتقال إلى المحتوى الرئيسي',
     nav: {
-      services: 'الخدمات الهندسية',
-      showcase: 'أعمالنا الميدانية',
-      methodology: 'منهجية ومعداتنا',
-      clients: 'عملاؤنا',
-      quote: 'اطلب عرض سعر',
-      contact: 'تواصل معنا',
+      services: 'الخدمات',
+      estimators: 'الحاسبة الهندسية',
+      showcase: 'أعمالنا',
+      packages: 'عقود الصيانة',
+      faq: 'الأسئلة الشائعة',
+      quote: 'عرض سعر',
+      companyProfile: 'ملف الشركة PDF',
       requestQuote: 'اطلب عرض سعر',
     },
     hero: {
@@ -114,9 +183,10 @@ export const UI_COPY: Record<
       subtitle:
         'في السلك الذهبي لتجارة المعدات الإلكترونية، نصمم وننفذ شبكات الإنترنت ومراكز البيانات المفحوصة بأجهزة Fluke DSX-8000، أنظمة كاميرات المراقبة والتيار الخفيف، المكيفات المركزية، والمولدات الكهربائية وأنظمة UPS بتسليم مفتاح ومعاينة ميدانية مجانية.',
       primaryCta: 'اطلب عرض سعر هندسي',
-      whatsappCta: 'تواصل مباشرة عبر واتساب',
+      whatsappCta: 'تواصل عبر واتساب',
+      profileCta: 'ملف الشركة (PDF / طباعة)',
       cardTitle: 'منظومة هندسية متكاملة للمشاريع',
-      cardSubtitle: 'معاينة مجانية • تنفيذ • فحص Fluke • صيانة',
+      cardSubtitle: 'معاينة مجانية • تنفيذ • فحص Fluke • صيانة SLA',
       cardBadge: 'جاهزية فورية للمشاريع',
     },
     services: {
@@ -129,15 +199,70 @@ export const UI_COPY: Record<
       standardsHeading: 'المعايير والتقنيات المعتمدة',
       requestThisService: 'اطلب عرض سعر لهذه الخدمة',
     },
+    estimators: {
+      eyebrow: 'أدوات التخطيط الهندسي الفوري',
+      title: 'احسب احتياجات منشأتك بدقة قبل طلب العرض',
+      subtitle:
+        'حاسبات هندسية تفاعلية لتقدير قدرات المولدات وأنظمة UPS، أو تحديد سويتشات PoE ومساحة تخزين كاميرات المراقبة وفحص Fluke.',
+      tabPower: 'حاسبة المولدات وأنظمة UPS',
+      tabNetwork: 'حاسبة الشبكات وكاميرات المراقبة',
+      disclaimer:
+        'ملاحظة: الأرقام الناتجة [تقديرية] لأغراض التخطيط الأولي، ويتم اعتماد القياسات النهائية عبر المعاينة الميدانية المجانية.',
+      power: {
+        workstations: 'عدد محطات العمل / أجهزة الحاسوب',
+        servers: 'عدد الخوادم (Servers / Racks)',
+        hvacTons: 'أحمال التكييف الحرج (طن تبريد)',
+        runtime: 'مدة التشغيل الاحتياطي المطلوبة',
+        runtimes: [
+          { id: '15m', label: '15 دقيقة (UPS فقط)' },
+          { id: '1h', label: '1 ساعة (UPS ممتد)' },
+          { id: '4h', label: '4 ساعات (UPS + مولد)' },
+          { id: '8h+', label: '+8 ساعات (مولد ديزل + ATS)' },
+        ],
+        estLoadKw: 'الحمل الفعلي [تقديري]',
+        recUpsKva: 'قدرة UPS الموصى بها [تقديري]',
+        recGenKva: 'قدرة المولد الموصى بها [تقديري]',
+        recAts: 'لوحة التحويل (ATS) المقترحة',
+        upsOnlyNote: 'نظام Online UPS كافٍ (مولد اختياري)',
+        headroomNote: 'شامل هامش أمان هندسي 25% ومعامل قدرة 0.8',
+        cta: 'اطلب عرض سعر لهذه المواصفة',
+      },
+      network: {
+        drops: 'عدد نقاط الشبكة (RJ45 / Fiber)',
+        cameras: 'عدد كاميرات المراقبة (IP 4K)',
+        retention: 'مدة حفظ التسجيلات',
+        daysUnit: 'يوم',
+        recSwitches: 'سويتشات PoE+ المقترحة [تقديري]',
+        recNvr: 'جهاز التسجيل (NVR) المقترح',
+        estStorage: 'مساحة التخزين (H.265+) [تقديري]',
+        flukeCert: 'نقاط فحص Fluke DSX-8000',
+        patchPanels: 'لوحات الربط (24-Port Patch Panels)',
+        cta: 'اطلب عرض سعر لهذه المواصفة',
+      },
+    },
     showcase: {
-      eyebrow: 'من أرض الواقع — صور حقيقية لمشاريعنا',
+      eyebrow: 'من أرض الواقع — صور ودراسات حالة حقيقية',
       title: 'معرض أعمالنا الميدانية في الأردن',
       subtitle:
         'لقطات فعلية من تنفيذ فريق السلك الذهبي لمراكز البيانات المصغرة، الكابلات المهيكلة، اختبارات Fluke الميدانية، والمولدات واللوحات الكهربائية.',
       visitFacebook: 'زيارة صفحتنا الرسمية على فيسبوك',
-      viewDetails: 'عرض الصورة والتفاصيل',
+      viewDetails: 'دراسة الحالة والتفاصيل',
       closeModal: 'إغلاق',
       sourcePost: 'تابعنا على فيسبوك',
+      challengeHeading: 'التحدي الهندسي',
+      solutionHeading: 'الحل المنفّذ',
+      standardsHeading: 'المعايير والمعدات المستخدمة',
+      requestSimilar: 'اطلب مشروعاً مماثلاً',
+      sliderInstruction: 'اسحب للمقارنة بين قبل وبعد',
+    },
+    packages: {
+      eyebrow: 'عقود الصيانة السنوية (AMC) واتفاقيات SLA',
+      title: 'باقات صيانة وقائية تضمن استمرارية منشأتك',
+      subtitle:
+        'خطط مرنة للشركات والمؤسسات ومراكز البيانات تشمل الزيارات الدورية، فحوصات Fluke، صيانة التكييف والمولدات وزمن استجابة مضمون.',
+      slaLabel: 'زمن الاستجابة',
+      visitsLabel: 'الزيارات الوقائية',
+      cta: 'اطلب عرض سعر لهذه الباقة',
     },
     methodology: {
       eyebrow: 'كيف نعمل',
@@ -153,11 +278,30 @@ export const UI_COPY: Record<
       clientsSubtitle:
         'نفخر بتنفيذ مشاريع البنية التحتية والشبكات والطاقة لنخبة من أبرز المؤسسات والجامعات وشركات المرافق في المملكة الأردنية الهاشمية.',
     },
+    faq: {
+      eyebrow: 'أسئلة شائعة للمهندسين والمشتريات',
+      title: 'إجابات واضحة حول التنفيذ والفحص والضمان',
+      subtitle:
+        'أبرز الاستفسارات التي تصلنا من مدراء تقنية المعلومات وأقسام المشتريات والعطاءات في الأردن.',
+    },
+    profile: {
+      modalTitle: 'ملف الشركة التعريفي (جاهز للعطاءات و RFP)',
+      modalSubtitle: 'نسخة رسمية مختصرة قابلة للطباعة أو الحفظ بصيغة PDF لتقديمها لأقسام المشتريات والعطاءات.',
+      printButton: 'طباعة / حفظ كـ PDF',
+      closeButton: 'إغلاق',
+      tenderTag: 'وثيقة تعريفية معتمدة للعطاءات والمشتريات • RFP / Tender Profile',
+      overviewHeading: 'نبذة عن الشركة',
+      servicesHeading: 'القطاعات الهندسية الأساسية',
+      equipmentHeading: 'أجهزة الفحص ولحام الألياف المعتمدة',
+      clientsHeading: 'أبرز العملاء والمؤسسات',
+      branchesHeading: 'الفروع وبيانات التواصل الرسمية',
+    },
     quote: {
       eyebrow: 'عرض سعر ذكي وفوري',
       title: 'جهّز طلب عرض السعر خلال دقيقة واحدة',
       subtitle:
         'حدد الخدمات المطلوبة ونوع المنشأة والمدينة، وسيتم تجهيز ملخص هندسي منسّق لإرساله مباشرة إلى فريقنا عبر واتساب.',
+      prefillNotice: 'تمت إضافة المواصفة المختارة تلقائياً إلى تفاصيل طلبك:',
       step1: '1. اختر الخدمات المطلوبة',
       step2: '2. نوع المنشأة والموقع',
       step3: '3. بيانات التواصل والتفاصيل',
@@ -189,6 +333,7 @@ export const UI_COPY: Record<
       contactUs: 'الفروع والتواصل',
       followFacebook: 'صفحتنا على فيسبوك',
       followInstagram: 'إنستغرام',
+      downloadProfile: 'ملف الشركة (PDF / طباعة)',
       rights: 'جميع الحقوق محفوظة © السلك الذهبي لتجارة المعدات الإلكترونية',
     },
     floating: {
@@ -200,11 +345,12 @@ export const UI_COPY: Record<
     skipToContent: 'Skip to main content',
     nav: {
       services: 'Services',
-      showcase: 'Field Projects',
-      methodology: 'Equipment & Process',
-      clients: 'Clients',
-      quote: 'Request Quote',
-      contact: 'Contact',
+      estimators: 'Estimators',
+      showcase: 'Projects',
+      packages: 'AMC / SLA',
+      faq: 'FAQ',
+      quote: 'Quote',
+      companyProfile: 'Company Profile',
       requestQuote: 'Request Quote',
     },
     hero: {
@@ -214,7 +360,8 @@ export const UI_COPY: Record<
       subtitle:
         'Golden Wire Electronic Equipment Trading designs and delivers Fluke DSX-8000 certified networking & data centers, CCTV & low-current systems, central HVAC, and backup generators & UPS — backed by free site surveys and full documentation.',
       primaryCta: 'Request Engineering Quote',
-      whatsappCta: 'Chat on WhatsApp',
+      whatsappCta: 'WhatsApp Direct',
+      profileCta: 'Company Profile (PDF)',
       cardTitle: 'Integrated B2B Infrastructure Suite',
       cardSubtitle: 'Free Survey • Turnkey Build • Fluke Test • SLA',
       cardBadge: 'Turnkey Delivery Ready',
@@ -229,15 +376,70 @@ export const UI_COPY: Record<
       standardsHeading: 'Standards & Technologies',
       requestThisService: 'Request Quote for This Division',
     },
+    estimators: {
+      eyebrow: 'Interactive Engineering Tools',
+      title: 'Size Your Infrastructure Before Requesting a Proposal',
+      subtitle:
+        'Use our real-time B2B engineering calculators to estimate UPS/Generator kVA capacity or PoE switch ports, NVR storage, and Fluke test scope.',
+      tabPower: 'UPS & Generator Load Estimator',
+      tabNetwork: 'Network & CCTV Sizing Estimator',
+      disclaimer:
+        'Note: Calculated outputs are [estimated] for preliminary planning; exact sizing is finalized during our free on-site engineering survey.',
+      power: {
+        workstations: 'Workstations / Office PCs',
+        servers: 'Servers / Network Racks',
+        hvacTons: 'Critical HVAC Cooling (Tons)',
+        runtime: 'Desired Backup Runtime',
+        runtimes: [
+          { id: '15m', label: '15 min (UPS Only)' },
+          { id: '1h', label: '1 hr (Extended UPS)' },
+          { id: '4h', label: '4 hrs (UPS + Gen)' },
+          { id: '8h+', label: '8h+ (Diesel Gen + ATS)' },
+        ],
+        estLoadKw: 'Active Load [estimated]',
+        recUpsKva: 'Recommended UPS [estimated]',
+        recGenKva: 'Recommended Generator [estimated]',
+        recAts: 'Recommended ATS Panel',
+        upsOnlyNote: 'Online UPS sufficient (Generator optional)',
+        headroomNote: 'Includes 25% engineering headroom at 0.8 PF',
+        cta: 'Request Quote for This Spec',
+      },
+      network: {
+        drops: 'RJ45 / Fiber Network Drops',
+        cameras: 'IP Surveillance Cameras (4K)',
+        retention: 'Video Retention Policy',
+        daysUnit: 'days',
+        recSwitches: 'PoE+ Switches [estimated]',
+        recNvr: 'Recommended NVR Channels',
+        estStorage: 'H.265+ Storage [estimated]',
+        flukeCert: 'Fluke DSX-8000 Certified Links',
+        patchPanels: '24-Port Patch Panels',
+        cta: 'Request Quote for This Spec',
+      },
+    },
     showcase: {
-      eyebrow: 'From the Field — Real Project Photography',
+      eyebrow: 'From the Field — Real Photography & Case Studies',
       title: 'Our Real Field Projects Across Jordan',
       subtitle:
         'Authentic photography of Golden Wire Micro Data Centers, structured cabling dressing, live Fluke testing, industrial generators, and electrical control panels.',
       visitFacebook: 'Visit Official Facebook Page',
-      viewDetails: 'View Full Photo & Details',
+      viewDetails: 'View Case Study',
       closeModal: 'Close',
       sourcePost: 'Follow on Facebook',
+      challengeHeading: 'Engineering Challenge',
+      solutionHeading: 'Delivered Solution',
+      standardsHeading: 'Standards & Equipment Used',
+      requestSimilar: 'Request a Similar Project',
+      sliderInstruction: 'Drag to compare before & after',
+    },
+    packages: {
+      eyebrow: 'Annual Maintenance Contracts (AMC) & SLA Tiers',
+      title: 'Preventive Maintenance Built for Zero-Downtime Operations',
+      subtitle:
+        'Structured B2B service tiers covering scheduled visits, Fluke diagnostics, CCTV audits, HVAC servicing, and generator/UPS load readiness.',
+      slaLabel: 'SLA Response',
+      visitsLabel: 'Preventive Visits',
+      cta: 'Request Quote for This Tier',
     },
     methodology: {
       eyebrow: 'How We Deliver',
@@ -253,11 +455,30 @@ export const UI_COPY: Record<
       clientsSubtitle:
         'Proud to deliver mission-critical network, data center, and power infrastructure for universities, government bodies, and national utilities across Jordan.',
     },
+    faq: {
+      eyebrow: 'Engineering & Procurement FAQ',
+      title: 'Clear Answers on Testing, Coverage & Warranties',
+      subtitle:
+        'Key technical and commercial questions frequently asked by IT directors and procurement teams across Jordan.',
+    },
+    profile: {
+      modalTitle: 'Company Profile (RFP & Tender Ready)',
+      modalSubtitle: 'Print-optimized official corporate summary ready to save as PDF for procurement and tender submissions.',
+      printButton: 'Print / Save as PDF',
+      closeButton: 'Close',
+      tenderTag: 'Official Corporate & Tender Capability Profile • RFP Ready',
+      overviewHeading: 'Corporate Overview',
+      servicesHeading: 'Core Engineering Divisions',
+      equipmentHeading: 'Certified Testing & Splicing Inventory',
+      clientsHeading: 'Selected Institutional Clients',
+      branchesHeading: 'Official Branches & Contacts',
+    },
     quote: {
       eyebrow: 'Smart Instant Quote',
       title: 'Build Your Engineering Quote in 60 Seconds',
       subtitle:
         'Select your required systems, facility type, and city to generate a structured engineering brief ready to send via WhatsApp.',
+      prefillNotice: 'Your selected engineering specification was pre-filled:',
       step1: '1. Select Required Services',
       step2: '2. Facility Type & City',
       step3: '3. Contact Details & Notes',
@@ -289,6 +510,7 @@ export const UI_COPY: Record<
       contactUs: 'Branches & Contact',
       followFacebook: 'Facebook Page',
       followInstagram: 'Instagram',
+      downloadProfile: 'Company Profile (PDF)',
       rights: 'All rights reserved © Golden Wire Electronic Equipment Trading',
     },
     floating: {

@@ -28,6 +28,9 @@ export interface ShowcaseItem {
   category: ShowcaseCategory;
   title: LocalizedText;
   summary: LocalizedText;
+  challenge: LocalizedText;
+  solution: LocalizedText;
+  standardsUsed: string[];
   date: LocalizedText;
   location: LocalizedText;
   image: string;
@@ -69,4 +72,29 @@ export interface CompanyInfo {
   facebookUrl: string;
   instagramUrl: string;
   websiteUrl: string;
+}
+
+export interface AmcPackage {
+  id: string;
+  name: LocalizedText;
+  badge?: LocalizedText;
+  audience: LocalizedText;
+  slaResponse: LocalizedText;
+  visitFrequency: LocalizedText;
+  highlighted?: boolean;
+  servicesIncluded: ServiceId[];
+  features: LocalizedText[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: LocalizedText;
+  answer: LocalizedText;
+}
+
+export interface QuotePrefill {
+  services: ServiceId[];
+  note: string;
+  sourceLabel: string;
+  timestamp: number;
 }

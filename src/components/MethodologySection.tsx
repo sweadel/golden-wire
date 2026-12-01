@@ -5,17 +5,22 @@ import {
   REAL_CLIENTS,
 } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
+import { useReveal } from '../hooks/useReveal';
 
 interface MethodologySectionProps {
   lang: Lang;
 }
 
 export function MethodologySection({ lang }: MethodologySectionProps) {
+  const { ref, visible } = useReveal();
   const copy = UI_COPY[lang];
 
   return (
     <section id="methodology" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        ref={ref}
+        className={`reveal ${visible ? 'reveal-visible' : ''} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+      >
         {/* 4-Step Engineering Methodology */}
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#C9A24D]/15 px-3.5 py-1 text-xs font-bold text-[#8A6719] sm:text-sm">

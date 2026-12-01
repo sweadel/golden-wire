@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, ExternalLink, Globe } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, ExternalLink, Globe, FileText } from 'lucide-react';
 import type { Lang, ServiceId } from '../types';
 import { COMPANY_INFO, SERVICES } from '../data/companyData';
 import { UI_COPY } from '../data/translations';
@@ -6,9 +6,10 @@ import { UI_COPY } from '../data/translations';
 interface FooterProps {
   lang: Lang;
   onSelectService: (id: ServiceId) => void;
+  onOpenProfile: () => void;
 }
 
-export function Footer({ lang, onSelectService }: FooterProps) {
+export function Footer({ lang, onSelectService, onOpenProfile }: FooterProps) {
   const copy = UI_COPY[lang];
 
   return (
@@ -31,6 +32,14 @@ export function Footer({ lang, onSelectService }: FooterProps) {
               {COMPANY_INFO.tagline[lang]}
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] transition-all hover:brightness-105 active:scale-[0.98]"
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{copy.footer.downloadProfile}</span>
+              </button>
               <a
                 href={COMPANY_INFO.facebookUrl}
                 target="_blank"
@@ -62,18 +71,23 @@ export function Footer({ lang, onSelectService }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#estimators" className="transition-colors hover:text-[#E8CA7A]">
+                  {copy.nav.estimators}
+                </a>
+              </li>
+              <li>
                 <a href="#showcase" className="transition-colors hover:text-[#E8CA7A]">
                   {copy.nav.showcase}
                 </a>
               </li>
               <li>
-                <a href="#methodology" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.methodology}
+                <a href="#packages" className="transition-colors hover:text-[#E8CA7A]">
+                  {copy.nav.packages}
                 </a>
               </li>
               <li>
-                <a href="#clients" className="transition-colors hover:text-[#E8CA7A]">
-                  {copy.nav.clients}
+                <a href="#faq" className="transition-colors hover:text-[#E8CA7A]">
+                  {copy.nav.faq}
                 </a>
               </li>
               <li>
