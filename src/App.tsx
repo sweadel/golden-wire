@@ -87,47 +87,49 @@ export function App() {
         />
 
         <main id="main-content" className="flex-1">
-          {route === '/' && (
-            <HomePage
-              lang={lang}
-              onNavigate={navigate}
-              onSelectServiceAndGo={handleSelectServiceAndGo}
-              onOpenProfile={() => setProfileOpen(true)}
-            />
-          )}
+          <div key={route} className="animate-page-in">
+            {route === '/' && (
+              <HomePage
+                lang={lang}
+                onNavigate={navigate}
+                onSelectServiceAndGo={handleSelectServiceAndGo}
+                onOpenProfile={() => setProfileOpen(true)}
+              />
+            )}
 
-          {route === '/services' && (
-            <ServicesPage
-              lang={lang}
-              activeService={activeService}
-              onSelectService={setActiveService}
-              onRequestQuoteForService={handleRequestQuoteForService}
-            />
-          )}
+            {route === '/services' && (
+              <ServicesPage
+                lang={lang}
+                activeService={activeService}
+                onSelectService={setActiveService}
+                onRequestQuoteForService={handleRequestQuoteForService}
+              />
+            )}
 
-          {route === '/projects' && (
-            <ProjectsPage
-              lang={lang}
-              onRequestSimilarProject={handleApplySpecToQuote}
-            />
-          )}
+            {route === '/projects' && (
+              <ProjectsPage
+                lang={lang}
+                onRequestSimilarProject={handleApplySpecToQuote}
+              />
+            )}
 
-          {route === '/tools' && (
-            <ToolsPage
-              lang={lang}
-              onApplySpecToQuote={handleApplySpecToQuote}
-            />
-          )}
+            {route === '/tools' && (
+              <ToolsPage
+                lang={lang}
+                onApplySpecToQuote={handleApplySpecToQuote}
+              />
+            )}
 
-          {route === '/contact' && (
-            <ContactPage
-              lang={lang}
-              selectedServices={quoteServices}
-              onToggleService={handleToggleQuoteService}
-              prefill={quotePrefill}
-              onOpenProfile={() => setProfileOpen(true)}
-            />
-          )}
+            {route === '/contact' && (
+              <ContactPage
+                lang={lang}
+                selectedServices={quoteServices}
+                onToggleService={handleToggleQuoteService}
+                prefill={quotePrefill}
+                onOpenProfile={() => setProfileOpen(true)}
+              />
+            )}
+          </div>
         </main>
 
         <Footer

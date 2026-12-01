@@ -136,4 +136,26 @@ All files are saved under: `C:/Users/Adel.S/.gemini/antigravity/scratch/golden-w
 2. **Facebook Profile (`profile.php?id=100089496614310`) Status:**
    - Confirmed public page title: **Golden Wire | Amman**, featuring the Golden Wire circular logo, gold/grey geometric cover banner, intro mentioning UPS & equipment, "Always open" / "Online booking" badges, a video post, and patch-panel/rack photos.
    - **Blocked/Auth Wall:** Unauthenticated browser access triggers Facebook's login modal (`See more from Golden Wire | Amman`), blocking scrolling through full post text and downloading high-res Facebook photo albums without logging in. Per guidelines, no auth wall was bypassed; all real project photos, client logos, equipment photos, and verified contact details were instead extracted cleanly from their official website `goldenwire.net`.
-3. **Minor Download Timeouts:** 3 of the 18 gallery images on `goldenwire.net` (`h-1.jpg`, `hhh.jpg`, `hvg.jpg`) timed out/reset on the origin server; the remaining **15 real project photos + 3 equipment photos + 9 client logos (27 verified assets total)** downloaded cleanly and were visually inspected.
+3. **Second-Pass Media Discovery & Video Audit (Added 8 High-Res Verified Assets):**
+   - Retried and downloaded the 3 previously timed-out real field photos from `goldenwire.net/our-works/` (`project-06-h-1.jpg`, `project-07-hhh.jpg`, `project-08-hvg.jpg`).
+   - Audited all **139 public media items** in `goldenwire.net/wp-json/wp/v2/media` and visually vetted candidates to add **5 more clean, high-res, non-duplicate, non-watermarked images** (rejecting theme placeholders, low-res crops, and unrelated stock).
+   - **Total Verified Assets in `public/assets/from-company/`:** 20 project photos + 3 HD service visuals + 3 equipment photos + 9 real client logos = **35 verified assets**.
+
+### 6.1 Newly Added Second-Pass Assets (8 Files)
+
+| Filename | Dimensions | Category | Arabic Caption | English Caption | Source |
+|---|---|---|---|---|---|
+| `project-06-h-1.jpg` | 1200×1600 | Data Center | صف خزائن مركز بيانات متكامل (Schneider Electric) بأبواب زجاجية وأرضية مرتفعة وكاميرا مراقبة | Full row of Schneider Electric glass-door Data Center cabinets with raised floor & dome CCTV | `goldenwire.net/our-works/` |
+| `project-07-hhh.jpg` | 1319×879 (16:9) | Data Center & Precision HVAC | ممر تبريد مغلق لمركز بيانات مؤسسي مجهز بوحدات تكييف دقيق (Vertiv Liebert CW) ومسارات ألياف علوية | Enterprise Data Center cold-aisle containment with Vertiv Liebert CW precision HVAC units | `goldenwire.net/our-works/` |
+| `project-08-hvg.jpg` | 651×1156 | Structured Cabling | خزانة شبكات جدارية منظمة بدقة مع كابلات ربط قصيرة وتوصيلات ألياف ضوئية | Neat wall-mount network switch cabinet with dressed short-patch cords & fiber uplinks | `goldenwire.net/our-works/` |
+| `project-19-electrical-ats-panel.jpg` | 1204×1600 | Electrical & Generators | تجميع وتوصيل لوحة قواطع وتحويل كهربائي (ATS/MDB) للمنشآت الصناعية والتجارية | Industrial electrical breaker & ATS distribution panel assembly with clean trunking | `goldenwire.net` WP Media (`tyh.jpg`) |
+| `project-20-engineer-datacenter-fiber.jpg` | 1200×1600 | Data Center | مهندس السلك الذهبي بالزي الرسمي أثناء توصيل واختبار كابلات الألياف الضوئية داخل غرفة الخوادم | Uniformed Golden Wire engineer patching & testing OM3/OM4 fiber inside a server cabinet | `goldenwire.net` WP Media (`a-1.jpg`) |
+| `service-cctv-systems.jpg` | 1761×991 (16:9) | CCTV & Low Current | أنظمة كاميرات المراقبة الذكية (IP و Analog) مع المراقبة المباشرة عبر الهواتف الذكية | Smart IP & Analog CCTV surveillance systems with mobile remote monitoring | `goldenwire.net/services/` |
+| `service-fiber-switches-hd.jpg` | 1920×1080 (16:9) | Networking & Fiber | منافذ سويتشات الشبكة عالية السرعة وتوصيلات الألياف الضوئية والكابلات المهيكلة | High-speed enterprise network switches with fiber optic & structured copper uplinks | `goldenwire.net` WP Media |
+| `service-cabling-racks-hd.jpg` | 2560×1707 (3:2) | Structured Cabling | تنظيم هندسي متماثل لكابلات الشبكة عالية الكثافة داخل خزائن مراكز البيانات | Symmetrical high-density structured cabling architecture inside Data Center racks | `goldenwire.net` WP Media |
+
+### 6.2 Public Video Availability Audit
+- **`goldenwire.net` (139 WP media items):** **0 video files** (`.mp4`, `.webm`, `.mov`).
+- **YouTube / LinkedIn / TikTok:** **0 publicly indexed Golden Wire Jordan videos**.
+- **Facebook (`profile.php?id=100089496614310`) & Instagram (`@golden_wire1`):** Facebook shows 1 video post thumbnail behind its unauthenticated login modal (`See more from Golden Wire | Amman`), and Instagram is login-gated. No public unauthenticated downloadable video exists without bypassing a login wall.
+- **Recommendation for `@builder`:** Use the 8 newly added high-res photos (especially the wide 16:9 `project-07-hhh.jpg` Data Center + Vertiv HVAC, `service-cctv-systems.jpg`, `service-fiber-switches-hd.jpg`, and authentic field shots `project-06-h-1.jpg`, `project-19-electrical-ats-panel.jpg`, `project-20-engineer-datacenter-fiber.jpg`) in the Projects gallery and to compile a smooth `public/assets/golden-wire-showreel.mp4` (or keep/enhance the interactive Cinema Showreel).

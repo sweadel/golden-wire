@@ -117,6 +117,11 @@ export const SERVICES: ServicePillar[] = [
       ar: 'تصميم وتنفيذ شبكات الحاسوب والكابلات المهيكلة (Cat6 / Cat6A / Cat7 / Cat7A / Cat8 والألياف الضوئية) وتجهيز غرف الخوادم ومراكز البيانات ومراكز البيانات المصغرة (Micro Data Centers) بفريق لحام ألياف ضوئية متخصص واختبار كل نقطة بأجهزة Fluke Networks DSX-8000.',
       en: 'Turnkey design, supply, and implementation of Cat6 through Cat8 copper and fiber-optic structured cabling, Micro Data Centers, full server room engineering, fusion splicing (Fujikura & FITEL), and Fluke Networks DSX-8000 certification.',
     },
+    image: asset('assets/from-company/service-fiber-switches-hd.jpg'),
+    imageAlt: {
+      ar: 'سويتشات شبكات مؤسسية وتوصيلات الألياف الضوئية عالية السرعة',
+      en: 'Enterprise network switches and high-speed fiber optic ports',
+    },
     specs: [
       {
         ar: 'تمديد وتنسيق كابلات Cat6 / Cat6A / Cat7 / Cat8 والألياف الضوئية (Active & Passive)',
@@ -163,6 +168,11 @@ export const SERVICES: ServicePillar[] = [
       ar: 'توريد وتركيب وبرمجة أنظمة كاميرات المراقبة الشبكية (IP CCTV) والتناظرية (Analog) عالية الدقة مع رؤية ليلية وتغطية شاملة 360° وتنبيهات الحركة، إضافة إلى أنظمة التحكم بالدخول والتيار الخفيف المتكاملة للمؤسسات والمباني التجارية.',
       en: 'Supply, installation, and programming of IP and Analog CCTV surveillance systems featuring night vision, 360° panoramic coverage, motion alerts, remote mobile monitoring, and integrated low-current security systems.',
     },
+    image: asset('assets/from-company/service-cctv-systems.jpg'),
+    imageAlt: {
+      ar: 'أنظمة كاميرات المراقبة الشبكية والتيار الخفيف',
+      en: 'Enterprise IP and Analog CCTV surveillance systems',
+    },
     specs: [
       {
         ar: 'توريد وتركيب وبرمجة كاميرات IP و Analog بدقة 4K ورؤية ليلية وتغطية 360°',
@@ -206,8 +216,13 @@ export const SERVICES: ServicePillar[] = [
       en: 'High-efficiency central air conditioning & 24/7 server room thermal control',
     },
     description: {
-      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، الباكج، التكييف المخفي Ducted Split) وحلول التبريد الدقيق لغرف الخوادم ومراكز البيانات لضمان استقرار الأجهزة الإلكترونية وتوفير الطاقة.',
-      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, package and concealed ducted units, plus precision cooling designed for server rooms and mission-critical IT infrastructure.',
+      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، الباكج، التكييف المخفي Ducted Split) وحلول التبريد الدقيق لغرف الخوادم ومراكز البيانات (مثل وحدات Vertiv Liebert CW) لضمان استقرار الأجهزة الإلكترونية وتوفير الطاقة.',
+      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, package and concealed ducted units, plus precision cooling (such as Vertiv Liebert CW) for server rooms and mission-critical IT infrastructure.',
+    },
+    image: asset('assets/from-company/project-07-hhh.jpg'),
+    imageAlt: {
+      ar: 'تكييف دقيق لمركز بيانات بوحدات Vertiv Liebert CW واحتواء الممر البارد',
+      en: 'Enterprise data center cold-aisle containment with Vertiv Liebert CW precision HVAC units',
     },
     specs: [
       {
@@ -227,14 +242,14 @@ export const SERVICES: ServicePillar[] = [
         en: 'Scheduled preventive maintenance to maximize uptime and energy efficiency',
       },
     ],
-    standards: ['ASHRAE Standards', 'Inverter VRF/VRV', 'Precision Cooling', 'SMACNA Ducting'],
+    standards: ['ASHRAE Standards', 'Inverter VRF/VRV', 'Vertiv Precision Cooling', 'SMACNA Ducting'],
     deliverables: [
       { ar: 'حساب الأحمال الحرارية للمنشأة وغرف السيرفرات', en: 'Facility & Server Room Thermal Load Study' },
       { ar: 'مخططات الدكت وتوزيع مخارج الهواء', en: 'Ducting & Airflow Distribution Plans' },
       { ar: 'اختبار التبريد وموازنة التدفق والتشغيل', en: 'Testing, Commissioning & Air Balancing' },
     ],
     metricLabel: { ar: 'كفاءة التشغيل', en: 'Operating Efficiency' },
-    metricValue: 'Inverter VRF',
+    metricValue: 'VRF & CRAC',
   },
   {
     id: 'power',
@@ -254,6 +269,11 @@ export const SERVICES: ServicePillar[] = [
     description: {
       ar: 'توريد وتركيب وتشغيل المولدات الكهربائية الصناعية (مثل Cummins و Perkins) داخل غرف مجهزة أو كواتم صوت، تجميع لوحات التوزيع والتحويل الأوتوماتيكي (MDB / ATS)، وأنظمة UPS و PDU لمراكز البيانات والأحمال الحساسة.',
       en: 'Turnkey supply and installation of industrial diesel generators (including Cummins & Perkins), custom main distribution & ATS panels, and Online Double-Conversion UPS & rack PDU systems for uninterrupted operations.',
+    },
+    image: asset('assets/from-company/project-16-tumuy.jpg'),
+    imageAlt: {
+      ar: 'توريد وتركيب مولد كهربائي صناعي Cummins داخل غرفة مجهزة',
+      en: 'Industrial Cummins backup power generator installation in dedicated room',
     },
     specs: [
       {
@@ -288,7 +308,8 @@ export const SHOWCASE_CATEGORIES: { id: ShowcaseCategory | 'all'; label: Localiz
   { id: 'all', label: { ar: 'جميع المشاريع', en: 'All Projects' } },
   { id: 'datacenter', label: { ar: 'مراكز البيانات', en: 'Data Centers' } },
   { id: 'cabling', label: { ar: 'الشبكات وفحص Fluke', en: 'Cabling & Fluke' } },
-  { id: 'power', label: { ar: 'المولدات واللوحات الكهربائية', en: 'Generators & Power' } },
+  { id: 'hvac', label: { ar: 'التكييف الدقيق', en: 'Precision HVAC' } },
+  { id: 'power', label: { ar: 'المولدات واللوحات', en: 'Generators & Power' } },
 ];
 
 export const BEFORE_AFTER_SHOWCASE = {
@@ -307,6 +328,72 @@ export const BEFORE_AFTER_SHOWCASE = {
 };
 
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
+  {
+    id: 'project-07',
+    category: 'hvac',
+    title: {
+      ar: 'تكييف دقيق واحتواء الممر البارد لمركز بيانات (Vertiv Liebert)',
+      en: 'Enterprise Data Center Precision Cooling & Cold-Aisle Containment',
+    },
+    summary: {
+      ar: 'تجهيز مركز بيانات متكامل بوحدات التكييف الدقيق Vertiv Liebert CW واحتواء الممر البارد ومسارات الألياف الضوئية العلوية.',
+      en: 'Full enterprise Data Center environment featuring Vertiv Liebert CW precision CRAC cooling, cold-aisle containment, and overhead fiber raceways.',
+    },
+    challenge: {
+      ar: 'الحفاظ على درجة حرارة ورطوبة ثابتة 24/7 لصفوف خوادم عالية الكثافة مع فصل تام بين الهواء البارد والساخن.',
+      en: 'Maintaining strict 24/7 thermal and humidity tolerances for high-density server rows with complete hot/cold aisle separation.',
+    },
+    solution: {
+      ar: 'تكامل وحدات تبريد دقيق Vertiv Liebert CW مع نظام احتواء الممر البارد ومسارات علوية منفصلة لكابلات الألياف والطاقة.',
+      en: 'Integrated Vertiv Liebert CW precision cooling units with cold-aisle containment doors and segregated overhead fiber/power trays.',
+    },
+    standardsUsed: ['Vertiv Liebert CW', 'Cold-Aisle Containment', 'ASHRAE TC 9.9', 'Overhead Fiber Tray'],
+    date: { ar: 'مراكز البيانات والتبريد', en: 'Data Center & Precision HVAC' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/project-07-hhh.jpg'),
+    imageAlt: {
+      ar: 'مركز بيانات مجهز بوحدات التكييف الدقيق Vertiv Liebert CW واحتواء الممر البارد',
+      en: 'Enterprise Data Center cold-aisle containment with Vertiv Liebert CW precision HVAC units',
+    },
+    tags: [
+      { ar: 'تكييف دقيق CRAC', en: 'Precision Cooling' },
+      { ar: 'مركز بيانات', en: 'Data Center' },
+    ],
+    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+  {
+    id: 'project-06',
+    category: 'datacenter',
+    title: {
+      ar: 'صف خزائن مركز بيانات متكامل (Schneider Electric) مع أرضية مرتفعة',
+      en: 'Full Row Schneider Electric Data Center Cabinets & Raised Floor',
+    },
+    summary: {
+      ar: 'توريد وتثبيت صف متكامل من خزائن Schneider Electric ذات الأبواب الزجاجية فوق أرضية مرتفعة مع مراقبة CCTV داخلية.',
+      en: 'Turnkey installation of a full row of glass-door Schneider Electric server cabinets over raised flooring with ceiling dome surveillance.',
+    },
+    challenge: {
+      ar: 'إنشاء غرفة خوادم مؤسسية قابلة للتوسع مع توزيع هواء تبريد أسفل الأرضية المرتفعة وحماية فيزيائية ومراقبة شاملة.',
+      en: 'Building a scalable institutional server room with under-floor pressurized cooling airflow, physical security, and full dome CCTV coverage.',
+    },
+    solution: {
+      ar: 'تركيب صف خزائن Schneider Electric بمحاذاة هندسية دقيقة فوق الأرضية المرتفعة وربطها بكاميرات مراقبة وإنارة متوازنة.',
+      en: 'Aligned a full row of Schneider Electric racks on raised flooring with integrated ceiling dome surveillance and structured under-floor feeds.',
+    },
+    standardsUsed: ['Schneider Electric', 'Raised Floor', 'TIA-942', 'Dome CCTV'],
+    date: { ar: 'مشاريع مراكز البيانات', en: 'Enterprise Data Center' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/project-06-h-1.jpg'),
+    imageAlt: {
+      ar: 'صف خزائن Schneider Electric لمركز بيانات مع أرضية مرتفعة',
+      en: 'Schneider Electric full row of glass-door Data Center cabinets with raised floor',
+    },
+    tags: [
+      { ar: 'خزائن Schneider', en: 'Schneider Racks' },
+      { ar: 'أرضية مرتفعة', en: 'Raised Floor' },
+    ],
+    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
   {
     id: 'project-01',
     category: 'datacenter',
@@ -337,72 +424,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     tags: [
       { ar: 'مركز بيانات مصغر', en: 'Micro Data Center' },
       { ar: 'تسليم مفتاح', en: 'Turnkey' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-05',
-    category: 'datacenter',
-    title: {
-      ar: 'توصيلات الألياف الضوئية داخل غرفة الخوادم',
-      en: 'OM3/OM4 Fiber Optic Patching Inside Data Center',
-    },
-    summary: {
-      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية عالية السرعة داخل خزائن الخوادم وفق المعايير العالمية.',
-      en: 'Golden Wire certified engineer performing high-speed OM3/OM4 fiber optic patching inside an enterprise Data Center.',
-    },
-    challenge: {
-      ar: 'ربط خزائن التوزيع الرئيسية بسرعات 10G/40G دون انحناءات ضارة بالألياف أو فقد في الإشارة الضوئية.',
-      en: 'Interconnecting core distribution racks at 10G/40G throughput while maintaining strict bend-radius limits and minimal optical attenuation.',
-    },
-    solution: {
-      ar: 'تنفيذ لحام وتوصيل الألياف الضوئية OM3/OM4 بأجهزة Fujikura و FITEL مع إدارة دقيقة لمسارات الباتش كورد واختبار الفقد الضوئي لكل مسار.',
-      en: 'Precision OM3/OM4 fiber splicing with Fujikura & FITEL splicers, dedicated bend-radius management trays, and optical loss certification.',
-    },
-    standardsUsed: ['OM3/OM4 Fiber', 'Fujikura FSM-70R+', 'FITEL S178', 'TIA-942'],
-    date: { ar: 'فريق السلك الذهبي', en: 'Golden Wire Engineering Team' },
-    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: asset('assets/from-company/project-05-fr.jpg'),
-    imageAlt: {
-      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية',
-      en: 'Golden Wire engineer performing OM3/OM4 fiber optic patching inside a Data Center',
-    },
-    tags: [
-      { ar: 'ألياف ضوئية', en: 'Fiber Optic' },
-      { ar: 'فريق معتمد', en: 'Certified Team' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-13',
-    category: 'cabling',
-    title: {
-      ar: 'تنسيق وتجميع كابلات الشبكة عالية الكثافة (Cat6A/Cat7)',
-      en: 'High-Density Cat6A/Cat7 Structured Cabling Dressing',
-    },
-    summary: {
-      ar: 'تنسيق وتنظيم كابلات الشبكة عالية الكثافة بدقة هندسية فائقة مع ربط احترافي على لوحات التوزيع (Patch Panels).',
-      en: 'Precision-combed high-density Cat6A/Cat7 structured cabling harness terminated neatly into horizontal patch panels.',
-    },
-    challenge: {
-      ar: 'تجميع مئات نقاط الشبكة عالية الكثافة داخل خزانة واحدة مع منع التداخل الكهرومغناطيسي وتسهيل الصيانة المستقبلية.',
-      en: 'Managing hundreds of high-density copper drops inside a single cabinet while preventing alien crosstalk and keeping every port serviceable.',
-    },
-    solution: {
-      ar: 'تمشيط وتجميع الحزم بأربطة فيلكرو قياسية (Velcro) دون شد زائد، فصل تام بين مسارات البيانات والطاقة، وترقيم صناعي موحّد لكل منفذ.',
-      en: 'Combed bundles secured with zero-crush Velcro ties, strict power/data separation, and permanent industrial port labeling.',
-    },
-    standardsUsed: ['Cat6A / Cat7', 'TIA/EIA-568', 'ISO/IEC 11801', 'Industrial Labeling'],
-    date: { ar: 'مشاريع الشبكات المهيكلة', en: 'Structured Cabling' },
-    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: asset('assets/from-company/project-13-oiuh.jpg'),
-    imageAlt: {
-      ar: 'تنسيق وتجميع كابلات الشبكة عالية الكثافة بدقة هندسية',
-      en: 'High-density Cat6A/Cat7 structured cabling combed and dressed into patch panels',
-    },
-    tags: [
-      { ar: 'كابلات مهيكلة', en: 'Structured Cabling' },
-      { ar: 'Cat6A / Cat7', en: 'Cat6A / Cat7' },
     ],
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
@@ -440,6 +461,72 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
+    id: 'project-13',
+    category: 'cabling',
+    title: {
+      ar: 'تنسيق وتجميع كابلات الشبكة عالية الكثافة (Cat6A/Cat7)',
+      en: 'High-Density Cat6A/Cat7 Structured Cabling Dressing',
+    },
+    summary: {
+      ar: 'تنسيق وتنظيم كابلات الشبكة عالية الكثافة بدقة هندسية فائقة مع ربط احترافي على لوحات التوزيع (Patch Panels).',
+      en: 'Precision-combed high-density Cat6A/Cat7 structured cabling harness terminated neatly into horizontal patch panels.',
+    },
+    challenge: {
+      ar: 'تجميع مئات نقاط الشبكة عالية الكثافة داخل خزانة واحدة مع منع التداخل الكهرومغناطيسي وتسهيل الصيانة المستقبلية.',
+      en: 'Managing hundreds of high-density copper drops inside a single cabinet while preventing alien crosstalk and keeping every port serviceable.',
+    },
+    solution: {
+      ar: 'تمشيط وتجميع الحزم بأربطة فيلكرو قياسية (Velcro) دون شد زائد، فصل تام بين مسارات البيانات والطاقة، وترقيم صناعي موحّد لكل منفذ.',
+      en: 'Combed bundles secured with zero-crush Velcro ties, strict power/data separation, and permanent industrial port labeling.',
+    },
+    standardsUsed: ['Cat6A / Cat7', 'TIA/EIA-568', 'ISO/IEC 11801', 'Industrial Labeling'],
+    date: { ar: 'مشاريع الشبكات المهيكلة', en: 'Structured Cabling' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/project-13-oiuh.jpg'),
+    imageAlt: {
+      ar: 'تنسيق وتجميع كابلات الشبكة عالية الكثافة بدقة هندسية',
+      en: 'High-density Cat6A/Cat7 structured cabling combed and dressed into patch panels',
+    },
+    tags: [
+      { ar: 'كابلات مهيكلة', en: 'Structured Cabling' },
+      { ar: 'Cat6A / Cat7', en: 'Cat6A / Cat7' },
+    ],
+    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+  {
+    id: 'project-05',
+    category: 'datacenter',
+    title: {
+      ar: 'توصيلات الألياف الضوئية داخل غرفة الخوادم',
+      en: 'OM3/OM4 Fiber Optic Patching Inside Data Center',
+    },
+    summary: {
+      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية عالية السرعة داخل خزائن الخوادم وفق المعايير العالمية.',
+      en: 'Golden Wire certified engineer performing high-speed OM3/OM4 fiber optic patching inside an enterprise Data Center.',
+    },
+    challenge: {
+      ar: 'ربط خزائن التوزيع الرئيسية بسرعات 10G/40G دون انحناءات ضارة بالألياف أو فقد في الإشارة الضوئية.',
+      en: 'Interconnecting core distribution racks at 10G/40G throughput while maintaining strict bend-radius limits and minimal optical attenuation.',
+    },
+    solution: {
+      ar: 'تنفيذ لحام وتوصيل الألياف الضوئية OM3/OM4 بأجهزة Fujikura و FITEL مع إدارة دقيقة لمسارات الباتش كورد واختبار الفقد الضوئي لكل مسار.',
+      en: 'Precision OM3/OM4 fiber splicing with Fujikura & FITEL splicers, dedicated bend-radius management trays, and optical loss certification.',
+    },
+    standardsUsed: ['OM3/OM4 Fiber', 'Fujikura FSM-70R+', 'FITEL S178', 'TIA-942'],
+    date: { ar: 'فريق السلك الذهبي', en: 'Golden Wire Engineering Team' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/project-05-fr.jpg'),
+    imageAlt: {
+      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية',
+      en: 'Golden Wire engineer performing OM3/OM4 fiber optic patching inside a Data Center',
+    },
+    tags: [
+      { ar: 'ألياف ضوئية', en: 'Fiber Optic' },
+      { ar: 'فريق معتمد', en: 'Certified Team' },
+    ],
+    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+  {
     id: 'project-16',
     category: 'power',
     title: {
@@ -473,68 +560,68 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
-    id: 'project-18',
+    id: 'project-19',
     category: 'power',
     title: {
-      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
-      en: 'Main Electrical Distribution & Control Panel Assembly',
+      ar: 'تجميع لوحة قواطع وتحويل أوتوماتيكي (ATS / MDB)',
+      en: 'Industrial Electrical Breaker & ATS Distribution Panel',
     },
     summary: {
-      ar: 'تجميع وتوصيل لوحة توزيع وتحكم كهربائي رئيسية بمسارات منظمة ومعايير سلامة وحماية صناعية عالية.',
-      en: 'Precision assembly and wiring of a main electrical distribution and control board engineered to industrial safety standards.',
+      ar: 'تجميع وتوصيل لوحة قواطع صناعية ولوحة تحويل أوتوماتيكي ATS بمسارات منظمة ومعايير حماية كهربائية عالية.',
+      en: 'Precision industrial breaker and ATS transfer distribution panel assembly engineered to strict electrical safety standards.',
     },
     challenge: {
       ar: 'توزيع الأحمال الحساسة والتجارية بأمان تام مع حماية ضد ارتفاع التيار وسهولة تتبع القواطع والأسلاك.',
       en: 'Safely distributing mixed commercial and critical IT loads with overcurrent protection and clear circuit traceability.',
     },
     solution: {
-      ar: 'تجميع لوحة MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
-      en: 'Built a clean MDB/control panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
+      ar: 'تجميع لوحة ATS/MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
+      en: 'Built a clean ATS/MDB panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
     },
-    standardsUsed: ['IEC 61439', 'MDB / ATS', 'Circuit Labeling', 'Insulation Tested'],
+    standardsUsed: ['IEC 61439', 'ATS / MDB', 'Circuit Labeling', 'Insulation Tested'],
     date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-18-yu.jpg'),
+    image: asset('assets/from-company/project-19-electrical-ats-panel.jpg'),
     imageAlt: {
-      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
-      en: 'Main electrical distribution and control panel assembly with neat trunking',
+      ar: 'تجميع لوحة قواطع صناعية ولوحة تحويل أوتوماتيكي ATS',
+      en: 'Industrial electrical breaker and ATS distribution panel assembly',
     },
     tags: [
-      { ar: 'لوحات كهربائية', en: 'MDB / Control Panel' },
+      { ar: 'لوحات ATS / MDB', en: 'ATS / MDB Panel' },
       { ar: 'سلامة صناعية', en: 'Industrial Safety' },
     ],
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
-    id: 'project-15',
-    category: 'datacenter',
+    id: 'project-08',
+    category: 'cabling',
     title: {
-      ar: 'فريق السلك الذهبي أثناء تجهيز وفحص مركز البيانات',
-      en: 'On-Site Data Center Commissioning by Golden Wire',
+      ar: 'تنظيم خزانة شبكات جدارية بوصلات قصيرة وألياف ضوئية',
+      en: 'Wall-Mount Switch Cabinet With Short-Patch & Fiber Uplinks',
     },
     summary: {
-      ar: 'فريقنا الهندسي بالزي الرسمي أثناء تجهيز وفحص خزائن مركز البيانات وتنفيذ اختبارات التشغيل النهائية في الموقع.',
-      en: 'Uniformed Golden Wire field engineer commissioning enterprise Data Center cabinets on-site prior to handover.',
+      ar: 'تنسيق خزانة شبكات جدارية بسويتشات PoE ووصلات باتش قصيرة منتظمة مع خطوط ربط فايبر رئيسية.',
+      en: 'Clean wall-mount network switch cabinet featuring short-length patch cords and dedicated fiber optic uplinks.',
     },
     challenge: {
-      ar: 'تنفيذ أعمال التركيب والتشغيل داخل منشأة حيوية وفق جدول زمني صارم ودون تعطيل الأنظمة القائمة.',
-      en: 'Executing live cabinet installation and commissioning inside an active enterprise facility on a strict zero-downtime schedule.',
+      ar: 'تحويل خزانة فرعية مزدحمة إلى توزيع واضح وسهل الصيانة دون إعاقة منافذ السويتشات أو التهوية.',
+      en: 'Keeping a compact floor-distribution wall cabinet uncluttered, maintainable, and fully ventilated.',
     },
     solution: {
-      ar: 'تنفيذ منضبط عبر فريق السلك الذهبي المعتمد وفق خطة عمل (Method Statement) موثقة وتسليم الموقع جاهزاً للتشغيل الفوري.',
-      en: 'Delivered by Golden Wire certified engineers following an approved installation method statement and structured QA sign-off.',
+      ar: 'استخدام وصلات قصيرة متناسقة الطول وترتيب أفقي متناظر بين لوحات التوزيع والسويتشات مع ترقيم كل منفذ.',
+      en: 'Deployed matched-length short patch cords between alternating patch panels and PoE switches with full port labeling.',
     },
-    standardsUsed: ['Certified Engineers', 'Method Statement', 'Zero-Downtime Cutover'],
-    date: { ar: 'فريق السلك الذهبي', en: 'Field Engineering' },
-    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: asset('assets/from-company/project-15-s.jpg'),
+    standardsUsed: ['Wall-Mount Cabinet', 'Short-Patch Dressing', 'Fiber Uplinks'],
+    date: { ar: 'الكابلات المهيكلة', en: 'Structured Cabling' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/project-08-hvg.jpg'),
     imageAlt: {
-      ar: 'مهندس السلك الذهبي بالزي الرسمي أثناء تجهيز خزائن مركز البيانات',
-      en: 'Certified Golden Wire engineer on-site commissioning a Data Center cabinet',
+      ar: 'خزانة شبكات جدارية منظمة بوصلات باتش قصيرة وألياف ضوئية',
+      en: 'Neat wall-mount network switch cabinet with dressed short-patch cords and fiber uplinks',
     },
     tags: [
-      { ar: 'مراكز البيانات', en: 'Data Center' },
-      { ar: 'تنفيذ ميداني', en: 'On-Site Team' },
+      { ar: 'خزائن شبكات', en: 'Switch Cabinet' },
+      { ar: 'تنظيم فائق', en: 'Clean Dressing' },
     ],
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
@@ -572,37 +659,151 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
-    id: 'project-02',
-    category: 'cabling',
+    id: 'project-15',
+    category: 'datacenter',
     title: {
-      ar: 'تنظيم مسارات كابلات الشبكة داخل خزانة مركز البيانات المصغر',
-      en: 'Precision Structured Cabling Harness in Micro Data Center',
+      ar: 'فريق السلك الذهبي أثناء تجهيز وفحص مركز البيانات',
+      en: 'On-Site Data Center Commissioning by Golden Wire',
     },
     summary: {
-      ar: 'ترتيب وتثبيت حزم كابلات الشبكة والربط الداخلي بمسارات هندسية واضحة تسهل الصيانة والتوسع المستقبلي.',
-      en: 'Color-coded structured cabling bundles cleanly routed inside a Micro Data Center cabinet for effortless maintenance.',
+      ar: 'فريقنا الهندسي بالزي الرسمي أثناء تجهيز وفحص خزائن مركز البيانات وتنفيذ اختبارات التشغيل النهائية في الموقع.',
+      en: 'Uniformed Golden Wire field engineer commissioning enterprise Data Center cabinets on-site prior to handover.',
     },
     challenge: {
-      ar: 'استغلال المساحة الداخلية الضيقة لخزانة مركز البيانات المصغر دون تشابك الكابلات أو إعاقة التهوية.',
-      en: 'Routing dense internal connections inside a compact Micro Data Center enclosure without clutter or airflow blockage.',
+      ar: 'تنفيذ أعمال التركيب والتشغيل داخل منشأة حيوية وفق جدول زمني صارم ودون تعطيل الأنظمة القائمة.',
+      en: 'Executing live cabinet installation and commissioning inside an active enterprise facility on a strict zero-downtime schedule.',
     },
     solution: {
-      ar: 'استخدام كابلات مرمّزة بالألوان ومسارات تثبيت جانبية منتظمة تتيح الوصول السريع لأي منفذ خلال ثوانٍ.',
-      en: 'Color-coded, side-routed cabling harnesses engineered for rapid tracing and seamless future expansion.',
+      ar: 'تنفيذ منضبط عبر فريق السلك الذهبي المعتمد وفق خطة عمل (Method Statement) موثقة وتسليم الموقع جاهزاً للتشغيل الفوري.',
+      en: 'Delivered by Golden Wire certified engineers following an approved installation method statement and structured QA sign-off.',
     },
-    standardsUsed: ['Color-Coded Cabling', 'TIA/EIA-606', 'Airflow Optimized'],
-    date: { ar: 'الكابلات المهيكلة', en: 'Structured Cabling' },
-    location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-02-micro-datacenter-4.jpg'),
+    standardsUsed: ['Certified Engineers', 'Method Statement', 'Zero-Downtime Cutover'],
+    date: { ar: 'فريق السلك الذهبي', en: 'Field Engineering' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/project-15-s.jpg'),
     imageAlt: {
-      ar: 'تنظيم وتمديد كابلات الشبكة داخل خزانة مركز البيانات المصغر',
-      en: 'Precision orange structured cabling harness inside Micro Data Center rack',
+      ar: 'مهندس السلك الذهبي بالزي الرسمي أثناء تجهيز خزائن مركز البيانات',
+      en: 'Certified Golden Wire engineer on-site commissioning a Data Center cabinet',
     },
     tags: [
-      { ar: 'تنظيم كابلات', en: 'Cable Dressing' },
-      { ar: 'معايير احترافية', en: 'TIA Standard' },
+      { ar: 'مراكز البيانات', en: 'Data Center' },
+      { ar: 'تنفيذ ميداني', en: 'On-Site Team' },
     ],
     sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+  {
+    id: 'project-18',
+    category: 'power',
+    title: {
+      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
+      en: 'Main Electrical Distribution & Control Panel Assembly',
+    },
+    summary: {
+      ar: 'تجميع وتوصيل لوحة توزيع وتحكم كهربائي رئيسية بمسارات منظمة ومعايير سلامة وحماية صناعية عالية.',
+      en: 'Precision assembly and wiring of a main electrical distribution and control board engineered to industrial safety standards.',
+    },
+    challenge: {
+      ar: 'توزيع الأحمال الحساسة والتجارية بأمان تام مع حماية ضد ارتفاع التيار وسهولة تتبع القواطع والأسلاك.',
+      en: 'Safely distributing mixed commercial and critical IT loads with overcurrent protection and clear circuit traceability.',
+    },
+    solution: {
+      ar: 'تجميع لوحة MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
+      en: 'Built a clean MDB/control panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
+    },
+    standardsUsed: ['IEC 61439', 'MDB / Control', 'Circuit Labeling', 'Insulation Tested'],
+    date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/project-18-yu.jpg'),
+    imageAlt: {
+      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
+      en: 'Main electrical distribution and control panel assembly with neat trunking',
+    },
+    tags: [
+      { ar: 'لوحات كهربائية', en: 'MDB / Control Panel' },
+      { ar: 'سلامة صناعية', en: 'Industrial Safety' },
+    ],
+    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
+  },
+];
+
+export const SHOWREEL_SLIDES = [
+  {
+    id: 'reel-1',
+    image: asset('assets/from-company/project-07-hhh.jpg'),
+    title: {
+      ar: 'مراكز البيانات والتكييف الدقيق (Vertiv Liebert CW)',
+      en: 'Enterprise Data Centers & Precision Cooling (Vertiv Liebert)',
+    },
+    subtitle: {
+      ar: 'احتواء الممر البارد ومسارات الألياف الضوئية العلوية للعمل 24/7',
+      en: 'Cold-aisle containment and overhead fiber raceways engineered for 24/7 uptime',
+    },
+    badge: 'Vertiv • ASHRAE',
+  },
+  {
+    id: 'reel-2',
+    image: asset('assets/from-company/service-fiber-switches-hd.jpg'),
+    title: {
+      ar: 'شبكات المؤسسات والألياف الضوئية عالية السرعة',
+      en: 'High-Speed Enterprise Switches & Fiber Infrastructure',
+    },
+    subtitle: {
+      ar: 'تصميم وتنفيذ Cat6A–Cat8 ولحام ألياف ضوئية بأجهزة Fujikura و FITEL',
+      en: 'Cat6A–Cat8 cabling and precision fiber splicing via Fujikura & FITEL',
+    },
+    badge: '10G / 40G Fiber',
+  },
+  {
+    id: 'reel-3',
+    image: asset('assets/from-company/service-cabling-racks-hd.jpg'),
+    title: {
+      ar: 'تنظيم وهندسة خزائن الشبكات والكابلات المهيكلة',
+      en: 'Precision Structured Cabling & Server Rack Engineering',
+    },
+    subtitle: {
+      ar: 'اختبار واعتماد 100% من نقاط الشبكة بأجهزة Fluke Networks DSX-8000',
+      en: '100% per-port field certification with Fluke Networks DSX-8000',
+    },
+    badge: 'Fluke DSX-8000',
+  },
+  {
+    id: 'reel-4',
+    image: asset('assets/from-company/service-cctv-systems.jpg'),
+    title: {
+      ar: 'أنظمة كاميرات المراقبة 4K والتيار الخفيف',
+      en: '4K IP Surveillance & Integrated Low-Current Systems',
+    },
+    subtitle: {
+      ar: 'مراقبة متواصلة 24/7، رؤية ليلية، تحكم بالدخول وربط آمن عن بُعد',
+      en: '24/7 monitoring, night vision, access control, and encrypted remote viewing',
+    },
+    badge: '4K • ONVIF • 24/7',
+  },
+  {
+    id: 'reel-5',
+    image: asset('assets/from-company/project-01-micro-datacenter.jpg'),
+    title: {
+      ar: 'وحدات مراكز البيانات المصغرة (Micro Data Centers)',
+      en: 'Turnkey Micro Data Center Cabinets',
+    },
+    subtitle: {
+      ar: 'خزائن ذكية متكاملة بشاشة تحكم وتبريد وطاقة احتياطية مدمجة',
+      en: 'All-in-one smart enclosures with integrated cooling, monitoring & UPS',
+    },
+    badge: 'Turnkey Cabinet',
+  },
+  {
+    id: 'reel-6',
+    image: asset('assets/from-company/project-16-tumuy.jpg'),
+    title: {
+      ar: 'المولدات الصناعية ولوحات ATS وأنظمة UPS',
+      en: 'Industrial Diesel Generators, ATS Panels & Online UPS',
+    },
+    subtitle: {
+      ar: 'مولدات Cummins و Perkins ولوحات توزيع رئيسية لاستمرارية بلا انقطاع',
+      en: 'Cummins & Perkins backup power with zero-transfer Online UPS protection',
+    },
+    badge: 'Cummins • 0ms UPS',
   },
 ];
 

@@ -102,6 +102,21 @@ input[type="range"].gw-slider {
   animation-play-state: paused;
 }
 
+@keyframes gwPageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: gwPageIn 320ms var(--gw-ease-spring) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
