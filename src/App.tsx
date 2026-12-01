@@ -93,6 +93,7 @@ export function App() {
                 lang={lang}
                 onNavigate={navigate}
                 onSelectServiceAndGo={handleSelectServiceAndGo}
+                onApplySpecToQuote={handleApplySpecToQuote}
                 onOpenProfile={() => setProfileOpen(true)}
               />
             )}
