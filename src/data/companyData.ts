@@ -30,6 +30,20 @@ export const COMPANY_INFO: CompanyInfo = {
     ar: 'محمد جعارة — المدير العام',
     en: 'Mohamad Jaara — General Manager',
   },
+  leadership: [
+    {
+      id: 'mohamad-jaara',
+      name: { ar: 'محمد جعارة', en: 'Mohamad Jaara' },
+      role: { ar: 'المدير العام', en: 'General Manager' },
+      email: 'moh.jaraa@goldenwire.net',
+    },
+    {
+      id: 'odai-al-shouani',
+      name: { ar: 'عدي الشواني', en: 'Odai Al-Shouani' },
+      role: { ar: 'الإدارة التنفيذية', en: 'Co-Owner & Management' },
+      email: 'odai@goldenwire-jo.com',
+    },
+  ],
   phoneDisplay: '+962 79 698 6219',
   phoneHref: '+962796986219',
   landlineDisplay: '06 582 0367',

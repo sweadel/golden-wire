@@ -88,23 +88,28 @@ export function ContactPage({
                 {lang === 'ar' ? 'قنوات التواصل وساعات العمل' : 'Direct Channels & Hours'}
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
-                <li className="flex items-center gap-2.5">
-                  <User className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                  <span className="font-semibold text-slate-100">
-                    {COMPANY_INFO.generalManager[lang]}
-                  </span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    dir="ltr"
-                    className="font-semibold text-white hover:text-[#E8CA7A]"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
+                {COMPANY_INFO.leadership.map((leader) => (
+                  <li key={leader.id} className="flex items-start gap-2.5">
+                    <User className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                    <div className="flex flex-col">
+                      <span className="font-bold text-slate-100">
+                        {leader.name[lang]}{' '}
+                        <span className="text-xs font-semibold text-[#D4AF37]">
+                          — {leader.role[lang]}
+                        </span>
+                      </span>
+                      <a
+                        href={`mailto:${leader.email}`}
+                        dir="ltr"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-[#E8CA7A]"
+                      >
+                        <Mail className="h-3 w-3 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                        <span>{leader.email}</span>
+                      </a>
+                    </div>
+                  </li>
+                ))}
+                <li className="flex items-start gap-2.5 pt-1 border-t border-white/10">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
                   <div className="flex flex-col gap-1">
                     <a

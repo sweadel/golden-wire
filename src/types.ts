@@ -63,11 +63,19 @@ export interface BranchInfo {
   address: LocalizedText;
 }
 
+export interface LeadershipMember {
+  id: string;
+  name: LocalizedText;
+  role: LocalizedText;
+  email: string;
+}
+
 export interface CompanyInfo {
   name: LocalizedText;
   shortName: LocalizedText;
   tagline: LocalizedText;
   generalManager: LocalizedText;
+  leadership: LeadershipMember[];
   phoneDisplay: string;
   phoneHref: string;
   landlineDisplay: string;
