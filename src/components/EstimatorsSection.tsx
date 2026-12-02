@@ -130,8 +130,8 @@ export function EstimatorsSection({ lang, onApplySpecToQuote }: EstimatorsSectio
 
     const note =
       lang === 'ar'
-        ? `[مواصفة حاسبة الشبكات والمراقبة - تقديري] نقاط شبكة: ${drops} | كاميرات IP: ${cameras} | حفظ التسجيلات: ${retentionDays} يوم => سويتشات PoE+: ${switchSummary || '1×24P'} | NVR: ${networkCalc.nvrChannels} قناة | تخزين: ${networkCalc.storageTb} TB | فحص Fluke DSX-8000 لـ ${networkCalc.totalLinks} نقطة`
-        : `[Network & CCTV Estimator Spec - Estimated] Drops: ${drops} | IP Cameras: ${cameras} | Retention: ${retentionDays}d => PoE+ Switches: ${switchSummary || '1×24P'} | NVR: ${networkCalc.nvrChannels}ch | Storage: ${networkCalc.storageTb} TB | Fluke DSX-8000 Cert: ${networkCalc.totalLinks} links`;
+        ? `[مواصفة حاسبة الشبكات والمراقبة - تقديري] نقاط شبكة: ${drops} | كاميرات IP: ${cameras} | حفظ التسجيلات: ${retentionDays} يوم => سويتشات PoE+: ${switchSummary || '1×24P'} | NVR: ${networkCalc.nvrChannels} قناة | تخزين: ${networkCalc.storageTb} TB | فحص واعتماد هندسي لـ ${networkCalc.totalLinks} نقطة`
+        : `[Network & CCTV Estimator Spec - Estimated] Drops: ${drops} | IP Cameras: ${cameras} | Retention: ${retentionDays}d => PoE+ Switches: ${switchSummary || '1×24P'} | NVR: ${networkCalc.nvrChannels}ch | Storage: ${networkCalc.storageTb} TB | Certified Testing: ${networkCalc.totalLinks} links`;
 
     onApplySpecToQuote(services, note, copy.estimators.tabNetwork);
   };

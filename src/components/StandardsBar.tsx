@@ -14,8 +14,8 @@ const EXECUTION_STANDARDS = [
     label: { ar: 'بنية مراكز البيانات', en: 'Data Center Infrastructure' },
   },
   {
-    code: 'Fluke DSX-8000',
-    label: { ar: 'فحص واعتماد الكابلات', en: 'Certified Field Testing' },
+    code: 'Fluke Networks',
+    label: { ar: 'فحص واعتماد الشبكات والألياف', en: 'Copper & Fiber Certification' },
   },
   {
     code: 'ASHRAE TC 9.9',

@@ -38,12 +38,12 @@ const SECTORS: SectorProfile[] = [
       en: 'High-Density Campus Fiber, Labs & Security Infrastructure',
     },
     summary: {
-      ar: 'ربط المباني والكليات بشبكات ألياف ضوئية عالية السرعة، مختبرات Cat6A مفحوصة بـ Fluke DSX-8000، مراكز بيانات مصغرة، ومراقبة شاملة للحرم الجامعي.',
-      en: 'Interconnecting faculties with resilient optical fiber backbones, Fluke-certified Cat6A labs, Micro Data Centers, campus CCTV, and central HVAC.',
+      ar: 'ربط المباني والكليات بشبكات ألياف ضوئية عالية السرعة، مختبرات Cat6A مفحوصة بأحدث الأجهزة الهندسية، مراكز بيانات مصغرة، ومراقبة شاملة للحرم الجامعي.',
+      en: 'Interconnecting faculties with resilient optical fiber backbones, certified Cat6A labs, Micro Data Centers, campus CCTV, and central HVAC.',
     },
     priorities: [
-      { ar: 'شبكات Backbone بالألياف الضوئية ولحام Fujikura/FITEL', en: 'Multi-building fiber backbones with Fujikura/FITEL splicing' },
-      { ar: 'تجهيز خزائن الاتصالات والمختبرات بتقارير Fluke DSX-8000', en: 'High-density lab cabling certified with Fluke DSX-8000' },
+      { ar: 'شبكات Backbone بالألياف الضوئية ولحام دقيق عالي الكفاءة', en: 'Multi-building fiber backbones with precision fusion splicing' },
+      { ar: 'تجهيز خزائن الاتصالات والمختبرات بتقارير فحص واعتماد رسمية', en: 'High-density lab cabling with official certification reports' },
       { ar: 'مراقبة أمنية 24/7 وتكييف مركزي للقاعات والمراكز', en: 'Campus-wide 24/7 CCTV and central HVAC engineering' },
     ],
     services: ['networking', 'cctv', 'hvac'],
@@ -67,7 +67,7 @@ const SECTORS: SectorProfile[] = [
       { ar: 'تكييف دقيق ومستمر 24/7 لغرف السيرفرات الطبية', en: '24/7 precision thermal control for medical server rooms' },
     ],
     services: ['networking', 'power', 'hvac'],
-    clientIds: ['client-hakeem'],
+    clientIds: ['client-rms', 'client-hakeem'],
   },
   {
     id: 'government',
@@ -107,7 +107,7 @@ const SECTORS: SectorProfile[] = [
       { ar: 'دعم فني ميداني واختبارات تحميل وصيانة وقائية شاملة', en: 'On-site load testing and mission-critical preventive support' },
     ],
     services: ['power', 'networking', 'cctv'],
-    clientIds: ['client-jepco', 'client-miyahuna', 'client-adtech'],
+    clientIds: ['client-jepco', 'client-miyahuna', 'client-jib', 'client-adtech'],
   },
 ];
 
@@ -275,8 +275,8 @@ export function SectorSolutionsSection({
             {/* All 9 Clients Mini-Footer */}
             <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
               {lang === 'ar'
-                ? 'إجمالي 9 مؤسسات وجامعات وهيئات أردنية كبرى موثّقة في سجل عملاء السلك الذهبي.'
-                : '9 major Jordanian institutions, universities, and utilities verified in Golden Wire’s portfolio.'}
+                ? 'إجمالي 11 مؤسسة وجامعة وبنك وهيئة أردنية كبرى موثّقة في سجل عملاء السلك الذهبي.'
+                : '11 major Jordanian institutions, banks, universities, and utilities verified in Golden Wire’s portfolio.'}
             </div>
           </div>
         </div>

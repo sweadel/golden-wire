@@ -9,7 +9,7 @@ export type LocalizedText = {
 
 export type ServiceId = 'networking' | 'cctv' | 'hvac' | 'power';
 
-export type ShowcaseCategory = 'datacenter' | 'cabling' | 'hvac' | 'power';
+export type ShowcaseCategory = 'datacenter' | 'cabling' | 'cctv' | 'hvac' | 'power';
 
 export interface ServicePillar {
   id: ServiceId;

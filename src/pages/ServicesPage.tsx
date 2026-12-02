@@ -31,8 +31,8 @@ export function ServicesPage({
           </h1>
           <p className="mt-3 max-w-3xl text-base text-slate-300 sm:text-lg">
             {lang === 'ar'
-              ? 'من شبكات Cat6A–Cat8 ومراكز البيانات المفحوصة بـ Fluke DSX-8000، إلى كاميرات المراقبة، المكيفات المركزية، والمولدات وأنظمة UPS.'
-              : 'From Fluke DSX-8000 certified cabling and Micro Data Centers to IP surveillance, VRF central HVAC, and industrial backup power.'}
+              ? 'من شبكات Cat6A–Cat8 ومراكز البيانات المفحوصة بأحدث الأجهزة الهندسية، إلى كاميرات المراقبة، المكيفات المركزية والتبريد الدقيق، والمولدات وأنظمة UPS.'
+              : 'From certified Cat6A–Cat8 cabling and Micro Data Centers to IP surveillance, central & precision HVAC, and industrial backup power.'}
           </p>
         </div>
       </section>

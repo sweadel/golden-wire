@@ -17,7 +17,7 @@ interface VideoShowreelProps {
   onNavigate?: (route: PageRoute) => void;
 }
 
-const CHAPTER_DURATION_MS = 6000;
+const CHAPTER_DURATION_MS = 3200;
 
 export function VideoShowreel({
   lang,
@@ -50,7 +50,7 @@ export function VideoShowreel({
 
     if (prefersReduced) return;
 
-    const stepMs = 80;
+    const stepMs = 50;
     const increment = (stepMs / CHAPTER_DURATION_MS) * 100;
 
     const timer = window.setInterval(() => {

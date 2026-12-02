@@ -159,3 +159,62 @@ All files are saved under: `C:/Users/Adel.S/.gemini/antigravity/scratch/golden-w
 - **YouTube / LinkedIn / TikTok:** **0 publicly indexed Golden Wire Jordan videos**.
 - **Facebook (`profile.php?id=100089496614310`) & Instagram (`@golden_wire1`):** Facebook shows 1 video post thumbnail behind its unauthenticated login modal (`See more from Golden Wire | Amman`), and Instagram is login-gated. No public unauthenticated downloadable video exists without bypassing a login wall.
 - **Recommendation for `@builder`:** Use the 8 newly added high-res photos (especially the wide 16:9 `project-07-hhh.jpg` Data Center + Vertiv HVAC, `service-cctv-systems.jpg`, `service-fiber-switches-hd.jpg`, and authentic field shots `project-06-h-1.jpg`, `project-19-electrical-ats-panel.jpg`, `project-20-engineer-datacenter-fiber.jpg`) in the Projects gallery and to compile a smooth `public/assets/golden-wire-showreel.mp4` (or keep/enhance the interactive Cinema Showreel).
+
+---
+
+## 7. Third-Pass Media Audit, Official PDF Profile Extraction & Complete Equipment Suite
+
+### 7.1 Removed Generic / Stock / Watermarked / Duplicate Files (5 Files Deleted)
+Deleted from `public/assets/from-company/` so **100%** of website imagery is authentic Golden Wire field work or official testing equipment:
+- `service-cctv-systems.jpg` *(removed — generic stock graphic)*
+- `service-fiber-switches-hd.jpg` *(removed — generic stock switch photo)*
+- `service-cabling-racks-hd.jpg` *(removed — generic stock cabling photo)*
+- `project-10-jtt.jpg` *(removed — marketplace `"حراج"` watermark in corner)*
+- `project-03-micro-datacenter-66.jpg` *(removed — near-duplicate of `project-01-micro-datacenter.jpg`)*
+
+### 7.2 Kept Authentic Field Photos in `public/assets/from-company/` (18 Files)
+All 18 verified real Golden Wire field photos retained:
+- **Data Centers & Micro Data Centers:** `project-01-micro-datacenter.jpg`, `project-02-micro-datacenter-4.jpg`, `project-04-7itg.jpg`, `project-05-fr.jpg`, `project-06-h-1.jpg`, `project-07-hhh.jpg` *(wide landscape Vertiv cold-aisle + precision cooling)*, `project-09-jb.jpg`, `project-12-nh.jpg`, `project-15-s.jpg`, `project-20-engineer-datacenter-fiber.jpg`
+- **Structured Cabling & Live Testing:** `project-08-hvg.jpg`, `project-11-k.jpg`, `project-13-oiuh.jpg`, `project-14-ojihg.jpg`, `project-17-vhb.jpg`
+- **Generators & Electrical Panels:** `project-16-tumuy.jpg`, `project-18-yu.jpg`, `project-19-electrical-ats-panel.jpg`
+
+### 7.3 Newly Extracted Real Field Photos from `Golden_Wire_Company_Profile.pdf` (20 Files)
+Saved in `public/assets/from-company/pdf-extracted/` (referenced as `/assets/from-company/pdf-extracted/<filename>`):
+
+| Filename | Dimensions | Category | Arabic Caption | English Caption |
+|---|---|---|---|---|
+| `pdf-dc-cold-aisle-corridor.jpg` | 1200×800 (wide) | Data Centers | ممر تبريد مغلق وخزائن مركز بيانات مؤسسي متكامل | Enterprise Data Center cold-aisle containment corridor |
+| `pdf-dc-fiber-raceway-racks.jpg` | 960×1280 | Data Centers | صف خزائن خوادم مع مسارات ألياف ضوئية علوية (FiberGuide) | Server cabinet row with yellow overhead FiberGuide raceway |
+| `pdf-dc-overhead-busway.jpg` | 1113×834 (wide) | Data Centers | تمديدات القضبان الكهربائية العلوية (Busway) فوق خزائن مركز البيانات | Overhead power busway and distribution above Data Center racks |
+| `pdf-cabling-orange-harness-wide.jpg` | 1111×625 (16:9) | Structured Cabling | تنسيق وتجميع كابلات الشبكة عالية الكثافة بدقة هندسية | Precision combed high-density orange structured cabling harness |
+| `pdf-cabling-underfloor-pathways.jpg` | 1113×834 (wide) | Structured Cabling | تمديدات مسارات الكابلات والحوامل المعدنية أسفل الأرضية المرتفعة | Raised-floor structured cabling trays and distribution pathways |
+| `pdf-cabling-riser-trunking.jpg` | 972×1296 | Structured Cabling | مسارات كابلات شبكات رأسية منظمة داخل غرفة الاتصالات | Organized vertical structured cabling riser trunking in server room |
+| `pdf-cabling-dual-rack-dress.jpg` | 972×1296 | Structured Cabling | تنظيم مزدوج لكابلات الشبكة داخل خزائن التوزيع الرئيسية | Dual-side dressed orange cabling inside core distribution rack |
+| `pdf-cabling-white-patch-bundle.jpg` | 972×1296 | Structured Cabling | تجميع وترقيم دقيق لكابلات التوصيل على لوحات التوزيع | Labeled white structured cabling terminations on patch panels |
+| `pdf-generators-dual-cummins.jpg` | 1600×1200 (wide) | Generators & Power | توريد وتركيب مولدين كهربائيين صناعيين (Cummins) في الموقع بالأردن | Dual industrial Cummins backup generators installed on-site in Jordan |
+| `pdf-generators-rooftop-hvac.jpg` | 1600×1200 (wide) | Generators & HVAC | محطة مولدات كهربائية احتياطية ووحدات تكييف مركزي على سطح المبنى | Rooftop dual backup power generators alongside central HVAC condensers |
+| `pdf-hvac-rooftop-condensers.jpg` | 1500×1150 (wide) | Central & Precision HVAC | تركيب وحدات التبريد والمكثفات الخارجية للتكييف الدقيق والمركزي | Rooftop precision HVAC dry coolers and condenser units installation |
+| `pdf-hvac-inroom-cooling-team.jpg` | 1500×1150 (wide) | Central & Precision HVAC | تركيب وحدة تكييف دقيق داخل غرفة الخوادم وتمديد مواسير النحاس بفريقنا | In-Room precision cooling unit & copper refrigeration piping by Golden Wire team |
+| `pdf-hvac-chiller-units-row.jpg` | 1500×1150 (wide) | Central & Precision HVAC | صف وحدات تكييف مركزي وتبريد خارجي مثبتة على قواعد خرسانية | Row of outdoor central/precision HVAC units mounted on concrete plinths |
+| `pdf-hvac-copper-piping-engineer.jpg` | 1500×1150 (wide) | Central & Precision HVAC | مهندس السلك الذهبي بالزي الرسمي أثناء تجهيز وتلحيم مواسير التكييف النحاسية | Uniformed Golden Wire engineer preparing copper HVAC refrigeration piping |
+| `pdf-cctv-outdoor-ip-camera.jpg` | 812×788 | CCTV & Low Current | تركيب كاميرا مراقبة خارجية (IP Bullet) مقاومة للعوامل الجوية | Weatherproof outdoor IP bullet CCTV camera facade installation |
+| `pdf-cctv-emt-conduit-box.jpg` | 813×1083 | CCTV & Low Current | تمديدات مواسير معدنية مجلفنة (EMT) وصندوق توزيع خارجي لأنظمة المراقبة | Galvanized EMT conduit runs and outdoor weatherproof CCTV junction box |
+| `pdf-cctv-pole-installation.jpg` | 813×1083 | CCTV & Low Current | تنفيذ أعمال تركيب كاميرات المراقبة الخارجية على الأعمدة في الموقع | On-site elevated pole installation of perimeter CCTV surveillance |
+| `pdf-cctv-border-security-site.jpg` | 1113×834 (wide) | CCTV & Low Current | تنفيذ أنظمة المراقبة والبنية التحتية الأمنية في المعابر والمواقع الحيوية بالأردن | Security & CCTV infrastructure deployment at vital Jordanian border facility |
+| `pdf-team-rack-commissioning.jpg` | 972×1296 | Team & Operations | مهندس السلك الذهبي أثناء فحص وتشغيل خزانة الشبكة في الموقع | Uniformed Golden Wire engineer commissioning a network cabinet on-site |
+| `pdf-team-datacenter-cleaning.jpg` | 972×1296 | Team & Operations | خدمات التنظيف المتخصص لمراكز البيانات وغرف الخوادم وفق معايير السلامة | Specialized Data Center cleaning and preventive maintenance by Golden Wire team |
+
+### 7.4 Complete Verified Equipment Photo Suite (7 Files in `public/assets/from-company/`)
+Every testing and fusion-splicing equipment card now has its real, visually verified product photo:
+1. `equipment-fluke-dsx8000.jpg` — **Fluke Networks DSX-8000** CableAnalyzer
+2. `equipment-fluke-dsx5000.jpg` — **Fluke Networks DSX-5000** CableAnalyzer *(newly added)*
+3. `equipment-fluke-linkiq.jpg` — **Fluke Networks LinkIQ** Cable+Network Tester *(newly added)*
+4. `equipment-otdr-fiber.jpg` — **Fluke Networks OptiFiber Pro OTDR** *(newly added)*
+5. `equipment-olts-fiber.jpg` — **Fluke Networks CertiFiber Pro OLTS** *(newly added)*
+6. `equipment-fujikura-fsm70r.jpg` — **Fujikura FSM-70R+** Fusion Splicer
+7. `equipment-fitel-s178.jpg` — **FITEL S178** Fusion Splicer
+
+### 7.5 Bonus Real Verified Clients Extracted from Official PDF (Now 11 Total in `clients/`)
+Added alongside the 9 existing client logos:
+- `clients/client-10-jordan-islamic-bank.jpg` — **البنك الإسلامي الأردني (Jordan Islamic Bank)**
+- `clients/client-11-royal-medical-services.jpg` — **الخدمات الطبية الملكية (Royal Medical Services — Jordan)**

@@ -94,11 +94,11 @@ input[type="range"].gw-slider {
 }
 
 .animate-ken-burns {
-  animation: gwKenBurns 6.5s ease-out forwards;
+  animation: gwKenBurns 3.4s ease-out forwards;
 }
 
 .animate-ken-burns-paused {
-  animation: gwKenBurns 6.5s ease-out forwards;
+  animation: gwKenBurns 3.4s ease-out forwards;
   animation-play-state: paused;
 }
 

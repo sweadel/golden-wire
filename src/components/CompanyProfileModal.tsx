@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { Printer, X, CheckCircle2, Phone, Mail, MapPin, Clock, Download } from 'lucide-react';
 import type { Lang } from '../types';
 import {
+  CERTIFIED_EQUIPMENT,
   COMPANY_INFO,
-  FLUKE_TESTING_SUITE,
   REAL_CLIENTS,
   SERVICES,
 } from '../data/companyData';
@@ -186,7 +186,7 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
           {copy.profile.equipmentHeading}
         </h4>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {FLUKE_TESTING_SUITE.map((eq) => (
+          {CERTIFIED_EQUIPMENT.map((eq) => (
             <div
               key={eq.id}
               className="rounded-xl border border-black/10 bg-white p-3.5"
@@ -195,7 +195,7 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
                 {eq.name}
               </div>
               <div className="mt-0.5 text-[11px] font-bold text-[#8A6719]">
-                {eq.category[lang]}
+                {eq.role[lang]}
               </div>
             </div>
           ))}

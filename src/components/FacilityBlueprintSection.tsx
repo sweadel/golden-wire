@@ -41,10 +41,10 @@ const BLUEPRINT_LAYERS: BlueprintLayer[] = [
       en: 'Server Racks • Overhead Fiber Raceway • Core Distribution',
     },
     role: {
-      ar: 'العمود الفقري لنقل البيانات بسرعات 10G/40G عبر كابلات Cat6A–Cat8 والألياف الضوئية المفحوصة بأجهزة Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS) ولحام Fujikura/FITEL.',
-      en: 'High-speed 10G/40G enterprise backbone engineered with Cat6A–Cat8 copper and optical fiber, certified via Fluke Networks (DSX-8000, DSX-5000, LinkIQ™, OTDR & OLTS Fiber) and Fujikura/FITEL splicers.',
+      ar: 'العمود الفقري لنقل البيانات بسرعات 10G/40G عبر كابلات Cat6A–Cat8 والألياف الضوئية مع اختبارات فحص واعتماد شاملة ولحام ألياف ضوئية عالي الدقة.',
+      en: 'High-speed 10G/40G enterprise backbone engineered with Cat6A–Cat8 copper and optical fiber, backed by certified diagnostic testing and precision fusion splicing.',
     },
-    standards: ['Fluke DSX-8000 / 5000', 'LinkIQ™ (LiQ)', 'OTDR & OLTS Fiber', 'ANSI/TIA-568 / 942'],
+    standards: ['ANSI/TIA-568', 'ANSI/TIA-942', 'ISO/IEC 11801', 'Fluke Certified'],
     deliverables: [
       { ar: 'مخططات تنفيذية ونهائية (Shop & As-Built)', en: 'Full Shop & As-Built Drawings' },
       { ar: 'تقارير فحص Fluke لكل منفذ', en: 'Per-Port Fluke Pass Reports' },

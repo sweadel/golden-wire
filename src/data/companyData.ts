@@ -4,7 +4,6 @@
   CompanyInfo,
   EquipmentItem,
   FaqItem,
-  FlukeTesterItem,
   LocalizedText,
   ServicePillar,
   ShowcaseCategory,
@@ -63,54 +62,6 @@ export const COMPANY_INFO: CompanyInfo = {
   websiteUrl: 'https://goldenwire.net',
 };
 
-export const FLUKE_TESTING_SUITE: FlukeTesterItem[] = [
-  {
-    id: 'fluke-dsx8000',
-    name: 'Fluke Networks DSX-8000',
-    category: { ar: 'فحص واعتماد النحاس حتى Cat8', en: 'Cat6A / Cat8 CableAnalyzer™' },
-    summary: {
-      ar: 'اعتماد شامل لوصلات Cat6A و Cat7 و Cat8 حتى 2000 MHz مع تقارير قبول رسمية لكل منفذ.',
-      en: 'Full copper certification up to Cat8 (2000 MHz) with official per-port pass reports.',
-    },
-  },
-  {
-    id: 'fluke-dsx5000',
-    name: 'Fluke Networks DSX-5000',
-    category: { ar: 'فحص واعتماد Cat6 / Cat6A', en: 'Cat6A CableAnalyzer™' },
-    summary: {
-      ar: 'اختبار سريع ومعتمد لشبكات Cat6 و Cat6A (حتى 1000 MHz) للمباني الإدارية والجامعات.',
-      en: 'Rapid, standards-compliant Cat6 & Cat6A certification (1000 MHz) for enterprise campuses.',
-    },
-  },
-  {
-    id: 'fluke-linkiq',
-    name: 'Fluke Networks LinkIQ™ (LiQ)',
-    category: { ar: 'فحص الكابلات و PoE والشبكات', en: 'Cable+Network & PoE Tester' },
-    summary: {
-      ar: 'فحص أداء الكابلات حتى 10GBASE-T، تشخيص السويتشات، واختبار حمل الطاقة PoE+ بدقة ميدانية.',
-      en: 'Verifies cable performance up to 10GBASE-T, switch diagnostics, and active PoE load testing.',
-    },
-  },
-  {
-    id: 'otdr-fiber',
-    name: 'OTDR Fiber',
-    category: { ar: 'فحص وتتبع أعطال الألياف الضوئية', en: 'Optical Time-Domain Reflectometer' },
-    summary: {
-      ar: 'تحليل مسار الألياف الضوئية (Tier-2) وتحديد موقع اللحامات والانحناءات والأعطال بدقة المتر.',
-      en: 'Tier-2 optical fiber trace analysis pinpointing splice loss, bends, and faults to the meter.',
-    },
-  },
-  {
-    id: 'olts-fiber',
-    name: 'OLTS Fiber',
-    category: { ar: 'اعتماد فقد الإشارة الضوئية (Tier-1)', en: 'Optical Loss Test Set' },
-    summary: {
-      ar: 'قياس ثنائي الاتجاه لفقد الإدخال (Insertion Loss) وطول الألياف الضوئية لإصدار شهادات الاعتماد.',
-      en: 'Bidirectional Tier-1 insertion loss and length certification for OM3/OM4/OS2 fiber links.',
-    },
-  },
-];
-
 export const TRUST_METRICS: {
   value: string;
   numericTarget?: number;
@@ -118,19 +69,21 @@ export const TRUST_METRICS: {
   label: LocalizedText;
 }[] = [
   {
-    value: '9+',
-    numericTarget: 9,
+    value: '11+',
+    numericTarget: 11,
     suffix: '+',
     label: {
-      ar: 'مؤسسات حكومية وجامعات وشركات كبرى تثق بنا',
-      en: 'Major Jordanian Institutions & Universities Served',
+      ar: 'مؤسسات حكومية وبنوك وجامعات ومرافق وطنية تثق بنا',
+      en: 'Major Jordanian Institutions, Banks & Utilities Served',
     },
   },
   {
-    value: 'DSX-8000',
+    value: '7',
+    numericTarget: 7,
+    suffix: '',
     label: {
-      ar: 'فحص واعتماد الكابلات بأحدث أجهزة Fluke Networks',
-      en: 'Certified Field Testing via Fluke Networks',
+      ar: 'أجهزة فحص ولحام ألياف ضوئية معتمدة ميدانياً',
+      en: 'Certified Diagnostic & Fiber Splicing Instruments',
     },
   },
   {
@@ -166,17 +119,17 @@ export const SERVICES: ServicePillar[] = [
       en: 'Networking & Data Centers',
     },
     tagline: {
-      ar: 'تمديدات Cat6 إلى Cat8 وألياف ضوئية معتمدة بأجهزة Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS)',
-      en: 'Cat6–Cat8 & Fiber certified with Fluke Networks (DSX-8000, DSX-5000, LinkIQ, OTDR & OLTS)',
+      ar: 'تمديدات Cat6–Cat8 وألياف ضوئية وفحص واعتماد متكامل بأحدث الأجهزة الهندسية',
+      en: 'Cat6–Cat8 cabling, fiber splicing & turnkey data centers with certified testing',
     },
     description: {
-      ar: 'تصميم وتنفيذ شبكات الحاسوب والكابلات المهيكلة (Cat6 / Cat6A / Cat7 / Cat7A / Cat8 والألياف الضوئية) وتجهيز غرف الخوادم ومراكز البيانات ومراكز البيانات المصغرة (Micro Data Centers) بفريق لحام ألياف ضوئية متخصص واختبار شامل عبر منظومة أجهزة Fluke Networks (DSX-8000، DSX-5000، LinkIQ، OTDR Fiber، OLTS Fiber).',
-      en: 'Turnkey design, supply, and implementation of Cat6 through Cat8 copper and fiber-optic structured cabling, Micro Data Centers, full server room engineering, fusion splicing (Fujikura & FITEL), and complete Fluke Networks certification (DSX-8000, DSX-5000, LinkIQ™, OTDR Fiber & OLTS Fiber).',
+      ar: 'تصميم وتنفيذ شبكات الحاسوب والكابلات المهيكلة (Cat6 / Cat6A / Cat7 / Cat7A / Cat8 والألياف الضوئية) وتجهيز غرف الخوادم ومراكز البيانات ومراكز البيانات المصغرة (Micro Data Centers) بفريق لحام ألياف ضوئية متخصص واختبارات اعتماد شاملة للنحاس والألياف الضوئية.',
+      en: 'Turnkey design, supply, and implementation of Cat6 through Cat8 copper and fiber-optic structured cabling, Micro Data Centers, full server room engineering, precision fusion splicing, and comprehensive copper & fiber certification testing.',
     },
-    image: asset('assets/from-company/service-fiber-switches-hd.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-cabling-orange-harness-wide.jpg'),
     imageAlt: {
-      ar: 'سويتشات شبكات مؤسسية وتوصيلات الألياف الضوئية عالية السرعة',
-      en: 'Enterprise network switches and high-speed fiber optic ports',
+      ar: 'تنفيذ فعلي لتمديدات وتنظيم كابلات الشبكة المهيكلة من مشاريع السلك الذهبي',
+      en: 'Authentic Golden Wire high-density structured cabling installation',
     },
     specs: [
       {
@@ -188,22 +141,22 @@ export const SERVICES: ServicePillar[] = [
         en: 'Micro Data Center cabinets, floor/wall communication racks, trunks & conduits',
       },
       {
-        ar: 'فريق متخصص في لحام الألياف الضوئية بأجهزة Fujikura FSM-70R+ و FITEL S178',
-        en: 'Certified fiber fusion splicing team using Fujikura FSM-70R+ & FITEL S178',
+        ar: 'فريق متخصص في لحام الألياف الضوئية واختبار الفقد الضوئي وتتبع الأعطال بدقة عالية',
+        en: 'Certified fiber fusion splicing team with Tier-1/Tier-2 optical testing',
       },
       {
-        ar: 'اختبار واعتماد النحاس والألياف عبر Fluke Networks (DSX-8000، DSX-5000، LinkIQ، OTDR Fiber، OLTS Fiber)',
-        en: 'Full copper & fiber testing via Fluke Networks (DSX-8000, DSX-5000, LinkIQ™, OTDR & OLTS Fiber)',
+        ar: 'اختبارات اعتماد متكاملة للشبكات والألياف الضوئية مع إصدار تقارير قبول رسمية لكل منفذ',
+        en: 'Comprehensive copper & optical fiber certification with official per-port pass reports',
       },
     ],
-    standards: ['Fluke DSX-8000 / 5000', 'Fluke LinkIQ™ (LiQ)', 'OTDR & OLTS Fiber', 'Fujikura & FITEL'],
+    standards: ['ANSI/TIA-568', 'ANSI/TIA-942', 'Fluke Networks Suite', 'Fiber Splicing'],
     deliverables: [
       { ar: 'معاينة ميدانية مجانية ومخططات تنفيذية (Shop & As-Built)', en: 'Free Site Survey, Shop & As-Built Drawings' },
-      { ar: 'تقارير فحص Fluke DSX-8000 لكل منفذ', en: 'Per-Port Fluke DSX-8000 Test Reports' },
+      { ar: 'تقارير فحص واعتماد رسمية لكل منفذ نحاسي وضوئي', en: 'Official Certification Reports for Every Copper & Fiber Link' },
       { ar: 'نظام ترقيم احترافي وصيانة وتنظيف مراكز البيانات', en: 'Labeling Scheme & Data Center Maintenance' },
     ],
-    metricLabel: { ar: 'معيار الفحص المعتمد', en: 'Certification Standard' },
-    metricValue: 'Fluke DSX-8000',
+    metricLabel: { ar: 'معيار الأداء', en: 'Performance Tier' },
+    metricValue: 'Cat6A – Cat8 / Fiber',
   },
   {
     id: 'cctv',
@@ -217,17 +170,17 @@ export const SERVICES: ServicePillar[] = [
       en: 'CCTV & Low Current',
     },
     tagline: {
-      ar: 'أنظمة مراقبة IP و Analog ذكية مع تغطية 360° ومراقبة 24/7',
-      en: 'Smart IP & Analog CCTV, 360° coverage & enterprise low-current integration',
+      ar: 'أنظمة مراقبة IP و Analog للمنشآت الحيوية والحدودية مع تغطية 24/7',
+      en: 'Enterprise & perimeter IP/Analog CCTV, access control & low-current integration',
     },
     description: {
-      ar: 'توريد وتركيب وبرمجة أنظمة كاميرات المراقبة الشبكية (IP CCTV) والتناظرية (Analog) عالية الدقة مع رؤية ليلية وتغطية شاملة 360° وتنبيهات الحركة، إضافة إلى أنظمة التحكم بالدخول والتيار الخفيف المتكاملة للمؤسسات والمباني التجارية.',
-      en: 'Supply, installation, and programming of IP and Analog CCTV surveillance systems featuring night vision, 360° panoramic coverage, motion alerts, remote mobile monitoring, and integrated low-current security systems.',
+      ar: 'توريد وتركيب وبرمجة أنظمة كاميرات المراقبة الشبكية (IP CCTV) والتناظرية للمباني والمنشآت الحيوية والأعمدة الخارجية بمواسير EMT محمية، مع رؤية ليلية وتنبيهات ذكية وأنظمة التحكم بالدخول والتيار الخفيف المتكاملة.',
+      en: 'Supply, installation, and programming of IP and Analog CCTV systems for institutional buildings and high-security perimeters with protected EMT conduits, night vision, access control, and 24/7 remote monitoring.',
     },
-    image: asset('assets/from-company/service-cctv-systems.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-cctv-border-security-site.jpg'),
     imageAlt: {
-      ar: 'أنظمة كاميرات المراقبة الشبكية والتيار الخفيف',
-      en: 'Enterprise IP and Analog CCTV surveillance systems',
+      ar: 'مشروع فعلي لأنظمة كاميرات المراقبة الخارجية في منشأة حدودية بالأردن',
+      en: 'Authentic Golden Wire outdoor perimeter CCTV installation at a Jordanian border facility',
     },
     specs: [
       {
@@ -235,19 +188,19 @@ export const SERVICES: ServicePillar[] = [
         en: '4K IP & Analog cameras with night vision, 360° panoramic views & motion detection',
       },
       {
-        ar: 'ربط مباشر على الهواتف والأجهزة اللوحية وغرف المراقبة مع تخزين محلي وسحابي',
-        en: '24/7 remote mobile/tablet viewing, instant alerts, and local/cloud NVR storage',
+        ar: 'تمديدات خارجية محمية بمواسير EMT وعلب توصيل مقاومة للعوامل الجوية وأعمدة مراقبة',
+        en: 'Weatherproof outdoor EMT conduit pathways, junction boxes & pole-mounted cameras',
+      },
+      {
+        ar: 'ربط مباشر على الهواتف والأجهزة اللوحية وغرف المراقبة مع تخزين NVR آمن',
+        en: '24/7 remote mobile/tablet viewing, instant alerts, and redundant NVR storage',
       },
       {
         ar: 'أنظمة التحكم بالأبواب (Access Control)، الحضور والانصراف، والبدالات الشبكية',
         en: 'Biometric & RFID access control, time attendance, and IP telephony systems',
       },
-      {
-        ar: 'تمديدات تيار خفيف منظمة وموثقة للمؤسسات الحكومية والجامعات والمباني التجارية',
-        en: 'Clean, documented low-current cabling for government, campuses, and enterprises',
-      },
     ],
-    standards: ['IP & Analog CCTV', 'ONVIF / PoE+', '360° Night Vision', '24/7 Mobile View'],
+    standards: ['IP & Analog CCTV', 'ONVIF / PoE+', 'Weatherproof EMT', '24/7 Mobile View'],
     deliverables: [
       { ar: 'دراسة زوايا التغطية دون نقاط عمياء', en: 'Zero-Blind-Spot Coverage Study' },
       { ar: 'برمجة الصلاحيات والمراقبة عن بُعد', en: 'Secure Remote & Mobile Monitoring Setup' },
@@ -272,26 +225,26 @@ export const SERVICES: ServicePillar[] = [
       en: 'High-efficiency central HVAC plus In-Room Cooling & In-Row Cooling for Data Centers',
     },
     description: {
-      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، الباكج، التكييف المخفي Ducted Split) وحلول التبريد الدقيق لمراكز البيانات بنظامي In-Room Cooling (وحدات CRAC المحيطية) و In-Row Cooling (التبريد بين الصفوف للأحمال عالية الكثافة).',
-      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, package/ducted systems, and 24/7 Data Center precision cooling covering both In-Room Cooling (perimeter CRAC) and In-Row Cooling (close-coupled high-density thermal control).',
+      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، التشيلرات، الباكج، التكييف المخفي) وحلول التبريد الدقيق لمراكز البيانات بنظامي In-Room Cooling (وحدات CRAC المحيطية) و In-Row Cooling (التبريد بين الصفوف للأحمال عالية الكثافة).',
+      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, chillers, rooftop condensers, and 24/7 Data Center precision cooling covering both In-Room Cooling (perimeter CRAC) and In-Row Cooling (close-coupled high-density thermal control).',
     },
-    image: asset('assets/from-company/project-07-hhh.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-hvac-inroom-cooling-team.jpg'),
     imageAlt: {
-      ar: 'تكييف دقيق لمركز بيانات بوحدات Vertiv Liebert CW واحتواء الممر البارد',
-      en: 'Enterprise data center cold-aisle containment with Vertiv Liebert CW precision HVAC units',
+      ar: 'فريق السلك الذهبي أثناء تركيب وحدة التبريد الدقيق In-Room Cooling لمركز بيانات',
+      en: 'Golden Wire uniformed engineers installing an In-Room precision cooling unit',
     },
     specs: [
       {
-        ar: 'أنظمة التكييف المركزي المتغير (VRF / VRV) الموفرة للطاقة بتقنية Inverter',
-        en: 'Energy-saving Inverter VRF/VRV multi-zone central air conditioning systems',
+        ar: 'أنظمة التكييف المركزي المتغير (VRF / VRV) والتشيلرات ووحدات الأسطح التجارية',
+        en: 'Energy-saving Inverter VRF/VRV, chillers, and commercial rooftop condenser systems',
       },
       {
         ar: 'أنظمة التبريد الدقيق لمراكز البيانات بنظامي In-Room Cooling (CRAC) و In-Row Cooling للعمل 24/7',
         en: '24/7 Data Center precision thermal control: In-Room Cooling (CRAC) & In-Row Cooling',
       },
       {
-        ar: 'أعمال مجاري الهواء (Ductwork) والعزل الحراري والصوتي وموازنة تدفق الهواء',
-        en: 'Insulated ductwork fabrication, grilles, acoustic lining, and air balancing',
+        ar: 'أعمال مجاري الهواء (Ductwork) وتمديدات النحاس المعزولة وموازنة تدفق الهواء',
+        en: 'Insulated ductwork, precision copper piping, grilles, and air balancing',
       },
       {
         ar: 'برامج صيانة وقائية دورية للحفاظ على كفاءة التبريد وإطالة عمر الوحدات',
@@ -326,10 +279,10 @@ export const SERVICES: ServicePillar[] = [
       ar: 'توريد وتركيب وتشغيل المولدات الكهربائية الصناعية (مثل Cummins و Perkins) داخل غرف مجهزة أو كواتم صوت، تجميع لوحات التوزيع والتحويل الأوتوماتيكي (MDB / ATS)، وأنظمة UPS و PDU لمراكز البيانات والأحمال الحساسة.',
       en: 'Turnkey supply and installation of industrial diesel generators (including Cummins & Perkins), custom main distribution & ATS panels, and Online Double-Conversion UPS & rack PDU systems for uninterrupted operations.',
     },
-    image: asset('assets/from-company/project-16-tumuy.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-generators-dual-cummins.jpg'),
     imageAlt: {
-      ar: 'توريد وتركيب مولد كهربائي صناعي Cummins داخل غرفة مجهزة',
-      en: 'Industrial Cummins backup power generator installation in dedicated room',
+      ar: 'مشروع فعلي لتوريد وتركيب مولدين كهربائيين صناعيين Cummins من تنفيذ السلك الذهبي',
+      en: 'Authentic Golden Wire dual industrial Cummins diesel generators installation',
     },
     specs: [
       {
@@ -363,8 +316,9 @@ export const SERVICES: ServicePillar[] = [
 export const SHOWCASE_CATEGORIES: { id: ShowcaseCategory | 'all'; label: LocalizedText }[] = [
   { id: 'all', label: { ar: 'جميع المشاريع', en: 'All Projects' } },
   { id: 'datacenter', label: { ar: 'مراكز البيانات', en: 'Data Centers' } },
-  { id: 'cabling', label: { ar: 'الشبكات وفحص Fluke', en: 'Cabling & Fluke' } },
-  { id: 'hvac', label: { ar: 'التكييف الدقيق', en: 'Precision HVAC' } },
+  { id: 'cabling', label: { ar: 'الشبكات والكابلات', en: 'Structured Cabling' } },
+  { id: 'cctv', label: { ar: 'كاميرات المراقبة', en: 'CCTV & Security' } },
+  { id: 'hvac', label: { ar: 'التكييف والتبريد الدقيق', en: 'Central & Precision HVAC' } },
   { id: 'power', label: { ar: 'المولدات واللوحات', en: 'Generators & Power' } },
 ];
 
@@ -385,6 +339,198 @@ export const BEFORE_AFTER_SHOWCASE = {
 
 export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
+    id: 'pdf-dc-cold-aisle',
+    category: 'datacenter',
+    title: {
+      ar: 'ممر احتواء بارد (Cold-Aisle Containment) لمركز بيانات مؤسسي',
+      en: 'Enterprise Data Center Cold-Aisle Containment Corridor',
+    },
+    summary: {
+      ar: 'تجهيز ممر خوادم مؤسسي متكامل بأرضية مرتفعة، احتواء للممر البارد، ومسارات طاقة وبيانات معزولة.',
+      en: 'Full institutional server corridor engineered with raised flooring, cold-aisle containment, and segregated overhead pathways.',
+    },
+    challenge: {
+      ar: 'تحقيق أعلى كفاءة تبريد لصفوف خوادم مزدوجة مع منع اختلاط الهواء الساخن والبارد.',
+      en: 'Maximizing cooling efficiency across dual server rows while eliminating hot/cold air recirculation.',
+    },
+    solution: {
+      ar: 'تركيب صفوف خزائن متقابلة مع أبواب احتواء للممر البارد وتوزيع هواء مضغوط أسفل الأرضية المرتفعة.',
+      en: 'Installed opposing server rack rows sealed with cold-aisle containment and pressurized under-floor airflow.',
+    },
+    standardsUsed: ['ANSI/TIA-942', 'Cold-Aisle Containment', 'Raised Floor'],
+    date: { ar: 'مشاريع مراكز البيانات', en: 'Data Center Projects' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-dc-cold-aisle-corridor.jpg'),
+    imageAlt: {
+      ar: 'ممر احتواء بارد لمركز بيانات مؤسسي من مشاريع السلك الذهبي',
+      en: 'Golden Wire enterprise Data Center cold-aisle containment corridor',
+    },
+    tags: [
+      { ar: 'مركز بيانات', en: 'Data Center' },
+      { ar: 'احتواء بارد', en: 'Cold Aisle' },
+    ],
+  },
+  {
+    id: 'pdf-hvac-inroom',
+    category: 'hvac',
+    title: {
+      ar: 'تركيب وحدات التبريد الدقيق (In-Room & In-Row Cooling) بفريقنا الهندسي',
+      en: 'In-Room & In-Row Precision Cooling Installation by Golden Wire Team',
+    },
+    summary: {
+      ar: 'فريق السلك الذهبي بالزي الرسمي أثناء تركيب وتشغيل وحدات التبريد الدقيق لغرفة خوادم مؤسسية.',
+      en: 'Uniformed Golden Wire engineers installing and commissioning precision thermal control units for an enterprise server room.',
+    },
+    challenge: {
+      ar: 'تأمين تبريد مستمر 24/7 بدقة حرارة ورطوبة عالية لحماية الخوادم الحساسة من الإجهاد الحراري.',
+      en: 'Guaranteeing 24/7 temperature and humidity stability for mission-critical server infrastructure.',
+    },
+    solution: {
+      ar: 'توريد وتركيب وحدات التبريد الدقيق مع تمديدات النحاس المعزولة واختبارات التشغيل والموازنة.',
+      en: 'Supplied and commissioned precision cooling units with insulated copper piping and airflow balancing.',
+    },
+    standardsUsed: ['In-Room Cooling', 'In-Row Cooling', 'ASHRAE TC 9.9'],
+    date: { ar: 'فريق التكييف الدقيق', en: 'Precision HVAC Team' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-hvac-inroom-cooling-team.jpg'),
+    imageAlt: {
+      ar: 'فريق السلك الذهبي أثناء تركيب وحدة التبريد الدقيق In-Room Cooling',
+      en: 'Golden Wire uniformed engineering team installing In-Room Cooling unit',
+    },
+    tags: [
+      { ar: 'In-Room / In-Row', en: 'In-Room / In-Row' },
+      { ar: 'تكييف دقيق', en: 'Precision HVAC' },
+    ],
+  },
+  {
+    id: 'pdf-generators-dual',
+    category: 'power',
+    title: {
+      ar: 'توريد وتركيب مولدات Cummins الصناعية المزدوجة (N+1)',
+      en: 'Dual Industrial Cummins Diesel Generators (N+1 Redundancy)',
+    },
+    summary: {
+      ar: 'توريد وتركيب مولدين صناعيين Cummins بكاتم صوت لتأمين طاقة احتياطية مزدوجة ومستمرة للمنشآت الحيوية.',
+      en: 'Turnkey deployment of dual acoustic-canopy Cummins industrial diesel generators for N+1 backup power continuity.',
+    },
+    challenge: {
+      ar: 'ضمان استمرارية التشغيل الكامل للمنشأة حتى أثناء انقطاع الشبكة العامة أو صيانة أحد المولدات.',
+      en: 'Ensuring zero operational interruption during extended utility outages or scheduled single-unit servicing.',
+    },
+    solution: {
+      ar: 'تركيب مولدين Cummins صناعيين مربوطين بلوحات تحويل أوتوماتيكي ATS مع اختبارات التحميل الكاملة.',
+      en: 'Commissioned dual Cummins generators integrated with automated ATS transfer switchboards and load testing.',
+    },
+    standardsUsed: ['Cummins Industrial', 'N+1 Redundancy', 'ISO 8528', 'ATS Panels'],
+    date: { ar: 'مشاريع الطاقة الاحتياطية', en: 'Backup Power Projects' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-generators-dual-cummins.jpg'),
+    imageAlt: {
+      ar: 'مولدان كهربائيان صناعيان Cummins من تنفيذ السلك الذهبي',
+      en: 'Dual industrial Cummins backup generators installed by Golden Wire',
+    },
+    tags: [
+      { ar: 'مولدات Cummins', en: 'Cummins N+1' },
+      { ar: 'طاقة احتياطية', en: 'Backup Power' },
+    ],
+  },
+  {
+    id: 'pdf-cctv-border',
+    category: 'cctv',
+    title: {
+      ar: 'أنظمة كاميرات المراقبة الخارجية لمنشأة حدودية وأمنية في الأردن',
+      en: 'Outdoor Perimeter IP CCTV at a Jordanian Security & Border Site',
+    },
+    summary: {
+      ar: 'تنفيذ شبكة كاميرات مراقبة خارجية عالية الدقة على أعمدة ومسارات محمية لتأمين المداخل والساحات الحيوية.',
+      en: 'Deployment of weatherproof high-definition outdoor IP surveillance cameras on poles and protected pathways.',
+    },
+    challenge: {
+      ar: 'تأمين مساحات خارجية واسعة في ظروف مناخية قاسية مع رؤية ليلية واضحة وموثوقية عالية.',
+      en: 'Covering wide outdoor security perimeters under harsh weather with reliable night vision and zero blind spots.',
+    },
+    solution: {
+      ar: 'تركيب كاميرات IP مقاومة للعوامل الجوية مع تمديدات EMT محمية وربط مباشر بغرفة المراقبة المركزية.',
+      en: 'Installed IP67 weatherproof cameras with protected EMT conduits linked directly to central NVR monitoring.',
+    },
+    standardsUsed: ['IP67 Outdoor CCTV', 'EMT Conduit', '24/7 NVR'],
+    date: { ar: 'مشاريع الحماية والمراقبة', en: 'Security & CCTV' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-cctv-border-security-site.jpg'),
+    imageAlt: {
+      ar: 'أنظمة كاميرات المراقبة الخارجية في منشأة حدودية بالأردن',
+      en: 'Outdoor IP CCTV security installation at a Jordanian border facility',
+    },
+    tags: [
+      { ar: 'كاميرات مراقبة', en: 'Perimeter CCTV' },
+      { ar: 'أمن المنشآت', en: 'Facility Security' },
+    ],
+  },
+  {
+    id: 'pdf-cabling-underfloor',
+    category: 'cabling',
+    title: {
+      ar: 'مسارات كابلات مهيكلة أسفل الأرضية المرتفعة (Underfloor Pathways)',
+      en: 'Structured Cabling Trays & Underfloor Pathways',
+    },
+    summary: {
+      ar: 'تنفيذ مسارات كابلات شبكية وطاقة مفصولة ومنظمة بدقة هندسية أسفل الأرضية المرتفعة لغرف الخوادم.',
+      en: 'Cleanly segregated data and power cable trays routed beneath raised flooring inside an enterprise server room.',
+    },
+    challenge: {
+      ar: 'فصل كابلات البيانات عن كابلات الطاقة أسفل الأرضية المرتفعة لتفادي التداخل وضمان تدفق هواء التبريد.',
+      en: 'Separating data and power trays under raised flooring to prevent EMI and maintain unobstructed cooling airflow.',
+    },
+    solution: {
+      ar: 'تركيب صواني كابلات معدنية مخصصة ومسارات مرمّزة بالألوان مع فحص واعتماد كامل لجميع الخطوط.',
+      en: 'Engineered dedicated metallic trays with color-coded bundles and 100% link certification.',
+    },
+    standardsUsed: ['ANSI/TIA-568', 'EMI Separation', 'Raised Floor Trays'],
+    date: { ar: 'الشبكات المهيكلة', en: 'Structured Cabling' },
+    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-cabling-underfloor-pathways.jpg'),
+    imageAlt: {
+      ar: 'مسارات كابلات الشبكة والطاقة أسفل الأرضية المرتفعة',
+      en: 'Segregated structured cabling trays beneath raised server room flooring',
+    },
+    tags: [
+      { ar: 'مسارات كابلات', en: 'Cable Pathways' },
+      { ar: 'تنظيم قياسي', en: 'TIA Standard' },
+    ],
+  },
+  {
+    id: 'pdf-hvac-chillers',
+    category: 'hvac',
+    title: {
+      ar: 'وحدات التكييف المركزي والتشيلرات للأسطح التجارية والمؤسسية',
+      en: 'Commercial Rooftop Condensers & Chiller HVAC Row',
+    },
+    summary: {
+      ar: 'توريد وتركيب صف وحدات تكييف مركزي وتشيلرات مع شبكات الأنابيب والعزل الحراري للمباني الكبرى.',
+      en: 'Supply and installation of multi-unit rooftop HVAC condensers and chillers with insulated piping for commercial buildings.',
+    },
+    challenge: {
+      ar: 'تغطية الأحمال الحرارية العالية لمبنى متعدد الطوابق بكفاءة طاقة وموثوقية تشغيلية في الصيف.',
+      en: 'Meeting peak summer cooling loads across a multi-story facility with high energy efficiency.',
+    },
+    solution: {
+      ar: 'تركيب صف وحدات تكييف مركزي متوازنة مع قواعد امتصاص اهتزازات وتمديدات معزولة ومفحوصة الضغط.',
+      en: 'Installed balanced multi-unit condenser arrays on vibration isolators with pressure-tested insulated lines.',
+    },
+    standardsUsed: ['Central HVAC', 'Chillers / VRF', 'Thermal Insulation'],
+    date: { ar: 'التكييف المركزي', en: 'Central HVAC' },
+    location: { ar: 'الأردن', en: 'Jordan' },
+    image: asset('assets/from-company/pdf-extracted/pdf-hvac-chiller-units-row.jpg'),
+    imageAlt: {
+      ar: 'صف وحدات التكييف المركزي والتشيلرات على سطح مبنى تجاري',
+      en: 'Row of commercial central HVAC chiller units installed on rooftop',
+    },
+    tags: [
+      { ar: 'تكييف مركزي', en: 'Central HVAC' },
+      { ar: 'تشيلرات', en: 'Chiller Units' },
+    ],
+  },
+  {
     id: 'project-07',
     category: 'hvac',
     title: {
@@ -403,7 +549,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تكامل وحدات تبريد دقيق Vertiv Liebert CW مع نظام احتواء الممر البارد ومسارات علوية منفصلة لكابلات الألياف والطاقة.',
       en: 'Integrated Vertiv Liebert CW precision cooling units with cold-aisle containment doors and segregated overhead fiber/power trays.',
     },
-    standardsUsed: ['Vertiv Liebert CW', 'Cold-Aisle Containment', 'ASHRAE TC 9.9', 'Overhead Fiber Tray'],
+    standardsUsed: ['Vertiv Liebert CW', 'In-Room Cooling', 'ASHRAE TC 9.9'],
     date: { ar: 'مراكز البيانات والتبريد', en: 'Data Center & Precision HVAC' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-07-hhh.jpg'),
@@ -415,7 +561,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'تكييف دقيق CRAC', en: 'Precision Cooling' },
       { ar: 'مركز بيانات', en: 'Data Center' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
     id: 'project-06',
@@ -436,7 +581,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تركيب صف خزائن Schneider Electric بمحاذاة هندسية دقيقة فوق الأرضية المرتفعة وربطها بكاميرات مراقبة وإنارة متوازنة.',
       en: 'Aligned a full row of Schneider Electric racks on raised flooring with integrated ceiling dome surveillance and structured under-floor feeds.',
     },
-    standardsUsed: ['Schneider Electric', 'Raised Floor', 'TIA-942', 'Dome CCTV'],
+    standardsUsed: ['Schneider Electric', 'Raised Floor', 'TIA-942'],
     date: { ar: 'مشاريع مراكز البيانات', en: 'Enterprise Data Center' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
     image: asset('assets/from-company/project-06-h-1.jpg'),
@@ -448,7 +593,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'خزائن Schneider', en: 'Schneider Racks' },
       { ar: 'أرضية مرتفعة', en: 'Raised Floor' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
     id: 'project-01',
@@ -469,7 +613,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'توريد وتركيب خزانة Micro Data Center مغلقة مزودة بشاشة تحكم ذكية، وحدات UPS/PDU مدمجة، مسارات كابلات منفصلة للطاقة والبيانات، واختبار شامل للتشغيل.',
       en: 'Supplied and commissioned a sealed Micro Data Center with touchscreen environmental telemetry, redundant UPS/PDU, separated power/data trays, and full load testing.',
     },
-    standardsUsed: ['Micro Data Center', 'UPS/PDU Redundancy', 'Smart Monitoring', 'As-Built Handover'],
+    standardsUsed: ['Micro Data Center', 'UPS/PDU Redundancy', 'Smart Monitoring'],
     date: { ar: 'مشاريع السلك الذهبي', en: 'Golden Wire Field Project' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-01-micro-datacenter.jpg'),
@@ -481,40 +625,6 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'مركز بيانات مصغر', en: 'Micro Data Center' },
       { ar: 'تسليم مفتاح', en: 'Turnkey' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-14',
-    category: 'cabling',
-    title: {
-      ar: 'فحص واعتماد نقاط الشبكة بجهاز Fluke DSX-8000',
-      en: 'Live Field Certification With Fluke Networks DSX-8000',
-    },
-    summary: {
-      ar: 'اختبار واعتماد نقاط الشبكة ميدانياً باستخدام جهاز Fluke Networks DSX-8000 لضمان مطابقة الأداء وإصدار تقارير رسمية.',
-      en: 'On-site certification testing of every network drop using Fluke Networks DSX-8000 with full compliance handover reports.',
-    },
-    challenge: {
-      ar: 'التأكد من خلو جميع الوصلات من أخطاء التوصيل أو ضعف الإشارة قبل تسليم المشروع لجهة مؤسسية تطلب اعتماداً موثقاً.',
-      en: 'Verifying zero wiring faults, return-loss compliance, and full channel bandwidth for an institutional client requiring certified handover.',
-    },
-    solution: {
-      ar: 'فحص 100% من نقاط المشروع ميدانياً بجهاز Fluke DSX-8000 المعاير وتسليم ملف تقارير PDF كامل ومختوم لكل منفذ.',
-      en: 'Certified 100% of installed links on-site using calibrated Fluke Networks DSX-8000 and delivered per-port pass reports.',
-    },
-    standardsUsed: ['Fluke DSX-8000', '100% Pass Certification', 'TIA Cat6A/Cat8'],
-    date: { ar: 'اختبارات الجودة الميدانية', en: 'Field QA Certification' },
-    location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-14-ojihg.jpg'),
-    imageAlt: {
-      ar: 'فحص واعتماد نقاط الشبكة ميدانياً بجهاز Fluke Networks DSX-8000',
-      en: 'Live field certification of structured cabling using Fluke Networks DSX-8000',
-    },
-    tags: [
-      { ar: 'فحص Fluke', en: 'Fluke DSX-8000' },
-      { ar: 'ضمان جودة', en: 'QA Certified' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
     id: 'project-13',
@@ -535,7 +645,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تمشيط وتجميع الحزم بأربطة فيلكرو قياسية (Velcro) دون شد زائد، فصل تام بين مسارات البيانات والطاقة، وترقيم صناعي موحّد لكل منفذ.',
       en: 'Combed bundles secured with zero-crush Velcro ties, strict power/data separation, and permanent industrial port labeling.',
     },
-    standardsUsed: ['Cat6A / Cat7', 'TIA/EIA-568', 'ISO/IEC 11801', 'Industrial Labeling'],
+    standardsUsed: ['Cat6A / Cat7', 'TIA/EIA-568', 'ISO/IEC 11801'],
     date: { ar: 'مشاريع الشبكات المهيكلة', en: 'Structured Cabling' },
     location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
     image: asset('assets/from-company/project-13-oiuh.jpg'),
@@ -547,73 +657,38 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'كابلات مهيكلة', en: 'Structured Cabling' },
       { ar: 'Cat6A / Cat7', en: 'Cat6A / Cat7' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
-    id: 'project-05',
-    category: 'datacenter',
+    id: 'pdf-cctv-outdoor',
+    category: 'cctv',
     title: {
-      ar: 'توصيلات الألياف الضوئية داخل غرفة الخوادم',
-      en: 'OM3/OM4 Fiber Optic Patching Inside Data Center',
+      ar: 'تركيب كاميرات مراقبة IP خارجية بمسارات EMT محمية',
+      en: 'Outdoor IP Surveillance & Protected EMT Conduit Installation',
     },
     summary: {
-      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية عالية السرعة داخل خزائن الخوادم وفق المعايير العالمية.',
-      en: 'Golden Wire certified engineer performing high-speed OM3/OM4 fiber optic patching inside an enterprise Data Center.',
+      ar: 'توريد وتركيب كاميرات مراقبة خارجية مقاومة للعوامل الجوية مع تمديدات EMT محكمة الإغلاق لحماية الكابلات.',
+      en: 'Weatherproof exterior IP camera installation with sealed metallic EMT conduits protecting all cabling.',
     },
     challenge: {
-      ar: 'ربط خزائن التوزيع الرئيسية بسرعات 10G/40G دون انحناءات ضارة بالألياف أو فقد في الإشارة الضوئية.',
-      en: 'Interconnecting core distribution racks at 10G/40G throughput while maintaining strict bend-radius limits and minimal optical attenuation.',
+      ar: 'حماية تمديدات الكاميرات الخارجية من أشعة الشمس والأمطار والعبث الميداني.',
+      en: 'Protecting exterior camera cabling against UV exposure, rain, and physical tampering.',
     },
     solution: {
-      ar: 'تنفيذ لحام وتوصيل الألياف الضوئية OM3/OM4 بأجهزة Fujikura و FITEL مع إدارة دقيقة لمسارات الباتش كورد واختبار الفقد الضوئي لكل مسار.',
-      en: 'Precision OM3/OM4 fiber splicing with Fujikura & FITEL splicers, dedicated bend-radius management trays, and optical loss certification.',
+      ar: 'استخدام مواسير EMT مجلفنة وعلب توصيل مقاومة للماء IP67 مع معايرة زوايا التصوير والربط الشبكي.',
+      en: 'Routed galvanized EMT conduits with IP67 weatherproof junction boxes and calibrated camera angles.',
     },
-    standardsUsed: ['OM3/OM4 Fiber', 'Fujikura FSM-70R+', 'FITEL S178', 'TIA-942'],
-    date: { ar: 'فريق السلك الذهبي', en: 'Golden Wire Engineering Team' },
-    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: asset('assets/from-company/project-05-fr.jpg'),
-    imageAlt: {
-      ar: 'مهندس السلك الذهبي أثناء تنفيذ توصيلات الألياف الضوئية',
-      en: 'Golden Wire engineer performing OM3/OM4 fiber optic patching inside a Data Center',
-    },
-    tags: [
-      { ar: 'ألياف ضوئية', en: 'Fiber Optic' },
-      { ar: 'فريق معتمد', en: 'Certified Team' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-16',
-    category: 'power',
-    title: {
-      ar: 'توريد وتركيب مولد كهربائي صناعي (Cummins)',
-      en: 'Industrial Cummins Backup Generator Installation',
-    },
-    summary: {
-      ar: 'توريد وتركيب وتشغيل مولد كهربائي صناعي Cummins داخل غرفة مولدات مجهزة لتأمين استمرارية الطاقة للمنشأة.',
-      en: 'Turnkey supply, installation, and commissioning of an industrial Cummins diesel backup generator in a dedicated plant room.',
-    },
-    challenge: {
-      ar: 'تأمين تغذية كهربائية احتياطية فورية ومستقرة لكامل المنشأة مع تكييف وتهوية غرفة المولد وتقليل الاهتزازات.',
-      en: 'Securing immediate, stable backup power for the entire facility while engineering proper plant-room exhaust, ventilation, and vibration isolation.',
-    },
-    solution: {
-      ar: 'توريد وتركيب مولد Cummins صناعي على قواعد مانعة للاهتزاز مع ربطه بلوحة تحويل أوتوماتيكي (ATS) وإجراء اختبار تحميل كامل.',
-      en: 'Installed an industrial Cummins diesel generator on anti-vibration mounts, integrated with an ATS panel, and completed full load commissioning.',
-    },
-    standardsUsed: ['Cummins Diesel', 'ISO 8528', 'ATS Auto-Transfer', 'Load Commissioning'],
-    date: { ar: 'مشاريع الطاقة والمولدات', en: 'Backup Power Projects' },
+    standardsUsed: ['IP67 Rated', 'Galvanized EMT', 'PoE+ Surveillance'],
+    date: { ar: 'كاميرات المراقبة', en: 'CCTV Installations' },
     location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-16-tumuy.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-cctv-outdoor-ip-camera.jpg'),
     imageAlt: {
-      ar: 'توريد وتركيب مولد كهربائي صناعي Cummins داخل غرفة مجهزة',
-      en: 'Industrial Cummins backup power generator installation in dedicated room',
+      ar: 'كاميرا مراقبة خارجية مثبتة بمسارات EMT محمية',
+      en: 'Outdoor IP surveillance camera with protected EMT conduit box',
     },
     tags: [
-      { ar: 'مولدات Cummins', en: 'Cummins Generator' },
-      { ar: 'طاقة احتياطية', en: 'Backup Power' },
+      { ar: 'كاميرات IP', en: 'Outdoor IP CCTV' },
+      { ar: 'تمديدات EMT', en: 'EMT Protected' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
   {
     id: 'project-19',
@@ -634,7 +709,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       ar: 'تجميع لوحة ATS/MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
       en: 'Built a clean ATS/MDB panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
     },
-    standardsUsed: ['IEC 61439', 'ATS / MDB', 'Circuit Labeling', 'Insulation Tested'],
+    standardsUsed: ['IEC 61439', 'ATS / MDB', 'Insulation Tested'],
     date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
     location: { ar: 'الأردن', en: 'Jordan' },
     image: asset('assets/from-company/project-19-electrical-ats-panel.jpg'),
@@ -646,220 +721,181 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
       { ar: 'لوحات ATS / MDB', en: 'ATS / MDB Panel' },
       { ar: 'سلامة صناعية', en: 'Industrial Safety' },
     ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-08',
-    category: 'cabling',
-    title: {
-      ar: 'تنظيم خزانة شبكات جدارية بوصلات قصيرة وألياف ضوئية',
-      en: 'Wall-Mount Switch Cabinet With Short-Patch & Fiber Uplinks',
-    },
-    summary: {
-      ar: 'تنسيق خزانة شبكات جدارية بسويتشات PoE ووصلات باتش قصيرة منتظمة مع خطوط ربط فايبر رئيسية.',
-      en: 'Clean wall-mount network switch cabinet featuring short-length patch cords and dedicated fiber optic uplinks.',
-    },
-    challenge: {
-      ar: 'تحويل خزانة فرعية مزدحمة إلى توزيع واضح وسهل الصيانة دون إعاقة منافذ السويتشات أو التهوية.',
-      en: 'Keeping a compact floor-distribution wall cabinet uncluttered, maintainable, and fully ventilated.',
-    },
-    solution: {
-      ar: 'استخدام وصلات قصيرة متناسقة الطول وترتيب أفقي متناظر بين لوحات التوزيع والسويتشات مع ترقيم كل منفذ.',
-      en: 'Deployed matched-length short patch cords between alternating patch panels and PoE switches with full port labeling.',
-    },
-    standardsUsed: ['Wall-Mount Cabinet', 'Short-Patch Dressing', 'Fiber Uplinks'],
-    date: { ar: 'الكابلات المهيكلة', en: 'Structured Cabling' },
-    location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-08-hvg.jpg'),
-    imageAlt: {
-      ar: 'خزانة شبكات جدارية منظمة بوصلات باتش قصيرة وألياف ضوئية',
-      en: 'Neat wall-mount network switch cabinet with dressed short-patch cords and fiber uplinks',
-    },
-    tags: [
-      { ar: 'خزائن شبكات', en: 'Switch Cabinet' },
-      { ar: 'تنظيم فائق', en: 'Clean Dressing' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-12',
-    category: 'power',
-    title: {
-      ar: 'تمديدات الطاقة الاحتياطية (UPS/PDU) خلف خزائن الخوادم',
-      en: 'Redundant UPS & Rack PDU Power Distribution',
-    },
-    summary: {
-      ar: 'تنظيم تمديدات الطاقة الاحتياطية ووحدات التغذية الكهربائية المزدوجة (UPS / PDU) لضمان استقرار الخوادم دون انقطاع.',
-      en: 'Clean redundant rack power distribution and UPS cabling behind Data Center server cabinets for zero-downtime operation.',
-    },
-    challenge: {
-      ar: 'منع انقطاع الخوادم عند صيانة أحد مصادر الطاقة أو حدوث تذبذب مفاجئ في التيار الكهربائي.',
-      en: 'Eliminating single points of power failure during source maintenance or utility voltage disturbances.',
-    },
-    solution: {
-      ar: 'تصميم وتنفيذ مساري طاقة مزدوجين (Dual-Feed A/B) عبر وحدات PDU عمودية مربوطة بأنظمة Online UPS مع تثبيت منظم لا يعيق تدفق هواء التبريد.',
-      en: 'Implemented dual-feed A/B vertical rack PDUs backed by Online UPS systems with airflow-clear rear cable management.',
-    },
-    standardsUsed: ['Dual-Feed A/B PDU', 'Online UPS', 'Hot-Aisle Airflow'],
-    date: { ar: 'طاقة مراكز البيانات', en: 'Data Center Power' },
-    location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-12-nh.jpg'),
-    imageAlt: {
-      ar: 'تمديدات الطاقة الاحتياطية ووحدات التغذية الكهربائية خلف خزائن الخوادم',
-      en: 'Redundant rack power distribution and UPS cabling inside a Data Center',
-    },
-    tags: [
-      { ar: 'أنظمة UPS', en: 'UPS / PDU' },
-      { ar: 'مراكز البيانات', en: 'Data Center' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-15',
-    category: 'datacenter',
-    title: {
-      ar: 'فريق السلك الذهبي أثناء تجهيز وفحص مركز البيانات',
-      en: 'On-Site Data Center Commissioning by Golden Wire',
-    },
-    summary: {
-      ar: 'فريقنا الهندسي بالزي الرسمي أثناء تجهيز وفحص خزائن مركز البيانات وتنفيذ اختبارات التشغيل النهائية في الموقع.',
-      en: 'Uniformed Golden Wire field engineer commissioning enterprise Data Center cabinets on-site prior to handover.',
-    },
-    challenge: {
-      ar: 'تنفيذ أعمال التركيب والتشغيل داخل منشأة حيوية وفق جدول زمني صارم ودون تعطيل الأنظمة القائمة.',
-      en: 'Executing live cabinet installation and commissioning inside an active enterprise facility on a strict zero-downtime schedule.',
-    },
-    solution: {
-      ar: 'تنفيذ منضبط عبر فريق السلك الذهبي المعتمد وفق خطة عمل (Method Statement) موثقة وتسليم الموقع جاهزاً للتشغيل الفوري.',
-      en: 'Delivered by Golden Wire certified engineers following an approved installation method statement and structured QA sign-off.',
-    },
-    standardsUsed: ['Certified Engineers', 'Method Statement', 'Zero-Downtime Cutover'],
-    date: { ar: 'فريق السلك الذهبي', en: 'Field Engineering' },
-    location: { ar: 'عمّان، الأردن', en: 'Amman, Jordan' },
-    image: asset('assets/from-company/project-15-s.jpg'),
-    imageAlt: {
-      ar: 'مهندس السلك الذهبي بالزي الرسمي أثناء تجهيز خزائن مركز البيانات',
-      en: 'Certified Golden Wire engineer on-site commissioning a Data Center cabinet',
-    },
-    tags: [
-      { ar: 'مراكز البيانات', en: 'Data Center' },
-      { ar: 'تنفيذ ميداني', en: 'On-Site Team' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
-  },
-  {
-    id: 'project-18',
-    category: 'power',
-    title: {
-      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
-      en: 'Main Electrical Distribution & Control Panel Assembly',
-    },
-    summary: {
-      ar: 'تجميع وتوصيل لوحة توزيع وتحكم كهربائي رئيسية بمسارات منظمة ومعايير سلامة وحماية صناعية عالية.',
-      en: 'Precision assembly and wiring of a main electrical distribution and control board engineered to industrial safety standards.',
-    },
-    challenge: {
-      ar: 'توزيع الأحمال الحساسة والتجارية بأمان تام مع حماية ضد ارتفاع التيار وسهولة تتبع القواطع والأسلاك.',
-      en: 'Safely distributing mixed commercial and critical IT loads with overcurrent protection and clear circuit traceability.',
-    },
-    solution: {
-      ar: 'تجميع لوحة MDB احترافية بمسارات كابلات (Trunking) منظمة، ترقيم كامل لكل قاطع ووصلة، وفحص عزل وحمل قبل التشغيل.',
-      en: 'Built a clean MDB/control panel with slotted trunking, ferrule-labeled conductors, and full insulation/load verification.',
-    },
-    standardsUsed: ['IEC 61439', 'MDB / Control', 'Circuit Labeling', 'Insulation Tested'],
-    date: { ar: 'الأعمال الكهربائية', en: 'Electrical Engineering' },
-    location: { ar: 'الأردن', en: 'Jordan' },
-    image: asset('assets/from-company/project-18-yu.jpg'),
-    imageAlt: {
-      ar: 'تجهيز وتجميع لوحة توزيع وتحكم كهربائي رئيسية',
-      en: 'Main electrical distribution and control panel assembly with neat trunking',
-    },
-    tags: [
-      { ar: 'لوحات كهربائية', en: 'MDB / Control Panel' },
-      { ar: 'سلامة صناعية', en: 'Industrial Safety' },
-    ],
-    sourceUrl: 'https://www.facebook.com/profile.php?id=100089496614310',
   },
 ];
 
 export const SHOWREEL_SLIDES = [
   {
     id: 'reel-1',
-    image: asset('assets/from-company/project-07-hhh.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-dc-cold-aisle-corridor.jpg'),
     title: {
-      ar: 'مراكز البيانات والتكييف الدقيق (Vertiv Liebert CW)',
-      en: 'Enterprise Data Centers & Precision Cooling (Vertiv Liebert)',
+      ar: 'تجهيز مراكز البيانات واحتواء الممر البارد',
+      en: 'Enterprise Data Centers & Cold-Aisle Containment',
     },
     subtitle: {
-      ar: 'احتواء الممر البارد ومسارات الألياف الضوئية العلوية للعمل 24/7',
-      en: 'Cold-aisle containment and overhead fiber raceways engineered for 24/7 uptime',
+      ar: 'غرف خوادم مؤسسية متكاملة بأرضيات مرتفعة وتبريد دقيق للعمل 24/7',
+      en: 'Turnkey server rooms with raised floors and 24/7 thermal engineering',
     },
-    badge: 'Vertiv • ASHRAE',
+    badge: 'ANSI/TIA-942',
   },
   {
     id: 'reel-2',
-    image: asset('assets/from-company/service-fiber-switches-hd.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-cabling-orange-harness-wide.jpg'),
     title: {
-      ar: 'شبكات المؤسسات والألياف الضوئية عالية السرعة',
-      en: 'High-Speed Enterprise Switches & Fiber Infrastructure',
+      ar: 'الشبكات والكابلات المهيكلة عالية الكثافة',
+      en: 'High-Density Structured Cabling & Fiber Backbones',
     },
     subtitle: {
-      ar: 'تصميم وتنفيذ Cat6A–Cat8 ولحام ألياف ضوئية بأجهزة Fujikura و FITEL',
-      en: 'Cat6A–Cat8 cabling and precision fiber splicing via Fujikura & FITEL',
+      ar: 'تنفيذ Cat6A–Cat8 وفحص واعتماد متكامل بأحدث الأجهزة الهندسية',
+      en: 'Cat6A–Cat8 installations validated with comprehensive diagnostic testing',
     },
-    badge: '10G / 40G Fiber',
+    badge: 'Cat6A – Cat8 / Fiber',
   },
   {
     id: 'reel-3',
-    image: asset('assets/from-company/service-cabling-racks-hd.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-hvac-inroom-cooling-team.jpg'),
     title: {
-      ar: 'تنظيم وهندسة خزائن الشبكات والكابلات المهيكلة',
-      en: 'Precision Structured Cabling & Server Rack Engineering',
+      ar: 'التكييف المركزي والتبريد الدقيق (In-Room & In-Row Cooling)',
+      en: 'Central HVAC, In-Room Cooling & In-Row Cooling',
     },
     subtitle: {
-      ar: 'اختبار واعتماد 100% من نقاط الشبكة بأجهزة Fluke Networks DSX-8000',
-      en: '100% per-port field certification with Fluke Networks DSX-8000',
+      ar: 'فريقنا الهندسي أثناء تركيب وتشغيل وحدات التبريد الدقيق لمراكز البيانات',
+      en: 'Our certified engineers commissioning precision cooling for critical IT rooms',
     },
-    badge: 'Fluke DSX-8000',
+    badge: 'In-Room & In-Row',
   },
   {
     id: 'reel-4',
-    image: asset('assets/from-company/service-cctv-systems.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-generators-dual-cummins.jpg'),
     title: {
-      ar: 'أنظمة كاميرات المراقبة 4K والتيار الخفيف',
-      en: '4K IP Surveillance & Integrated Low-Current Systems',
+      ar: 'المولدات الصناعية ولوحات ATS وأنظمة UPS',
+      en: 'Industrial Cummins Generators, ATS Panels & Online UPS',
     },
     subtitle: {
-      ar: 'مراقبة متواصلة 24/7، رؤية ليلية، تحكم بالدخول وربط آمن عن بُعد',
-      en: '24/7 monitoring, night vision, access control, and encrypted remote viewing',
+      ar: 'طاقة احتياطية مزدوجة (N+1) لضمان استمرارية أعمالك بلا انقطاع',
+      en: 'N+1 redundant backup power engineered for uninterrupted operations',
     },
-    badge: '4K • ONVIF • 24/7',
+    badge: 'Cummins • 0ms UPS',
   },
   {
     id: 'reel-5',
-    image: asset('assets/from-company/project-01-micro-datacenter.jpg'),
+    image: asset('assets/from-company/pdf-extracted/pdf-cctv-border-security-site.jpg'),
     title: {
-      ar: 'وحدات مراكز البيانات المصغرة (Micro Data Centers)',
-      en: 'Turnkey Micro Data Center Cabinets',
+      ar: 'أنظمة كاميرات المراقبة الخارجية والتيار الخفيف',
+      en: 'Perimeter IP CCTV & Low-Current Security Systems',
     },
     subtitle: {
-      ar: 'خزائن ذكية متكاملة بشاشة تحكم وتبريد وطاقة احتياطية مدمجة',
-      en: 'All-in-one smart enclosures with integrated cooling, monitoring & UPS',
+      ar: 'حماية شاملة للمنشآت الحيوية والحدودية بمسارات EMT ومراقبة 24/7',
+      en: 'Weatherproof surveillance and access control for critical Jordanian sites',
     },
-    badge: 'Turnkey Cabinet',
+    badge: '4K • IP67 • 24/7',
   },
   {
     id: 'reel-6',
-    image: asset('assets/from-company/project-16-tumuy.jpg'),
+    image: asset('assets/from-company/project-07-hhh.jpg'),
     title: {
-      ar: 'المولدات الصناعية ولوحات ATS وأنظمة UPS',
-      en: 'Industrial Diesel Generators, ATS Panels & Online UPS',
+      ar: 'تكامل البنية التحتية الكاملة تحت سقف واحد',
+      en: 'Full Turnkey Infrastructure Under One Roof',
     },
     subtitle: {
-      ar: 'مولدات Cummins و Perkins ولوحات توزيع رئيسية لاستمرارية بلا انقطاع',
-      en: 'Cummins & Perkins backup power with zero-transfer Online UPS protection',
+      ar: 'من المعاينة المجانية وحتى التسليم الموثّق وعقود الصيانة السنوية',
+      en: 'From complimentary site surveys to As-Built handover and preventive SLAs',
     },
-    badge: 'Cummins • 0ms UPS',
+    badge: 'Turnkey Engineering',
+  },
+];
+
+export const CERTIFIED_EQUIPMENT: EquipmentItem[] = [
+  {
+    id: 'fluke-dsx8000',
+    name: 'Fluke Networks DSX-8000',
+    role: {
+      ar: 'فحص واعتماد النحاس حتى Cat8',
+      en: 'Cat6A / Cat8 CableAnalyzer™',
+    },
+    description: {
+      ar: 'أحدث إصدار معاير لفحص واعتماد كابلات UTP/FTP حتى Cat8 (2000 MHz) مع تقارير قبول رسمية لكل منفذ.',
+      en: 'Latest calibrated analyzer certifying UTP/FTP links up to Cat8 (2000 MHz) with official per-port pass reports.',
+    },
+    image: asset('assets/from-company/equipment-fluke-dsx8000.jpg'),
+  },
+  {
+    id: 'fluke-dsx5000',
+    name: 'Fluke Networks DSX-5000',
+    role: {
+      ar: 'فحص واعتماد شبكات Cat6 / Cat6A',
+      en: 'Cat6A CableAnalyzer™',
+    },
+    description: {
+      ar: 'اعتماد سريع ودقيق لكابلات Cat6 و Cat6A (1000 MHz) في المباني الإدارية والجامعات والمستشفيات.',
+      en: 'Fast, standards-compliant Cat6 & Cat6A (1000 MHz) certification for campuses, offices, and hospitals.',
+    },
+    image: asset('assets/from-company/equipment-fluke-dsx5000.jpg'),
+  },
+  {
+    id: 'fluke-linkiq',
+    name: 'Fluke Networks LinkIQ™ (LiQ)',
+    role: {
+      ar: 'فحص الكابلات و PoE والشبكات',
+      en: 'Cable+Network & PoE Tester',
+    },
+    description: {
+      ar: 'تشخيص أداء الكابلات حتى 10GBASE-T واختبار حمل الطاقة PoE+ ومنافذ السويتشات ميدانياً.',
+      en: 'Verifies cable performance up to 10GBASE-T alongside active switch diagnostics and PoE+ load testing.',
+    },
+    image: asset('assets/from-company/equipment-fluke-linkiq.jpg'),
+  },
+  {
+    id: 'otdr-fiber',
+    name: 'OTDR Fiber (OptiFiber Pro)',
+    role: {
+      ar: 'فحص وتتبع أعطال الألياف الضوئية',
+      en: 'Optical Time-Domain Reflectometer',
+    },
+    description: {
+      ar: 'تحليل مسار الألياف الضوئية (Tier-2) وتحديد مواقع اللحامات والانحناءات والأعطال بدقة المتر.',
+      en: 'Tier-2 optical fiber trace analysis pinpointing splice loss, macro-bends, and faults to the meter.',
+    },
+    image: asset('assets/from-company/equipment-otdr-fiber.jpg'),
+  },
+  {
+    id: 'olts-fiber',
+    name: 'OLTS Fiber (CertiFiber Pro)',
+    role: {
+      ar: 'اعتماد فقد الإشارة الضوئية (Tier-1)',
+      en: 'Optical Loss Test Set',
+    },
+    description: {
+      ar: 'قياس ثنائي الاتجاه لفقد الإدخال (Insertion Loss) وطول الألياف الضوئية لإصدار شهادات الاعتماد.',
+      en: 'Bidirectional Tier-1 insertion loss and length certification for OM3/OM4/OS2 fiber links.',
+    },
+    image: asset('assets/from-company/equipment-olts-fiber.jpg'),
+  },
+  {
+    id: 'fujikura-fsm70r',
+    name: 'Fujikura FSM-70R+',
+    role: {
+      ar: 'جهاز لحام الألياف الضوئية',
+      en: 'Precision Fiber Fusion Splicer',
+    },
+    description: {
+      ar: 'لحام ألياف ضوئية صناعي عالي الدقة لضمان أقل فقد إشارة في شبكات الـ Backbone ومراكز البيانات.',
+      en: 'Industrial fusion splicer delivering ultra-low splice loss across enterprise fiber backbones.',
+    },
+    image: asset('assets/from-company/equipment-fujikura-fsm70r.jpg'),
+  },
+  {
+    id: 'fitel-s178',
+    name: 'FITEL S178',
+    role: {
+      ar: 'جهاز لحام ألياف ضوئية ميداني',
+      en: 'Core-Alignment Fusion Splicer',
+    },
+    description: {
+      ar: 'أداء ميداني سريع وموثوق في لحام الألياف الضوئية للربط بين المباني والجامعات والمشاريع الكبرى.',
+      en: 'Fast, field-proven core-alignment splicer for multi-building campus and enterprise fiber deployments.',
+    },
+    image: asset('assets/from-company/equipment-fitel-s178.jpg'),
   },
 ];
 
@@ -894,9 +930,9 @@ export const AMC_PACKAGES: AmcPackage[] = [
     highlighted: true,
     servicesIncluded: ['networking', 'cctv', 'hvac', 'power'],
     features: [
-      { ar: 'فحص وتشخيص دوري للشبكات بأجهزة Fluke DSX-8000', en: 'Periodic network diagnostics with Fluke DSX-8000' },
+      { ar: 'فحص وتشخيص دوري للشبكات والألياف بأحدث الأجهزة الهندسية', en: 'Periodic network & fiber diagnostics with certified test instruments' },
       { ar: 'صيانة وقائية لأنظمة CCTV والتحكم بالدخول والتيار الخفيف', en: 'Preventive servicing for CCTV, Access Control & low-current' },
-      { ar: 'صيانة موسمية للمكيفات المركزية وتبريد غرف السيرفرات', en: 'Seasonal Central HVAC & server room cooling maintenance' },
+      { ar: 'صيانة موسمية للمكيفات المركزية ووحدات التبريد الدقيق', en: 'Seasonal Central HVAC & In-Room/In-Row cooling maintenance' },
       { ar: 'فحص بطاريات UPS واختبار جاهزية لوحات التحويل ATS', en: 'UPS battery health testing & ATS transfer readiness checks' },
       { ar: 'أولوية في توريد قطع الغيار والبدائل المؤقتة', en: 'Priority spare-parts sourcing & interim loaner units' },
     ],
@@ -915,7 +951,7 @@ export const AMC_PACKAGES: AmcPackage[] = [
       { ar: 'مهندس حساب مخصص ومراقبة استباقية لأنظمة الطاقة والتبريد', en: 'Dedicated account engineer & proactive power/thermal audits' },
       { ar: 'تنظيف متخصص لمراكز البيانات وفحص حراري للوحات MDB/ATS', en: 'Specialized Data Center cleaning & MDB/ATS thermal checks' },
       { ar: 'اختبارات تحميل المولدات (Load Testing) وصيانة وقائية شاملة', en: 'Diesel generator load testing & full mechanical/electrical service' },
-      { ar: 'فحص شامل للألياف الضوئية ولحام طوارئ بأجهزة Fujikura/FITEL', en: 'Emergency fiber restoration with Fujikura/FITEL fusion splicers' },
+      { ar: 'فحص شامل للألياف الضوئية ولحام طوارئ ميداني سريع', en: 'Emergency optical fiber testing & rapid fusion splicing' },
       { ar: 'تقارير امتثال هندسية شهرية معتمدة للإدارة والتدقيق', en: 'Executive monthly SLA & compliance audit reporting' },
     ],
   },
@@ -925,12 +961,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-fluke',
     question: {
-      ar: 'هل تشمل مشاريع الشبكات فحص وتقارير Fluke Networks المعتمدة (DSX-8000 / DSX-5000 / OTDR / OLTS)؟',
-      en: 'Do your cabling & fiber projects include certified Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS) reports?',
+      ar: 'هل تشمل مشاريع الشبكات اختبارات فحص واعتماد رسمية للنحاس والألياف الضوئية؟',
+      en: 'Do your cabling & fiber projects include official copper and optical certification reports?',
     },
     answer: {
-      ar: 'نعم، نمتلك في السلك الذهبي منظومة فحص متكاملة من Fluke Networks تشمل DSX-8000 و DSX-5000 و LinkIQ™ (LiQ) إضافة إلى أجهزة فحص الألياف الضوئية OTDR Fiber و OLTS Fiber، ونسلّم تقارير قبول رسمية معتمدة لكل نقطة.',
-      en: 'Yes. Golden Wire operates a full Fluke Networks certification suite including DSX-8000, DSX-5000, LinkIQ™ (LiQ), plus OTDR Fiber and OLTS Fiber testers, delivering official per-port pass reports at handover.',
+      ar: 'نعم، نمتلك في السلك الذهبي منظومة فحص واعتماد متكاملة من Fluke Networks لفحص النحاس والألياف الضوئية (Tier-1 و Tier-2)، ونسلّم تقارير قبول رسمية معتمدة لكل منفذ عند تسليم المشروع.',
+      en: 'Yes. Golden Wire operates a complete Fluke Networks copper and optical fiber (Tier-1 & Tier-2) testing suite, delivering official per-port pass reports at handover.',
     },
   },
   {
@@ -969,12 +1005,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-hvac',
     question: {
-      ar: 'هل توفرون حلول التكييف المركزي وتبريد غرف السيرفرات (Precision Cooling)؟',
-      en: 'Do you handle both commercial Central HVAC and 24/7 Server Room cooling?',
+      ar: 'هل توفرون حلول التكييف المركزي والتبريد الدقيق (In-Room & In-Row Cooling)؟',
+      en: 'Do you handle both commercial Central HVAC and In-Room / In-Row Data Center cooling?',
     },
     answer: {
-      ar: 'نعم، ننفذ أنظمة التكييف المركزي VRF/VRV الموفرة للطاقة وأعمال الدكت المعزول للمباني الإدارية والتجارية، إضافة إلى حلول التبريد الدقيق لغرف الخوادم ومراكز البيانات المصغرة للعمل المتواصل 24/7.',
-      en: 'Yes. We engineer and install energy-efficient VRF/VRV central systems and insulated ductwork for commercial buildings, alongside 24/7 precision cooling tailored for server rooms and Micro Data Centers.',
+      ar: 'نعم، ننفذ أنظمة التكييف المركزي VRF/VRV والتشيلرات للمباني الإدارية والتجارية، إضافة إلى حلول التبريد الدقيق لغرف الخوادم ومراكز البيانات بنظامي In-Room Cooling و In-Row Cooling للعمل المتواصل 24/7.',
+      en: 'Yes. We engineer and install commercial VRF/VRV and chiller central systems, alongside 24/7 Data Center precision cooling using both In-Room Cooling and In-Row Cooling architectures.',
     },
   },
   {
@@ -1001,48 +1037,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const CERTIFIED_EQUIPMENT: EquipmentItem[] = [
-  {
-    id: 'fluke-dsx8000',
-    name: 'Fluke Networks DSX-8000',
-    role: {
-      ar: 'جهاز الفحص والمعايرة المعتمد',
-      en: 'Certified CableAnalyzer™',
-    },
-    description: {
-      ar: 'نمتلك أحدث إصدار معاير لفحص واعتماد كابلات UTP و FTP والألياف الضوئية حتى Cat8 وإصدار تقارير قبول رسمية لكل نقطة.',
-      en: 'Latest calibrated unit for certifying UTP, FTP, and Fiber links up to Cat8 with official per-port compliance reports.',
-    },
-    image: asset('assets/from-company/equipment-fluke-dsx8000.jpg'),
-  },
-  {
-    id: 'fujikura-fsm70r',
-    name: 'Fujikura FSM-70R+',
-    role: {
-      ar: 'جهاز لحام الألياف الضوئية',
-      en: 'Precision Fiber Fusion Splicer',
-    },
-    description: {
-      ar: 'جهاز لحام ألياف ضوئية صناعي عالي الدقة لضمان أقل فقد إشارة (Ultra-low Splice Loss) في شبكات الـ Backbone ومراكز البيانات.',
-      en: 'Industrial-grade fusion splicer delivering ultra-low splice loss across enterprise fiber backbones and data centers.',
-    },
-    image: asset('assets/from-company/equipment-fujikura-fsm70r.jpg'),
-  },
-  {
-    id: 'fitel-s178',
-    name: 'FITEL S178',
-    role: {
-      ar: 'جهاز لحام ألياف ضوئية ميداني',
-      en: 'High-Speed Core Alignment Splicer',
-    },
-    description: {
-      ar: 'أداء ميداني سريع وموثوق في لحام الألياف الضوئية للربط بين المباني والجامعات والمشاريع الكبرى.',
-      en: 'Fast, field-proven core-alignment fusion splicer for multi-building campus and enterprise fiber deployments.',
-    },
-    image: asset('assets/from-company/equipment-fitel-s178.jpg'),
-  },
-];
-
 export const REAL_CLIENTS: ClientItem[] = [
   {
     id: 'client-jepco',
@@ -1055,6 +1049,18 @@ export const REAL_CLIENTS: ClientItem[] = [
     name: { ar: 'شركة مياهنا', en: 'Miyahuna (Jordan Water Co.)' },
     sector: { ar: 'المياه والمرافق', en: 'Water Utility' },
     logo: asset('assets/from-company/clients/client-9.jpg'),
+  },
+  {
+    id: 'client-jib',
+    name: { ar: 'البنك الإسلامي الأردني', en: 'Jordan Islamic Bank' },
+    sector: { ar: 'القطاع المصرفي', en: 'Banking & Finance' },
+    logo: asset('assets/from-company/clients/client-10-jordan-islamic-bank.jpg'),
+  },
+  {
+    id: 'client-rms',
+    name: { ar: 'الخدمات الطبية الملكية', en: 'Royal Medical Services' },
+    sector: { ar: 'القطاع الصحي والعسكري', en: 'Healthcare & Medical' },
+    logo: asset('assets/from-company/clients/client-11-royal-medical-services.jpg'),
   },
   {
     id: 'client-hakeem',
@@ -1123,10 +1129,10 @@ export const PROCESS_STEPS: {
   },
   {
     step: '03',
-    title: { ar: 'تنفيذ معتمد واختبار Fluke DSX-8000', en: 'Turnkey Execution & Certified Testing' },
+    title: { ar: 'تنفيذ معتمد واختبارات فحص شاملة', en: 'Turnkey Execution & Certified Testing' },
     description: {
-      ar: 'تنفيذ احترافي بفريق معتمد مع لحام الألياف الضوئية واختبار كل نقطة بجهاز Fluke DSX-8000 واختبارات التحميل.',
-      en: 'Clean installation by certified engineers, precision fiber splicing, Fluke DSX-8000 certification, and load testing.',
+      ar: 'تنفيذ احترافي بفريق معتمد مع لحام الألياف الضوئية وفحص واعتماد كافة النقاط بأحدث الأجهزة الهندسية واختبارات التحميل.',
+      en: 'Clean installation by certified engineers, precision fiber splicing, comprehensive diagnostic certification, and load testing.',
     },
   },
   {

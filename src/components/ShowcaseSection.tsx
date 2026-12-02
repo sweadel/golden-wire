@@ -51,6 +51,8 @@ export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSecti
         ? ['power']
         : item.category === 'hvac'
         ? ['hvac']
+        : item.category === 'cctv'
+        ? ['cctv']
         : ['networking'];
     const note =
       lang === 'ar'
