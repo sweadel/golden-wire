@@ -133,20 +133,20 @@ export const SERVICES: ServicePillar[] = [
     },
     specs: [
       {
-        ar: 'تمديد وتنسيق كابلات Cat6 / Cat6A / Cat7 / Cat8 والألياف الضوئية (Active & Passive)',
-        en: 'Cat6 / Cat6A / Cat7 / Cat8 copper & Fiber Optic active and passive infrastructure',
+        ar: 'تمديد وتنسيق كابلات Cat8 / Cat7 / Cat6A / Cat6 والألياف الضوئية',
+        en: 'Cat8 / Cat7 / Cat6A / Cat6 structured cabling and fiber optic installation & dressing',
       },
       {
-        ar: 'تجهيز خزائن مراكز البيانات (Data Center & Micro Data Center) والترانكات والمواسير',
-        en: 'Micro Data Center cabinets, floor/wall communication racks, trunks & conduits',
+        ar: 'تجهيز خزائن مراكز البيانات (Data Center & Micro Data Center)',
+        en: 'Data Center & Micro Data Center cabinet and rack integration',
       },
       {
         ar: 'فريق متخصص في لحام الألياف الضوئية واختبار الفقد الضوئي وتتبع الأعطال بدقة عالية',
-        en: 'Certified fiber fusion splicing team with Tier-1/Tier-2 optical testing',
+        en: 'Specialized team for fiber optic splicing, optical loss testing (OLTS), and precision fault tracing (OTDR)',
       },
       {
         ar: 'اختبارات اعتماد متكاملة للشبكات والألياف الضوئية مع إصدار تقارير قبول رسمية لكل منفذ',
-        en: 'Comprehensive copper & optical fiber certification with official per-port pass reports',
+        en: 'Comprehensive network & fiber certification testing with official per-port acceptance reports',
       },
     ],
     standards: ['ANSI/TIA-568', 'ANSI/TIA-942', 'Fluke Networks Suite', 'Fiber Splicing'],
