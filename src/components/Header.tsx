@@ -17,7 +17,6 @@ export function Header({
   route,
   onNavigate,
   onToggleLang,
-  onOpenProfile,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -109,14 +108,15 @@ export function Header({
 
         {/* Actions */}
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenProfile}
+          <a
+            href={COMPANY_INFO.profilePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden min-h-11 items-center gap-1.5 rounded-xl border border-[#C9A24D]/35 bg-[#C9A24D]/10 px-3 text-xs font-bold text-[#E8CA7A] transition-all hover:bg-[#C9A24D]/20 active:scale-[0.97] md:inline-flex"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             <span>{copy.nav.companyProfile}</span>
-          </button>
+          </a>
 
           <button
             type="button"
@@ -172,17 +172,16 @@ export function Header({
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenProfile();
-              }}
+            <a
+              href={COMPANY_INFO.profilePdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="mt-1 min-h-11 flex items-center gap-2 rounded-xl border border-[#C9A24D]/35 bg-[#C9A24D]/10 px-4 py-2.5 text-sm font-bold text-[#E8CA7A]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>{copy.nav.companyProfile}</span>
-            </button>
+            </a>
             <a
               href="#/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}

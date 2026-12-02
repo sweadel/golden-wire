@@ -1,6 +1,7 @@
 import type { Lang } from '../types';
 import {
   CERTIFIED_EQUIPMENT,
+  FLUKE_TESTING_SUITE,
   PROCESS_STEPS,
   REAL_CLIENTS,
 } from '../data/companyData';
@@ -97,6 +98,38 @@ export function MethodologySection({ lang }: MethodologySectionProps) {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Expanded Fluke Networks & Fiber Certification Suite */}
+          <div className="mt-8 border-t border-white/10 pt-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-base font-extrabold text-[#E8CA7A] sm:text-lg">
+                {lang === 'ar'
+                  ? 'منظومة أجهزة الفحص والاعتماد (Fluke Networks & Fiber Testing)'
+                  : 'Complete Fluke Networks & Optical Fiber Certification Suite'}
+              </h4>
+              <span dir="ltr" className="text-xs font-mono text-slate-400">
+                DSX-8000 • DSX-5000 • LinkIQ™ • OTDR • OLTS
+              </span>
+            </div>
+            <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+              {FLUKE_TESTING_SUITE.map((tester) => (
+                <div
+                  key={tester.id}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-[#C9A24D]/45"
+                >
+                  <div dir="ltr" className="text-sm font-extrabold text-white text-start">
+                    {tester.name}
+                  </div>
+                  <div className="mt-1 text-[11px] font-bold text-[#E8CA7A]">
+                    {tester.category[lang]}
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    {tester.summary[lang]}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

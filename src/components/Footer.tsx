@@ -14,7 +14,6 @@ export function Footer({
   lang,
   onNavigate,
   onSelectServiceAndGo,
-  onOpenProfile,
 }: FooterProps) {
   const copy = UI_COPY[lang];
 
@@ -47,14 +46,15 @@ export function Footer({
               {COMPANY_INFO.tagline[lang]}
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={onOpenProfile}
+              <a
+                href={COMPANY_INFO.profilePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] transition-all hover:brightness-105 active:scale-[0.98]"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{copy.footer.downloadProfile}</span>
-              </button>
+              </a>
               <a
                 href={COMPANY_INFO.facebookUrl}
                 target="_blank"
@@ -132,13 +132,22 @@ export function Footer({
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                <a
-                  href={`tel:${COMPANY_INFO.phoneHref}`}
-                  dir="ltr"
-                  className="inline-block font-semibold text-white transition-colors hover:text-[#E8CA7A] tabular-nums"
-                >
-                  {COMPANY_INFO.phoneDisplay}
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={`tel:${COMPANY_INFO.phoneHref}`}
+                    dir="ltr"
+                    className="inline-block font-semibold text-white transition-colors hover:text-[#E8CA7A] tabular-nums"
+                  >
+                    {COMPANY_INFO.phoneDisplay}
+                  </a>
+                  <a
+                    href={`tel:${COMPANY_INFO.landlineHref}`}
+                    dir="ltr"
+                    className="inline-block text-xs font-medium text-slate-300 transition-colors hover:text-[#E8CA7A] tabular-nums"
+                  >
+                    {COMPANY_INFO.landlineDisplay} ({lang === 'ar' ? 'أرضي' : 'Landline'})
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />

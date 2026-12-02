@@ -67,15 +67,26 @@ export interface CompanyInfo {
   name: LocalizedText;
   shortName: LocalizedText;
   tagline: LocalizedText;
+  generalManager: LocalizedText;
   phoneDisplay: string;
   phoneHref: string;
+  landlineDisplay: string;
+  landlineHref: string;
   whatsappNumber: string;
   email: string;
+  profilePdfUrl: string;
   branches: BranchInfo[];
   workingHours: LocalizedText;
   facebookUrl: string;
   instagramUrl: string;
   websiteUrl: string;
+}
+
+export interface FlukeTesterItem {
+  id: string;
+  name: string;
+  category: LocalizedText;
+  summary: LocalizedText;
 }
 
 export interface AmcPackage {

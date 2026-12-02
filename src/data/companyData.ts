@@ -4,6 +4,7 @@
   CompanyInfo,
   EquipmentItem,
   FaqItem,
+  FlukeTesterItem,
   LocalizedText,
   ServicePillar,
   ShowcaseCategory,
@@ -23,19 +24,26 @@ export const COMPANY_INFO: CompanyInfo = {
     en: 'Golden Wire',
   },
   tagline: {
-    ar: 'شركة أردنية رائدة في البنية التحتية للشبكات ومراكز البيانات، كاميرات المراقبة والتيار الخفيف، المكيفات المركزية، والمولدات الكهربائية وأنظمة UPS.',
-    en: 'Leading Jordanian engineering partner for enterprise networking & data centers, CCTV & low-current systems, central HVAC, and electrical generators & UPS.',
+    ar: 'شركة أردنية رائدة في البنية التحتية للشبكات ومراكز البيانات، كاميرات المراقبة والتيار الخفيف، المكيفات المركزية والتبريد الدقيق (In-Room & In-Row Cooling)، والمولدات الكهربائية وأنظمة UPS.',
+    en: 'Leading Jordanian engineering partner for enterprise networking & data centers, CCTV & low-current systems, central & precision HVAC (In-Room & In-Row Cooling), and electrical generators & UPS.',
+  },
+  generalManager: {
+    ar: 'محمد جعارة — المدير العام',
+    en: 'Mohamad Jaara — General Manager',
   },
   phoneDisplay: '+962 79 698 6219',
   phoneHref: '+962796986219',
+  landlineDisplay: '06 582 0367',
+  landlineHref: '+96265820367',
   whatsappNumber: '962796986219',
   email: 'moh.jaraa@goldenwire.net',
+  profilePdfUrl: asset('assets/Golden_Wire_Company_Profile.pdf'),
   branches: [
     {
       label: { ar: 'الفرع الرئيسي — عمّان', en: 'Main Branch — Amman' },
       address: {
-        ar: 'شارع الحرية، عمارة رقم 272، الطابق الأول، عمّان، الأردن',
-        en: 'Al-Hurreya Street, Building No. 272, 1st Floor, Amman, Jordan',
+        ar: 'عمّان – الدوار السابع – مجمع طنوس التجاري 1 – الطابق الثاني – مكتب 205',
+        en: 'Amman – 7th Circle – Tannous Commercial Complex 1 – 2nd Floor – Office 205',
       },
     },
     {
@@ -54,6 +62,54 @@ export const COMPANY_INFO: CompanyInfo = {
   instagramUrl: 'https://www.instagram.com/golden_wire1',
   websiteUrl: 'https://goldenwire.net',
 };
+
+export const FLUKE_TESTING_SUITE: FlukeTesterItem[] = [
+  {
+    id: 'fluke-dsx8000',
+    name: 'Fluke Networks DSX-8000',
+    category: { ar: 'فحص واعتماد النحاس حتى Cat8', en: 'Cat6A / Cat8 CableAnalyzer™' },
+    summary: {
+      ar: 'اعتماد شامل لوصلات Cat6A و Cat7 و Cat8 حتى 2000 MHz مع تقارير قبول رسمية لكل منفذ.',
+      en: 'Full copper certification up to Cat8 (2000 MHz) with official per-port pass reports.',
+    },
+  },
+  {
+    id: 'fluke-dsx5000',
+    name: 'Fluke Networks DSX-5000',
+    category: { ar: 'فحص واعتماد Cat6 / Cat6A', en: 'Cat6A CableAnalyzer™' },
+    summary: {
+      ar: 'اختبار سريع ومعتمد لشبكات Cat6 و Cat6A (حتى 1000 MHz) للمباني الإدارية والجامعات.',
+      en: 'Rapid, standards-compliant Cat6 & Cat6A certification (1000 MHz) for enterprise campuses.',
+    },
+  },
+  {
+    id: 'fluke-linkiq',
+    name: 'Fluke Networks LinkIQ™ (LiQ)',
+    category: { ar: 'فحص الكابلات و PoE والشبكات', en: 'Cable+Network & PoE Tester' },
+    summary: {
+      ar: 'فحص أداء الكابلات حتى 10GBASE-T، تشخيص السويتشات، واختبار حمل الطاقة PoE+ بدقة ميدانية.',
+      en: 'Verifies cable performance up to 10GBASE-T, switch diagnostics, and active PoE load testing.',
+    },
+  },
+  {
+    id: 'otdr-fiber',
+    name: 'OTDR Fiber',
+    category: { ar: 'فحص وتتبع أعطال الألياف الضوئية', en: 'Optical Time-Domain Reflectometer' },
+    summary: {
+      ar: 'تحليل مسار الألياف الضوئية (Tier-2) وتحديد موقع اللحامات والانحناءات والأعطال بدقة المتر.',
+      en: 'Tier-2 optical fiber trace analysis pinpointing splice loss, bends, and faults to the meter.',
+    },
+  },
+  {
+    id: 'olts-fiber',
+    name: 'OLTS Fiber',
+    category: { ar: 'اعتماد فقد الإشارة الضوئية (Tier-1)', en: 'Optical Loss Test Set' },
+    summary: {
+      ar: 'قياس ثنائي الاتجاه لفقد الإدخال (Insertion Loss) وطول الألياف الضوئية لإصدار شهادات الاعتماد.',
+      en: 'Bidirectional Tier-1 insertion loss and length certification for OM3/OM4/OS2 fiber links.',
+    },
+  },
+];
 
 export const TRUST_METRICS: {
   value: string;
@@ -110,12 +166,12 @@ export const SERVICES: ServicePillar[] = [
       en: 'Networking & Data Centers',
     },
     tagline: {
-      ar: 'تمديدات Cat6 إلى Cat8 وألياف ضوئية معتمدة بأجهزة Fluke DSX-8000',
-      en: 'Cat6–Cat8, fiber splicing & turnkey data centers certified with Fluke DSX-8000',
+      ar: 'تمديدات Cat6 إلى Cat8 وألياف ضوئية معتمدة بأجهزة Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS)',
+      en: 'Cat6–Cat8 & Fiber certified with Fluke Networks (DSX-8000, DSX-5000, LinkIQ, OTDR & OLTS)',
     },
     description: {
-      ar: 'تصميم وتنفيذ شبكات الحاسوب والكابلات المهيكلة (Cat6 / Cat6A / Cat7 / Cat7A / Cat8 والألياف الضوئية) وتجهيز غرف الخوادم ومراكز البيانات ومراكز البيانات المصغرة (Micro Data Centers) بفريق لحام ألياف ضوئية متخصص واختبار كل نقطة بأجهزة Fluke Networks DSX-8000.',
-      en: 'Turnkey design, supply, and implementation of Cat6 through Cat8 copper and fiber-optic structured cabling, Micro Data Centers, full server room engineering, fusion splicing (Fujikura & FITEL), and Fluke Networks DSX-8000 certification.',
+      ar: 'تصميم وتنفيذ شبكات الحاسوب والكابلات المهيكلة (Cat6 / Cat6A / Cat7 / Cat7A / Cat8 والألياف الضوئية) وتجهيز غرف الخوادم ومراكز البيانات ومراكز البيانات المصغرة (Micro Data Centers) بفريق لحام ألياف ضوئية متخصص واختبار شامل عبر منظومة أجهزة Fluke Networks (DSX-8000، DSX-5000، LinkIQ، OTDR Fiber، OLTS Fiber).',
+      en: 'Turnkey design, supply, and implementation of Cat6 through Cat8 copper and fiber-optic structured cabling, Micro Data Centers, full server room engineering, fusion splicing (Fujikura & FITEL), and complete Fluke Networks certification (DSX-8000, DSX-5000, LinkIQ™, OTDR Fiber & OLTS Fiber).',
     },
     image: asset('assets/from-company/service-fiber-switches-hd.jpg'),
     imageAlt: {
@@ -136,11 +192,11 @@ export const SERVICES: ServicePillar[] = [
         en: 'Certified fiber fusion splicing team using Fujikura FSM-70R+ & FITEL S178',
       },
       {
-        ar: 'اختبار واعتماد كافة نقاط الشبكة وإصدار تقارير فحص Fluke Networks DSX-8000',
-        en: 'Per-port UTP, FTP & Fiber certification reports via Fluke Networks DSX-8000',
+        ar: 'اختبار واعتماد النحاس والألياف عبر Fluke Networks (DSX-8000، DSX-5000، LinkIQ، OTDR Fiber، OLTS Fiber)',
+        en: 'Full copper & fiber testing via Fluke Networks (DSX-8000, DSX-5000, LinkIQ™, OTDR & OLTS Fiber)',
       },
     ],
-    standards: ['Fluke DSX-8000', 'Cat6A / Cat7 / Cat8', 'Fujikura & FITEL', 'Micro Data Center'],
+    standards: ['Fluke DSX-8000 / 5000', 'Fluke LinkIQ™ (LiQ)', 'OTDR & OLTS Fiber', 'Fujikura & FITEL'],
     deliverables: [
       { ar: 'معاينة ميدانية مجانية ومخططات تنفيذية (Shop & As-Built)', en: 'Free Site Survey, Shop & As-Built Drawings' },
       { ar: 'تقارير فحص Fluke DSX-8000 لكل منفذ', en: 'Per-Port Fluke DSX-8000 Test Reports' },
@@ -212,12 +268,12 @@ export const SERVICES: ServicePillar[] = [
       en: 'Central HVAC',
     },
     tagline: {
-      ar: 'تكييف مركزي عالي الكفاءة وتبريد دقيق لغرف السيرفرات والمنشآت',
-      en: 'High-efficiency central air conditioning & 24/7 server room thermal control',
+      ar: 'تكييف مركزي عالي الكفاءة وحلول التبريد الدقيق In-Room Cooling و In-Row Cooling لمراكز البيانات',
+      en: 'High-efficiency central HVAC plus In-Room Cooling & In-Row Cooling for Data Centers',
     },
     description: {
-      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، الباكج، التكييف المخفي Ducted Split) وحلول التبريد الدقيق لغرف الخوادم ومراكز البيانات (مثل وحدات Vertiv Liebert CW) لضمان استقرار الأجهزة الإلكترونية وتوفير الطاقة.',
-      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, package and concealed ducted units, plus precision cooling (such as Vertiv Liebert CW) for server rooms and mission-critical IT infrastructure.',
+      ar: 'دراسة الأحمال الحرارية وتوريد وتركيب أنظمة التكييف المركزي (VRF / VRV، الباكج، التكييف المخفي Ducted Split) وحلول التبريد الدقيق لمراكز البيانات بنظامي In-Room Cooling (وحدات CRAC المحيطية) و In-Row Cooling (التبريد بين الصفوف للأحمال عالية الكثافة).',
+      en: 'Thermal load engineering, supply, and installation of VRF/VRV central air conditioning, package/ducted systems, and 24/7 Data Center precision cooling covering both In-Room Cooling (perimeter CRAC) and In-Row Cooling (close-coupled high-density thermal control).',
     },
     image: asset('assets/from-company/project-07-hhh.jpg'),
     imageAlt: {
@@ -230,8 +286,8 @@ export const SERVICES: ServicePillar[] = [
         en: 'Energy-saving Inverter VRF/VRV multi-zone central air conditioning systems',
       },
       {
-        ar: 'تبريد دقيق ومستمر لغرف الخوادم ومراكز البيانات (Precision Cooling 24/7)',
-        en: '24/7 precision cooling engineered specifically for data centers & server rooms',
+        ar: 'أنظمة التبريد الدقيق لمراكز البيانات بنظامي In-Room Cooling (CRAC) و In-Row Cooling للعمل 24/7',
+        en: '24/7 Data Center precision thermal control: In-Room Cooling (CRAC) & In-Row Cooling',
       },
       {
         ar: 'أعمال مجاري الهواء (Ductwork) والعزل الحراري والصوتي وموازنة تدفق الهواء',
@@ -242,14 +298,14 @@ export const SERVICES: ServicePillar[] = [
         en: 'Scheduled preventive maintenance to maximize uptime and energy efficiency',
       },
     ],
-    standards: ['ASHRAE Standards', 'Inverter VRF/VRV', 'Vertiv Precision Cooling', 'SMACNA Ducting'],
+    standards: ['In-Room Cooling', 'In-Row Cooling', 'Inverter VRF/VRV', 'ASHRAE TC 9.9'],
     deliverables: [
       { ar: 'حساب الأحمال الحرارية للمنشأة وغرف السيرفرات', en: 'Facility & Server Room Thermal Load Study' },
       { ar: 'مخططات الدكت وتوزيع مخارج الهواء', en: 'Ducting & Airflow Distribution Plans' },
       { ar: 'اختبار التبريد وموازنة التدفق والتشغيل', en: 'Testing, Commissioning & Air Balancing' },
     ],
-    metricLabel: { ar: 'كفاءة التشغيل', en: 'Operating Efficiency' },
-    metricValue: 'VRF & CRAC',
+    metricLabel: { ar: 'التبريد الدقيق', en: 'Precision Cooling' },
+    metricValue: 'In-Room / In-Row',
   },
   {
     id: 'power',
@@ -869,12 +925,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-fluke',
     question: {
-      ar: 'هل تشمل مشاريع الشبكات فحص وتقارير Fluke DSX-8000 المعتمدة؟',
-      en: 'Do your structured cabling projects include certified Fluke DSX-8000 test reports?',
+      ar: 'هل تشمل مشاريع الشبكات فحص وتقارير Fluke Networks المعتمدة (DSX-8000 / DSX-5000 / OTDR / OLTS)؟',
+      en: 'Do your cabling & fiber projects include certified Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS) reports?',
     },
     answer: {
-      ar: 'نعم، نمتلك في السلك الذهبي جهاز Fluke Networks DSX-8000 المعاير بأحدث إصدار، ونفحص 100% من نقاط الشبكة النحاسية (Cat6–Cat8) والألياف الضوئية ونسلّم تقارير قبول رسمية (Pass Reports) لكل منفذ عند التسليم.',
-      en: 'Yes. Golden Wire owns a calibrated Fluke Networks DSX-8000 CableAnalyzer and certifies 100% of installed copper (Cat6–Cat8) and fiber links, delivering official per-port pass reports at handover.',
+      ar: 'نعم، نمتلك في السلك الذهبي منظومة فحص متكاملة من Fluke Networks تشمل DSX-8000 و DSX-5000 و LinkIQ™ (LiQ) إضافة إلى أجهزة فحص الألياف الضوئية OTDR Fiber و OLTS Fiber، ونسلّم تقارير قبول رسمية معتمدة لكل نقطة.',
+      en: 'Yes. Golden Wire operates a full Fluke Networks certification suite including DSX-8000, DSX-5000, LinkIQ™ (LiQ), plus OTDR Fiber and OLTS Fiber testers, delivering official per-port pass reports at handover.',
     },
   },
   {
@@ -895,8 +951,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: 'Which regions across Jordan do you cover?',
     },
     answer: {
-      ar: 'نعمل من خلال فرعينا في عمّان (شارع الحرية، عمارة 272) ومادبا (شارع ماعين)، وتغطي فرقنا الهندسية الميدانية جميع محافظات المملكة الأردنية الهاشمية بما فيها الزرقاء، إربد، الكرك، السلط والعقبة.',
-      en: 'We operate from two branches in Amman (Al-Hurreya St., Bldg 272) and Madaba (Ma’in St.), with mobile engineering teams covering all governorates across Jordan including Zarqa, Irbid, Al-Karak, Al-Salt, and Aqaba.',
+      ar: 'نعمل من خلال فرعينا في عمّان (الدوار السابع – مجمع طنوس التجاري 1 – الطابق الثاني – مكتب 205) ومادبا (شارع ماعين)، وتغطي فرقنا الهندسية الميدانية جميع محافظات المملكة الأردنية الهاشمية بما فيها الزرقاء، إربد، الكرك، السلط والعقبة.',
+      en: 'We operate from two branches in Amman (7th Circle – Tannous Commercial Complex 1 – 2nd Floor – Office 205) and Madaba (Ma’in St.), with mobile engineering teams covering all governorates across Jordan including Zarqa, Irbid, Al-Karak, Al-Salt, and Aqaba.',
     },
   },
   {

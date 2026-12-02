@@ -41,10 +41,10 @@ const BLUEPRINT_LAYERS: BlueprintLayer[] = [
       en: 'Server Racks • Overhead Fiber Raceway • Core Distribution',
     },
     role: {
-      ar: 'العمود الفقري لنقل البيانات بسرعات 10G/40G عبر كابلات Cat6A–Cat8 والألياف الضوئية المفحوصة 100% بأجهزة Fluke DSX-8000 ولحام Fujikura/FITEL.',
-      en: 'High-speed 10G/40G enterprise backbone engineered with Cat6A–Cat8 copper and optical fiber, 100% certified with Fluke DSX-8000 and Fujikura/FITEL splicers.',
+      ar: 'العمود الفقري لنقل البيانات بسرعات 10G/40G عبر كابلات Cat6A–Cat8 والألياف الضوئية المفحوصة بأجهزة Fluke Networks (DSX-8000 / DSX-5000 / LinkIQ / OTDR / OLTS) ولحام Fujikura/FITEL.',
+      en: 'High-speed 10G/40G enterprise backbone engineered with Cat6A–Cat8 copper and optical fiber, certified via Fluke Networks (DSX-8000, DSX-5000, LinkIQ™, OTDR & OLTS Fiber) and Fujikura/FITEL splicers.',
     },
-    standards: ['ANSI/TIA-568', 'ANSI/TIA-942', 'ISO/IEC 11801', 'Fluke DSX-8000'],
+    standards: ['Fluke DSX-8000 / 5000', 'LinkIQ™ (LiQ)', 'OTDR & OLTS Fiber', 'ANSI/TIA-568 / 942'],
     deliverables: [
       { ar: 'مخططات تنفيذية ونهائية (Shop & As-Built)', en: 'Full Shop & As-Built Drawings' },
       { ar: 'تقارير فحص Fluke لكل منفذ', en: 'Per-Port Fluke Pass Reports' },
@@ -81,14 +81,14 @@ const BLUEPRINT_LAYERS: BlueprintLayer[] = [
       en: 'Central & Precision HVAC',
     },
     zone: {
-      ar: 'احتواء الممر البارد • وحدات CRAC • مجاري الهواء المعزولة',
-      en: 'Cold-Aisle Containment • Precision CRAC Units • Central Ducting',
+      ar: 'التبريد الدقيق In-Room Cooling و In-Row Cooling • احتواء الممر البارد • الدكت المركزي',
+      en: 'In-Room Cooling & In-Row Cooling • Cold-Aisle Containment • Central Ducting',
     },
     role: {
-      ar: 'تحكم حراري دقيق 24/7 لغرف السيرفرات (بوحدات CRAC واحتواء الممر البارد) إلى جانب أنظمة VRF/VRV الموفرة للطاقة للمباني الإدارية.',
-      en: 'Continuous 24/7 thermal and humidity control for server rooms (CRAC + cold-aisle containment) paired with high-efficiency commercial VRF/VRV.',
+      ar: 'تحكم حراري دقيق 24/7 لغرف السيرفرات بنظامي In-Room Cooling (وحدات CRAC) و In-Row Cooling (التبريد بين الصفوف عالية الكثافة)، إلى جانب أنظمة VRF/VRV للمباني الإدارية.',
+      en: 'Continuous 24/7 Data Center thermal control with both In-Room Cooling (perimeter CRAC) and In-Row Cooling (high-density close-coupled), paired with commercial VRF/VRV.',
     },
-    standards: ['ASHRAE TC 9.9', 'Inverter VRF/VRV', 'SMACNA Ducting', '24/7 Precision'],
+    standards: ['In-Room Cooling', 'In-Row Cooling', 'ASHRAE TC 9.9', 'Inverter VRF/VRV'],
     deliverables: [
       { ar: 'حساب الأحمال الحرارية للغرف والمبنى', en: 'Facility & Server Thermal Load Study' },
       { ar: 'مخططات مجاري الهواء والعزل الصوتي', en: 'Insulated Ductwork & Airflow Plans' },

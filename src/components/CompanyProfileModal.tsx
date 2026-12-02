@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { Printer, X, CheckCircle2, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Printer, X, CheckCircle2, Phone, Mail, MapPin, Clock, Download } from 'lucide-react';
 import type { Lang } from '../types';
 import {
-  CERTIFIED_EQUIPMENT,
   COMPANY_INFO,
+  FLUKE_TESTING_SUITE,
   REAL_CLIENTS,
   SERVICES,
 } from '../data/companyData';
@@ -59,10 +59,20 @@ export function CompanyProfileModal({
                 <p className="text-xs text-slate-300">{copy.profile.modalSubtitle}</p>
               </div>
               <div className="flex items-center gap-2">
+                <a
+                  href={COMPANY_INFO.profilePdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="Golden_Wire_Company_Profile.pdf"
+                  className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] shadow-md transition-all hover:brightness-105 active:scale-[0.98] sm:text-sm"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>{lang === 'ar' ? 'تحميل PDF الرسمي' : 'Download Official PDF'}</span>
+                </a>
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] shadow-md transition-all hover:brightness-105 active:scale-[0.98] sm:text-sm"
+                  className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-white/20 sm:text-sm"
                 >
                   <Printer className="h-4 w-4" aria-hidden="true" />
                   <span>{copy.profile.printButton}</span>
@@ -118,8 +128,9 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="space-y-1 text-xs font-semibold text-slate-700">
+          <div className="font-bold text-[#0B1117]">{COMPANY_INFO.generalManager[lang]}</div>
           <div dir="ltr" className="tabular-nums font-bold text-[#0B1117]">
-            {COMPANY_INFO.phoneDisplay}
+            {COMPANY_INFO.phoneDisplay} | {COMPANY_INFO.landlineDisplay}
           </div>
           <div dir="ltr">{COMPANY_INFO.email}</div>
           <div dir="ltr">goldenwire.net</div>
@@ -175,7 +186,7 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
           {copy.profile.equipmentHeading}
         </h4>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {CERTIFIED_EQUIPMENT.map((eq) => (
+          {FLUKE_TESTING_SUITE.map((eq) => (
             <div
               key={eq.id}
               className="rounded-xl border border-black/10 bg-white p-3.5"
@@ -184,7 +195,7 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
                 {eq.name}
               </div>
               <div className="mt-0.5 text-[11px] font-bold text-[#8A6719]">
-                {eq.role[lang]}
+                {eq.category[lang]}
               </div>
             </div>
           ))}
@@ -227,7 +238,7 @@ function ProfileSheetContent({ lang }: { lang: Lang }) {
           <div className="flex items-center gap-2">
             <Phone className="h-4 w-4 shrink-0 text-[#967222]" aria-hidden="true" />
             <span dir="ltr" className="font-bold tabular-nums">
-              {COMPANY_INFO.phoneDisplay}
+              {COMPANY_INFO.phoneDisplay} • {COMPANY_INFO.landlineDisplay}
             </span>
           </div>
           <div className="flex items-center gap-2">
