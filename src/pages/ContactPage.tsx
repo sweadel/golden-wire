@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock, FileText, Download, User } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, FileText, Download, User, ExternalLink } from 'lucide-react';
 import type { Lang, QuotePrefill, ServiceId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { QuoteFormSection } from '../components/QuoteFormSection';
@@ -66,20 +66,35 @@ export function ContactPage({
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {COMPANY_INFO.branches.map((branch, idx) => (
-              <div
+              <a
                 key={idx}
-                className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
+                href={branch.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-[#C9A24D] hover:shadow-md"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A]">
-                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A] transition-transform group-hover:scale-105">
+                      <MapPin className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <ExternalLink
+                      className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#D4AF37]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="mt-4 text-base font-extrabold text-[#0B1117] transition-colors group-hover:text-[#967222]">
+                    {branch.label[lang]}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors group-hover:text-[#0B1117]">
+                    {branch.address[lang]}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-extrabold text-[#0B1117]">
-                  {branch.label[lang]}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {branch.address[lang]}
-                </p>
-              </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#967222] transition-colors group-hover:text-[#D4AF37]">
+                  <span>{lang === 'ar' ? 'فتح الموقع على خرائط جوجل' : 'Open in Google Maps'}</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </a>
             ))}
 
             {/* Direct Channels & Working Hours */}
@@ -98,14 +113,16 @@ export function ContactPage({
                           — {leader.role[lang]}
                         </span>
                       </span>
-                      <a
-                        href={`mailto:${leader.email}`}
-                        dir="ltr"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-[#E8CA7A]"
-                      >
-                        <Mail className="h-3 w-3 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                        <span>{leader.email}</span>
-                      </a>
+                      {leader.email && (
+                        <a
+                          href={`mailto:${leader.email}`}
+                          dir="ltr"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-[#E8CA7A]"
+                        >
+                          <Mail className="h-3 w-3 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                          <span>{leader.email}</span>
+                        </a>
+                      )}
                     </div>
                   </li>
                 ))}

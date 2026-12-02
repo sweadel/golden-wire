@@ -39,9 +39,8 @@ export const COMPANY_INFO: CompanyInfo = {
     },
     {
       id: 'odai-al-shouani',
-      name: { ar: 'عدي الشواني', en: 'Odai Al-Shouani' },
+      name: { ar: 'عدي الشوعاني', en: 'Odai Al-Shouani' },
       role: { ar: 'الإدارة التنفيذية', en: 'Co-Owner & Management' },
-      email: 'odai@goldenwire-jo.com',
     },
   ],
   phoneDisplay: '+962 79 698 6219',
@@ -58,6 +57,8 @@ export const COMPANY_INFO: CompanyInfo = {
         ar: 'عمّان – الدوار السابع – مجمع طنوس التجاري 1 – الطابق الثاني – مكتب 205',
         en: 'Amman – 7th Circle – Tannous Commercial Complex 1 – 2nd Floor – Office 205',
       },
+      mapUrl:
+        'https://www.google.com/maps/search/?api=1&query=Tannous+Commercial+Complex+1+7th+Circle+Amman+Jordan',
     },
     {
       label: { ar: 'فرع مادبا', en: 'Madaba Branch' },
@@ -65,6 +66,8 @@ export const COMPANY_INFO: CompanyInfo = {
         ar: 'مادبا – شارع ماعين، الأردن',
         en: "Madaba – Ma'in Street, Jordan",
       },
+      mapUrl:
+        'https://www.google.com/maps/search/?api=1&query=Main+Street+Madaba+Jordan',
     },
   ],
   workingHours: {

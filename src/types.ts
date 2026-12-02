@@ -61,13 +61,14 @@ export interface EquipmentItem {
 export interface BranchInfo {
   label: LocalizedText;
   address: LocalizedText;
+  mapUrl: string;
 }
 
 export interface LeadershipMember {
   id: string;
   name: LocalizedText;
   role: LocalizedText;
-  email: string;
+  email?: string;
 }
 
 export interface CompanyInfo {

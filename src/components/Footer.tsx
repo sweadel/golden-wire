@@ -172,16 +172,24 @@ export function Footer({
                 </a>
               </li>
               {COMPANY_INFO.branches.map((branch, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                  <div>
-                    <div className="text-xs font-bold text-[#E8CA7A]">
-                      {branch.label[lang]}
+                <li key={idx}>
+                  <a
+                    href={branch.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start gap-2.5 rounded-lg transition-colors hover:text-[#D4AF37]"
+                  >
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37] transition-transform group-hover:scale-110" aria-hidden="true" />
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E8CA7A] group-hover:text-[#D4AF37]">
+                        <span>{branch.label[lang]}</span>
+                        <ExternalLink className="h-3 w-3 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                      </div>
+                      <div className="text-xs leading-relaxed text-slate-300 transition-colors group-hover:text-[#D4AF37]">
+                        {branch.address[lang]}
+                      </div>
                     </div>
-                    <div className="text-xs leading-relaxed text-slate-300">
-                      {branch.address[lang]}
-                    </div>
-                  </div>
+                  </a>
                 </li>
               ))}
               <li className="flex items-start gap-2.5">
@@ -213,14 +221,16 @@ export function Footer({
                     {leader.role[lang]}
                   </div>
                 </div>
-                <a
-                  href={`mailto:${leader.email}`}
-                  dir="ltr"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#C9A24D]/50 hover:text-[#E8CA7A]"
-                >
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                  <span>{leader.email}</span>
-                </a>
+                {leader.email && (
+                  <a
+                    href={`mailto:${leader.email}`}
+                    dir="ltr"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#C9A24D]/50 hover:text-[#E8CA7A]"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{leader.email}</span>
+                  </a>
+                )}
               </div>
             ))}
           </div>
