@@ -84,6 +84,8 @@ export interface CompanyInfo {
   whatsappNumber: string;
   email: string;
   profilePdfUrl: string;
+  profilePdfArUrl: string;
+  profilePdfEnUrl: string;
   branches: BranchInfo[];
   workingHours: LocalizedText;
   facebookUrl: string;

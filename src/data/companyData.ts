@@ -49,7 +49,9 @@ export const COMPANY_INFO: CompanyInfo = {
   landlineHref: '+96265820367',
   whatsappNumber: '962796986219',
   email: 'moh.jaraa@goldenwire.net',
-  profilePdfUrl: asset('assets/Golden_Wire_Company_Profile.pdf'),
+  profilePdfUrl: asset('assets/Golden_Wire_Company_Profile_AR.pdf'),
+  profilePdfArUrl: asset('assets/Golden_Wire_Company_Profile_AR.pdf'),
+  profilePdfEnUrl: asset('assets/Golden_Wire_Company_Profile_EN.pdf'),
   branches: [
     {
       label: { ar: 'الفرع الرئيسي — عمّان', en: 'Main Branch — Amman' },

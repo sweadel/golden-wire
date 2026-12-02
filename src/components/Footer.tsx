@@ -14,6 +14,7 @@ export function Footer({
   lang,
   onNavigate,
   onSelectServiceAndGo,
+  onOpenProfile,
 }: FooterProps) {
   const copy = UI_COPY[lang];
 
@@ -46,15 +47,14 @@ export function Footer({
               {COMPANY_INFO.tagline[lang]}
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <a
-                href={COMPANY_INFO.profilePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={onOpenProfile}
                 className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] transition-all hover:brightness-105 active:scale-[0.98]"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{copy.footer.downloadProfile}</span>
-              </a>
+              </button>
               <a
                 href={COMPANY_INFO.facebookUrl}
                 target="_blank"

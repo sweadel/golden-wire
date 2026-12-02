@@ -16,6 +16,7 @@ export function ContactPage({
   selectedServices,
   onToggleService,
   prefill,
+  onOpenProfile,
 }: ContactPageProps) {
   return (
     <div>
@@ -42,25 +43,26 @@ export function ContactPage({
               </h2>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <a
-                href={COMPANY_INFO.profilePdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={onOpenProfile}
                 className="min-h-11 inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0B1117] px-5 py-2.5 text-sm font-bold text-[#E8CA7A] transition-colors hover:bg-[#182230]"
               >
                 <FileText className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  {lang === 'ar' ? 'عرض ملف الشركة (PDF)' : 'View Company Profile (PDF)'}
+                  {lang === 'ar'
+                    ? 'ملف الشركة PDF (عربي & EN)'
+                    : 'Company Profile PDF (AR & EN)'}
                 </span>
-              </a>
-              <a
-                href={COMPANY_INFO.profilePdfUrl}
-                download="Golden_Wire_Company_Profile.pdf"
+              </button>
+              <button
+                type="button"
+                onClick={onOpenProfile}
                 className="min-h-11 inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2.5 text-sm font-bold text-[#0B1117] transition-colors hover:border-[#C9A24D]"
               >
                 <Download className="h-4 w-4 text-[#967222]" aria-hidden="true" />
-                <span>{lang === 'ar' ? 'تحميل PDF' : 'Download PDF'}</span>
-              </a>
+                <span>{lang === 'ar' ? 'اختيار اللغة والتحميل' : 'Choose Edition & Download'}</span>
+              </button>
             </div>
           </div>
 

@@ -1,13 +1,7 @@
 import { useEffect } from 'react';
-import { Printer, X, CheckCircle2, Phone, Mail, MapPin, Clock, Download } from 'lucide-react';
+import { X, FileText, Download, Eye, Globe, CheckCircle2 } from 'lucide-react';
 import type { Lang } from '../types';
-import {
-  CERTIFIED_EQUIPMENT,
-  COMPANY_INFO,
-  REAL_CLIENTS,
-  SERVICES,
-} from '../data/companyData';
-import { UI_COPY } from '../data/translations';
+import { COMPANY_INFO } from '../data/companyData';
 
 interface CompanyProfileModalProps {
   lang: Lang;
@@ -20,235 +14,189 @@ export function CompanyProfileModal({
   open,
   onClose,
 }: CompanyProfileModalProps) {
-  const copy = UI_COPY[lang];
-
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [open, onClose]);
 
-  const handlePrint = () => {
-    window.print();
-  };
+  if (!open) return null;
+
+  const isAr = lang === 'ar';
+
+  const editions = [
+    {
+      id: 'ar',
+      badge: isAr ? 'النسخة العربية • RTL' : 'Arabic Edition • RTL',
+      title: isAr ? 'النسخة العربية الكاملة' : 'Arabic Edition (RTL)',
+      meta: isAr ? '35 شريحة متكاملة • PDF' : '35 Full Slides • PDF (Arabic)',
+      description: isAr
+        ? 'الملف التعريفي الرسمي باللغة العربية شاملاً التمديدات الشبكية، مراكز البيانات، التبريد الدقيق، أجهزة Fluke و 16 عميلاً رئيسياً.'
+        : 'Full 35-slide corporate profile in Arabic RTL covering structured cabling, data centers, precision HVAC, Fluke equipment, and 16 verified clients.',
+      highlights: isAr
+        ? ['35 شريحة عرض عريضة 16:9', 'جميع المشاريع و 16 عميلاً رئيسياً']
+        : ['35 Widescreen 16:9 Slides', 'All Projects & 16 Major Clients'],
+      url: COMPANY_INFO.profilePdfArUrl,
+      downloadName: 'Golden_Wire_Company_Profile_AR.pdf',
+      accent: 'from-[#C9A24D]/25 via-[#C9A24D]/10 to-transparent',
+    },
+    {
+      id: 'en',
+      badge: isAr ? 'النسخة الإنجليزية • LTR' : 'English Edition • LTR',
+      title: isAr ? 'النسخة الإنجليزية الكاملة' : 'English Edition (LTR)',
+      meta: isAr ? '35 Full Slides • PDF' : '35 Full Slides • PDF (English)',
+      description: isAr
+        ? 'الملف التعريفي الرسمي باللغة الإنجليزية المعتمد للمناقصات الدولية والشركات الكبرى والجهات المانحة.'
+        : 'Full 35-slide executive corporate profile in English LTR tailored for enterprise tenders, international vendors, and procurement teams.',
+      highlights: isAr
+        ? ['35 شريحة عرض عريضة 16:9', 'جاهز للمناقصات والشركات العالمية']
+        : ['35 Widescreen 16:9 Slides', 'Tender & Procurement Ready'],
+      url: COMPANY_INFO.profilePdfEnUrl,
+      downloadName: 'Golden_Wire_Company_Profile_EN.pdf',
+      accent: 'from-[#E8CA7A]/20 via-white/[0.04] to-transparent',
+    },
+  ];
 
   return (
-    <>
-      {/* Interactive Modal View (Screen) */}
-      {open && (
-        <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="company-profile-title"
-          onClick={onClose}
-        >
-          <div
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Top Sticky Action Bar */}
-            <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-black/8 bg-[#0B1117] px-6 py-4 text-white">
-              <div>
-                <h2 id="company-profile-title" className="text-base font-extrabold sm:text-lg">
-                  {copy.profile.modalTitle}
-                </h2>
-                <p className="text-xs text-slate-300">{copy.profile.modalSubtitle}</p>
+    <div
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="company-profile-picker-title"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#C9A24D]/35 bg-[#0B1117] text-white shadow-2xl shadow-black/60"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Top Metallic Gold Bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#9D7929] via-[#E8CA7A] to-[#C9A24D]" />
+
+        {/* Subtle Architectural Grid Overlay */}
+        <div className="bg-blueprint-grid pointer-events-none absolute inset-0 opacity-35" />
+
+        {/* Modal Header */}
+        <div className="relative flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8 sm:py-6">
+          <div className="flex items-center gap-4">
+            <div className="hidden shrink-0 rounded-2xl bg-white p-2 ring-1 ring-[#C9A24D]/50 shadow-md sm:flex">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/logo.png`}
+                alt={COMPANY_INFO.name[lang]}
+                className="h-11 w-auto object-contain"
+              />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24D]/35 bg-[#C9A24D]/12 px-3 py-0.5 text-[11px] font-bold text-[#E8CA7A]">
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{isAr ? 'إصدار 2026 المحدّث' : 'Updated 2026 Edition'}</span>
               </div>
-              <div className="flex items-center gap-2">
+              <h2
+                id="company-profile-picker-title"
+                className="mt-1.5 text-lg font-extrabold tracking-tight text-white sm:text-2xl"
+              >
+                {isAr ? 'ملف الشركة التعريفي (PDF)' : 'Golden Wire Company Profile (PDF)'}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-300 sm:text-sm">
+                {isAr
+                  ? 'اختر لغة النسخة المناسبة للعرض المباشر أو التحميل الفوري'
+                  : 'Select your preferred language edition to view online or download'}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={isAr ? 'إغلاق' : 'Close'}
+            className="min-h-11 min-w-11 inline-flex shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#C9A24D]/50 hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Dual Edition Cards */}
+        <div className="relative grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
+          {editions.map((ed) => (
+            <div
+              key={ed.id}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-white/[0.03] p-5 transition-all duration-300 hover:border-[#C9A24D]/60 hover:bg-white/[0.05] hover:shadow-xl hover:shadow-[#C9A24D]/10"
+            >
+              <div
+                className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${ed.accent}`}
+              />
+
+              <div className="relative">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24D]/40 bg-[#C9A24D]/15 px-3 py-1 text-[11px] font-extrabold text-[#E8CA7A]">
+                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{ed.badge}</span>
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-400">PDF</span>
+                </div>
+
+                <h3 className="mt-4 text-lg font-extrabold text-white">
+                  {ed.title}
+                </h3>
+                <div className="mt-1 text-xs font-bold text-[#D4AF37]">
+                  {ed.meta}
+                </div>
+
+                <p className="mt-3 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                  {ed.description}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5">
+                  {ed.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2 text-xs font-medium text-slate-200"
+                    >
+                      <CheckCircle2
+                        className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative mt-6 flex flex-wrap gap-2.5">
                 <a
-                  href={COMPANY_INFO.profilePdfUrl}
+                  href={ed.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Golden_Wire_Company_Profile.pdf"
-                  className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2 text-xs font-extrabold text-[#0B1117] shadow-md transition-all hover:brightness-105 active:scale-[0.98] sm:text-sm"
+                  className="min-h-11 flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-shimmer px-4 py-2.5 text-xs font-extrabold text-[#0B1117] shadow-md shadow-[#C9A24D]/20 transition-all hover:brightness-105 active:scale-[0.98]"
+                >
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <span>{isAr ? 'عرض مباشر' : 'View Online'}</span>
+                </a>
+                <a
+                  href={ed.url}
+                  download={ed.downloadName}
+                  className="min-h-11 flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#C9A24D]/45 bg-[#C9A24D]/10 px-4 py-2.5 text-xs font-bold text-[#E8CA7A] transition-all hover:bg-[#C9A24D]/20 active:scale-[0.98]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>{lang === 'ar' ? 'تحميل PDF الرسمي' : 'Download Official PDF'}</span>
+                  <span>{isAr ? 'تحميل PDF' : 'Download'}</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={handlePrint}
-                  className="min-h-11 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-white/20 sm:text-sm"
-                >
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>{copy.profile.printButton}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label={copy.profile.closeButton}
-                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Profile Sheet Content */}
-            <ProfileSheetContent lang={lang} />
-          </div>
-        </div>
-      )}
-
-      {/* Dedicated Print-Only Tender Sheet (Always available to @media print) */}
-      <div className="print-only-sheet">
-        <ProfileSheetContent lang={lang} />
-      </div>
-    </>
-  );
-}
-
-function ProfileSheetContent({ lang }: { lang: Lang }) {
-  const copy = UI_COPY[lang];
-
-  return (
-    <div className="p-6 text-[#0B1117] sm:p-10">
-      {/* Header Banner */}
-      <div className="flex flex-col items-start justify-between gap-4 border-b-2 border-[#C9A24D] pb-6 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-4">
-          <img
-            src={`${import.meta.env.BASE_URL}assets/logo.png`}
-            alt={COMPANY_INFO.name[lang]}
-            className="h-16 w-auto object-contain"
-          />
-          <div>
-            <span className="inline-block rounded-md bg-[#C9A24D]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#8A6719]">
-              {copy.profile.tenderTag}
-            </span>
-            <h3 className="mt-1 text-xl font-extrabold text-[#0B1117]">
-              {COMPANY_INFO.name[lang]}
-            </h3>
-            <p dir="ltr" className="text-xs font-semibold text-slate-600 text-start">
-              Golden Wire Electronic Equipment Trading — Jordan
-            </p>
-          </div>
-        </div>
-        <div className="space-y-1 text-xs font-semibold text-slate-700">
-          <div className="font-bold text-[#0B1117]">{COMPANY_INFO.generalManager[lang]}</div>
-          <div dir="ltr" className="tabular-nums font-bold text-[#0B1117]">
-            {COMPANY_INFO.phoneDisplay} | {COMPANY_INFO.landlineDisplay}
-          </div>
-          <div dir="ltr">{COMPANY_INFO.email}</div>
-          <div dir="ltr">goldenwire.net</div>
-        </div>
-      </div>
-
-      {/* Overview */}
-      <div className="mt-6">
-        <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#8A6719]">
-          {copy.profile.overviewHeading}
-        </h4>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700">
-          {COMPANY_INFO.tagline[lang]}
-        </p>
-      </div>
-
-      {/* 4 Core Services */}
-      <div className="mt-6">
-        <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#8A6719]">
-          {copy.profile.servicesHeading}
-        </h4>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {SERVICES.map((svc) => (
-            <div
-              key={svc.id}
-              className="rounded-xl border border-black/10 bg-[#F8F7F4] p-4"
-            >
-              <div className="text-sm font-extrabold text-[#0B1117]">
-                {svc.title[lang]}
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {svc.tagline[lang]}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {svc.standards.map((std) => (
-                  <span
-                    key={std}
-                    dir="ltr"
-                    className="rounded bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 ring-1 ring-black/8"
-                  >
-                    {std}
-                  </span>
-                ))}
               </div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Certified Instrumentation */}
-      <div className="mt-6">
-        <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#8A6719]">
-          {copy.profile.equipmentHeading}
-        </h4>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {CERTIFIED_EQUIPMENT.map((eq) => (
-            <div
-              key={eq.id}
-              className="rounded-xl border border-black/10 bg-white p-3.5"
-            >
-              <div dir="ltr" className="text-xs font-extrabold text-[#0B1117] text-start">
-                {eq.name}
-              </div>
-              <div className="mt-0.5 text-[11px] font-bold text-[#8A6719]">
-                {eq.role[lang]}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 9 Verified Clients */}
-      <div className="mt-6">
-        <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#8A6719]">
-          {copy.profile.clientsHeading}
-        </h4>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {REAL_CLIENTS.map((client) => (
-            <div
-              key={client.id}
-              className="flex items-center gap-2 rounded-lg border border-black/8 bg-[#F8F7F4] px-3 py-2 text-xs font-bold text-slate-800"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#967222]" aria-hidden="true" />
-              <span>{client.name[lang]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Branches & Contact */}
-      <div className="mt-6 border-t border-black/10 pt-5">
-        <h4 className="text-sm font-extrabold uppercase tracking-wide text-[#8A6719]">
-          {copy.profile.branchesHeading}
-        </h4>
-        <div className="mt-3 grid gap-3 text-xs text-slate-700 sm:grid-cols-2">
-          {COMPANY_INFO.branches.map((branch, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#967222]" aria-hidden="true" />
-              <div>
-                <div className="font-bold text-[#0B1117]">{branch.label[lang]}</div>
-                <div>{branch.address[lang]}</div>
-              </div>
-            </div>
-          ))}
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4 shrink-0 text-[#967222]" aria-hidden="true" />
-            <span dir="ltr" className="font-bold tabular-nums">
-              {COMPANY_INFO.phoneDisplay} • {COMPANY_INFO.landlineDisplay}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Mail className="h-4 w-4 shrink-0 text-[#967222]" aria-hidden="true" />
-            <span dir="ltr">{COMPANY_INFO.email}</span>
-          </div>
-          <div className="flex items-center gap-2 sm:col-span-2">
-            <Clock className="h-4 w-4 shrink-0 text-[#967222]" aria-hidden="true" />
-            <span>{COMPANY_INFO.workingHours[lang]}</span>
-          </div>
+        {/* Footer Note */}
+        <div className="relative flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-6 py-3.5 text-[11px] text-slate-400 sm:px-8">
+          <span>{COMPANY_INFO.name[lang]}</span>
+          <span dir="ltr" className="font-semibold text-[#E8CA7A]">
+            www.goldenwire.net
+          </span>
         </div>
       </div>
     </div>
