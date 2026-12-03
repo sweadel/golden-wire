@@ -43,6 +43,8 @@ export function QuoteFormSection({
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
@@ -123,15 +125,32 @@ export function QuoteFormSection({
     setSendSuccess(false);
     setSendFailed(false);
 
+    if (honeypot.trim().length > 0) {
+      return;
+    }
+
+    if (lastSubmittedAt && Date.now() - lastSubmittedAt < 30_000) {
+      setError(
+        lang === 'ar'
+          ? 'تم إرسال طلبك للتو. يرجى الانتظار 30 ثانية قبل إرسال طلب جديد.'
+          : 'Your request was just sent. Please wait 30 seconds before submitting another request.'
+      );
+      return;
+    }
+
     if (selectedServices.length === 0) {
       setError(copy.quote.errorServices);
       return;
     }
-    if (!name.trim()) {
+    if (!name.trim() || name.trim().length > 100) {
       setError(copy.quote.errorName);
       return;
     }
-    if (!clientEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim())) {
+    if (
+      !clientEmail.trim() ||
+      clientEmail.trim().length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail.trim())
+    ) {
       setError(
         lang === 'ar'
           ? 'يرجى إدخال بريد إلكتروني صحيح للتواصل وإرسال عرض السعر.'
@@ -139,8 +158,16 @@ export function QuoteFormSection({
       );
       return;
     }
-    if (phone.replace(/\D/g, '').length < 8) {
+    if (phone.trim().length > 20 || phone.replace(/\D/g, '').length < 8) {
       setError(copy.quote.errorPhone);
+      return;
+    }
+    if (company.trim().length > 150 || notes.trim().length > 3000) {
+      setError(
+        lang === 'ar'
+          ? 'تجاوزت إحدى الخانات الحد الأقصى المسموح به للأحرف.'
+          : 'One or more fields exceeded the maximum allowed character length.'
+      );
       return;
     }
 
@@ -158,6 +185,7 @@ export function QuoteFormSection({
             _subject: `Golden Wire Quote Request — ${company.trim() || name.trim()}`,
             _template: 'table',
             _captcha: 'false',
+            _honey: honeypot,
             _replyto: clientEmail.trim(),
             name: name.trim(),
             email: clientEmail.trim(),
@@ -175,6 +203,7 @@ export function QuoteFormSection({
         throw new Error(`HTTP ${response.status}`);
       }
 
+      setLastSubmittedAt(Date.now());
       setSendSuccess(true);
     } catch {
       setSendFailed(true);
@@ -226,6 +255,16 @@ export function QuoteFormSection({
         )}
 
         <form onSubmit={handleSubmit} className="mt-8 grid gap-8 lg:grid-cols-12" noValidate>
+          <input
+            type="text"
+            name="_honey"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {/* Left / Main Form */}
           <div className="space-y-7 rounded-3xl border border-white/10 bg-[#121A24]/95 p-6 shadow-2xl sm:p-8 lg:col-span-7">
             {/* Step 1: Services */}
@@ -331,6 +370,7 @@ export function QuoteFormSection({
                     id="quote-name"
                     type="text"
                     required
+                    maxLength={100}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -353,6 +393,7 @@ export function QuoteFormSection({
                     type="email"
                     dir="ltr"
                     required
+                    maxLength={254}
                     value={clientEmail}
                     onChange={(e) => {
                       setClientEmail(e.target.value);
@@ -377,6 +418,7 @@ export function QuoteFormSection({
                     type="tel"
                     dir="ltr"
                     required
+                    maxLength={20}
                     value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
@@ -397,6 +439,7 @@ export function QuoteFormSection({
                   <input
                     id="quote-company"
                     type="text"
+                    maxLength={150}
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={copy.quote.companyPlaceholder}
@@ -415,6 +458,7 @@ export function QuoteFormSection({
                 <textarea
                   id="quote-notes"
                   rows={4}
+                  maxLength={3000}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={copy.quote.notesPlaceholder}
@@ -604,6 +648,12 @@ export function QuoteFormSection({
                     <span>{lang === 'ar' ? 'فتح البريد' : 'Mailto Fallback'}</span>
                   </a>
                 </div>
+
+                <p className="text-[11px] leading-relaxed text-slate-400">
+                  {lang === 'ar'
+                    ? 'الخصوصية: تُرسل بيانات الطلب عبر اتصال مشفّر (HTTPS) بواسطة FormSubmit إلى البريد الرسمي للشركة لغرض إعداد عرض السعر فقط.'
+                    : 'Privacy: Quote details are transmitted over HTTPS via FormSubmit to our official email solely to prepare your engineering quote.'}
+                </p>
               </div>
             </div>
           </div>
