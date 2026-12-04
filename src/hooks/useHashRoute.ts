@@ -19,18 +19,21 @@ export function useHashRoute() {
   useEffect(() => {
     const handleHashChange = () => {
       setRoute(parseHashRoute());
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [route]);
 
   const navigate = useCallback((target: PageRoute) => {
     const nextHash = `#${target}`;
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }
     setRoute(target);
   }, []);

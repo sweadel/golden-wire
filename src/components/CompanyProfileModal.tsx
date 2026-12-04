@@ -144,7 +144,10 @@ export function CompanyProfileModal({
                 <h3 className="mt-4 text-lg font-extrabold text-white">
                   {ed.title}
                 </h3>
-                <div className="mt-1 text-xs font-bold text-[#D4AF37]">
+                <div
+                  dir={ed.id === 'en' ? 'ltr' : undefined}
+                  className="mt-1 inline-block text-xs font-bold text-[#D4AF37]"
+                >
                   {ed.meta}
                 </div>
 

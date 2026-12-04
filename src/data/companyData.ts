@@ -59,8 +59,7 @@ export const COMPANY_INFO: CompanyInfo = {
         ar: 'عمّان – الدوار السابع – مجمع طنوس التجاري 1 – الطابق الثاني – مكتب 205',
         en: 'Amman – 7th Circle – Tannous Commercial Complex 1 – 2nd Floor – Office 205',
       },
-      mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=Tannous+Commercial+Complex+1+7th+Circle+Amman+Jordan',
+      mapUrl: 'https://maps.app.goo.gl/cD5kkTy5HfU3pihy7?g_st=ac',
     },
     {
       label: { ar: 'فرع مادبا', en: 'Madaba Branch' },
@@ -68,8 +67,6 @@ export const COMPANY_INFO: CompanyInfo = {
         ar: 'مادبا – شارع ماعين، الأردن',
         en: "Madaba – Ma'in Street, Jordan",
       },
-      mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=Main+Street+Madaba+Jordan',
     },
   ],
   workingHours: {

@@ -13,7 +13,7 @@ export function FloatingActions({ lang, onNavigate }: FloatingActionsProps) {
 
   return (
     <div
-      className="fixed bottom-5 end-5 z-40 flex flex-col gap-2.5 pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-5 end-5 z-30 hidden flex-col gap-2.5 pb-[env(safe-area-inset-bottom)] lg:flex"
       aria-label="Quick contact actions"
     >
       <a

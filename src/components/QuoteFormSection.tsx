@@ -27,6 +27,7 @@ interface QuoteFormSectionProps {
   selectedServices: ServiceId[];
   onToggleService: (id: ServiceId) => void;
   prefill: QuotePrefill | null;
+  headingAs?: 'h1' | 'h2';
 }
 
 export function QuoteFormSection({
@@ -34,6 +35,7 @@ export function QuoteFormSection({
   selectedServices,
   onToggleService,
   prefill,
+  headingAs = 'h2',
 }: QuoteFormSectionProps) {
   const copy = UI_COPY[lang];
   const [facilityId, setFacilityId] = useState<string>(FACILITY_TYPES[0].id);
@@ -234,9 +236,15 @@ export function QuoteFormSection({
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{copy.quote.eyebrow}</span>
           </span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {copy.quote.title}
-          </h2>
+          {headingAs === 'h1' ? (
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {copy.quote.title}
+            </h1>
+          ) : (
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {copy.quote.title}
+            </h2>
+          )}
           <p className="mt-3 text-base text-slate-300 sm:text-lg">
             {lang === 'ar'
               ? `حدد الخدمات المطلوبة ونوع المنشأة والمدينة لإرسال طلب عرض السعر مباشرة إلى البريد الرسمي للفريق الهندسي (${COMPANY_INFO.email}).`
@@ -541,7 +549,7 @@ export function QuoteFormSection({
                 <h3 className="text-lg font-extrabold text-white">
                   {copy.quote.summaryTitle}
                 </h3>
-                <span className="rounded-lg bg-[#C9A24D]/15 px-2.5 py-1 text-xs font-bold text-[#E8CA7A] tabular-nums">
+                <span dir="ltr" className="rounded-lg bg-[#C9A24D]/15 px-2.5 py-1 text-xs font-bold text-[#E8CA7A] tabular-nums">
                   {selectedServiceObjects.length} / {SERVICES.length}
                 </span>
               </div>

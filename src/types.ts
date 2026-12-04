@@ -61,7 +61,7 @@ export interface EquipmentItem {
 export interface BranchInfo {
   label: LocalizedText;
   address: LocalizedText;
-  mapUrl: string;
+  mapUrl?: string;
 }
 
 export interface LeadershipMember {

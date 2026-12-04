@@ -261,7 +261,7 @@ export function EstimatorsSection({ lang, onApplySpecToQuote }: EstimatorsSectio
                     <label htmlFor="est-hvac" className="text-sm font-bold text-slate-200">
                       {copy.estimators.power.hvacTons}
                     </label>
-                    <span className="rounded-lg bg-[#C9A24D]/15 px-3 py-1 text-sm font-extrabold text-[#E8CA7A] tabular-nums">
+                    <span dir="ltr" className="rounded-lg bg-[#C9A24D]/15 px-3 py-1 text-sm font-extrabold text-[#E8CA7A] tabular-nums whitespace-nowrap">
                       {hvacTons} Ton
                     </span>
                   </div>
@@ -337,12 +337,12 @@ export function EstimatorsSection({ lang, onApplySpecToQuote }: EstimatorsSectio
                       {copy.estimators.power.recGenKva}
                     </div>
                     {powerCalc.needsGenerator ? (
-                      <div className="mt-1.5 flex items-baseline justify-between gap-2">
-                        <span dir="ltr" className="text-3xl font-extrabold text-gold-gradient tabular-nums">
+                      <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
+                        <span dir="ltr" className="text-3xl font-extrabold text-gold-gradient tabular-nums whitespace-nowrap">
                           {powerCalc.recGenKva} kVA
                         </span>
                         <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
-                          {copy.estimators.power.recAts}: {powerCalc.atsRating}
+                          {copy.estimators.power.recAts}: <span dir="ltr" className="inline-block">{powerCalc.atsRating}</span>
                         </span>
                       </div>
                     ) : (

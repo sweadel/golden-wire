@@ -104,30 +104,32 @@ export function VideoShowreel({
         </div>
       </div>
 
-      {/* Main 16:9 Cinema Viewport */}
-      <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden bg-[#06090D]">
+      {/* Main Responsive Cinema Viewport */}
+      <div className="relative min-h-[340px] sm:min-h-[400px] md:aspect-[16/9] md:min-h-0 max-h-[540px] w-full overflow-hidden bg-[#06090D]">
         <img
           key={current.id}
           src={current.image}
           alt={current.title[lang]}
-          className={`h-full w-full object-cover object-center ${
+          className={`absolute inset-0 h-full w-full object-cover object-center ${
             playing ? 'animate-ken-burns' : 'animate-ken-burns-paused'
           }`}
         />
 
         {/* Soft Cinema Gradient */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1117]/95 via-[#0B1117]/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1117]/95 via-[#0B1117]/40 to-[#0B1117]/15" />
 
         {/* Caption & Controls */}
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10">
-          <span
-            dir="ltr"
-            className="inline-block rounded-lg border border-[#C9A24D]/40 bg-[#0B1117]/75 px-3 py-1 text-xs font-bold text-[#E8CA7A] backdrop-blur-md"
-          >
-            {current.badge}
-          </span>
+        <div className="relative z-10 flex min-h-[340px] sm:min-h-[400px] md:h-full md:min-h-full flex-col justify-end p-4 sm:p-8 lg:p-10">
+          <div>
+            <span
+              dir="ltr"
+              className="inline-block rounded-lg border border-[#C9A24D]/40 bg-[#0B1117]/75 px-3 py-1 text-xs font-bold text-[#E8CA7A] backdrop-blur-md"
+            >
+              {current.badge}
+            </span>
+          </div>
 
-          <h3 className="mt-3 max-w-3xl text-lg font-extrabold text-white sm:text-2xl lg:text-3xl">
+          <h3 className="mt-2.5 max-w-3xl text-base font-extrabold leading-snug text-white sm:mt-3 sm:text-2xl lg:text-3xl">
             {current.title[lang]}
           </h3>
           <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-200/90 sm:text-sm">

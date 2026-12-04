@@ -129,10 +129,10 @@ export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSecti
                   <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
                 </div>
               </div>
-              <span className="pointer-events-none absolute left-3 top-3 rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-xs font-bold text-[#E8CA7A] backdrop-blur-sm">
+              <span className="pointer-events-none absolute left-2.5 top-2.5 max-w-[82%] truncate rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-[11px] font-bold text-[#E8CA7A] backdrop-blur-sm sm:left-3 sm:top-3 sm:max-w-none sm:text-xs">
                 {BEFORE_AFTER_SHOWCASE.beforeLabel[lang]}
               </span>
-              <span className="pointer-events-none absolute right-3 top-3 rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-xs font-bold text-emerald-300 backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-2.5 right-2.5 max-w-[82%] truncate rounded-lg bg-[#0B1117]/85 px-2.5 py-1 text-[11px] font-bold text-emerald-300 backdrop-blur-sm sm:bottom-auto sm:right-3 sm:top-3 sm:max-w-none sm:text-xs">
                 {BEFORE_AFTER_SHOWCASE.afterLabel[lang]}
               </span>
               <input
@@ -249,14 +249,14 @@ export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSecti
       {/* Structured Case Study Lightbox Modal */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="showcase-modal-title"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

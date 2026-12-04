@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -17,6 +17,13 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
     const node = ref.current;
     if (!node) return;
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+      setVisible(true);
+      return;
+    }
+
+    const effectiveThreshold = Math.min(threshold, 0.01);
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -24,7 +31,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
           observer.disconnect();
         }
       },
-      { threshold, rootMargin: '0px 0px -32px 0px' }
+      { threshold: effectiveThreshold, rootMargin: '0px 0px 40px 0px' }
     );
 
     observer.observe(node);

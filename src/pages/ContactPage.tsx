@@ -26,6 +26,7 @@ export function ContactPage({
         selectedServices={selectedServices}
         onToggleService={onToggleService}
         prefill={prefill}
+        headingAs="h1"
       />
 
       {/* Branches, Working Hours & Official Company Profile PDF */}
@@ -67,37 +68,56 @@ export function ContactPage({
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {COMPANY_INFO.branches.map((branch, idx) => (
-              <a
-                key={idx}
-                href={branch.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-[#C9A24D] hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A] transition-transform group-hover:scale-105">
+            {COMPANY_INFO.branches.map((branch, idx) =>
+              branch.mapUrl ? (
+                <a
+                  key={idx}
+                  href={branch.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all hover:border-[#C9A24D] hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A] transition-transform group-hover:scale-105">
+                        <MapPin className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <ExternalLink
+                        className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#D4AF37]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-4 text-base font-extrabold text-[#0B1117] transition-colors group-hover:text-[#967222]">
+                      {branch.label[lang]}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors group-hover:text-[#0B1117]">
+                      {branch.address[lang]}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#967222] transition-colors group-hover:text-[#D4AF37]">
+                    <span>{lang === 'ar' ? 'فتح الموقع على خرائط جوجل' : 'Open in Google Maps'}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </a>
+              ) : (
+                <div
+                  key={idx}
+                  className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
+                >
+                  <div>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1117] text-[#E8CA7A]">
                       <MapPin className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <ExternalLink
-                      className="h-4 w-4 text-slate-400 transition-colors group-hover:text-[#D4AF37]"
-                      aria-hidden="true"
-                    />
+                    <h3 className="mt-4 text-base font-extrabold text-[#0B1117]">
+                      {branch.label[lang]}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {branch.address[lang]}
+                    </p>
                   </div>
-                  <h3 className="mt-4 text-base font-extrabold text-[#0B1117] transition-colors group-hover:text-[#967222]">
-                    {branch.label[lang]}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors group-hover:text-[#0B1117]">
-                    {branch.address[lang]}
-                  </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#967222] transition-colors group-hover:text-[#D4AF37]">
-                  <span>{lang === 'ar' ? 'فتح الموقع على خرائط جوجل' : 'Open in Google Maps'}</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            ))}
+              )
+            )}
 
             {/* Direct Channels & Working Hours */}
             <div className="rounded-3xl border border-[#C9A24D]/30 bg-[#0B1117] p-6 text-white shadow-lg">
@@ -130,20 +150,20 @@ export function ContactPage({
                 ))}
                 <li className="flex items-start gap-2.5 pt-1 border-t border-white/10">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col items-start gap-1">
                     <a
                       href={`tel:${COMPANY_INFO.phoneHref}`}
                       dir="ltr"
-                      className="font-semibold text-white hover:text-[#E8CA7A] tabular-nums"
+                      className="inline-block font-semibold text-white hover:text-[#E8CA7A] tabular-nums"
                     >
                       {COMPANY_INFO.phoneDisplay}
                     </a>
                     <a
                       href={`tel:${COMPANY_INFO.landlineHref}`}
-                      dir="ltr"
-                      className="text-xs font-medium text-slate-300 hover:text-[#E8CA7A] tabular-nums"
+                      className="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#E8CA7A] tabular-nums"
                     >
-                      {COMPANY_INFO.landlineDisplay} ({lang === 'ar' ? 'هاتف أرضي' : 'Landline'})
+                      <span dir="ltr">{COMPANY_INFO.landlineDisplay}</span>
+                      <span>({lang === 'ar' ? 'هاتف أرضي' : 'Landline'})</span>
                     </a>
                   </div>
                 </li>

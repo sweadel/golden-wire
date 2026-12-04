@@ -132,7 +132,7 @@ export function Footer({
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col items-start gap-1">
                   <a
                     href={`tel:${COMPANY_INFO.phoneHref}`}
                     dir="ltr"
@@ -142,10 +142,10 @@ export function Footer({
                   </a>
                   <a
                     href={`tel:${COMPANY_INFO.landlineHref}`}
-                    dir="ltr"
-                    className="inline-block text-xs font-medium text-slate-300 transition-colors hover:text-[#E8CA7A] tabular-nums"
+                    className="inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-300 transition-colors hover:text-[#E8CA7A] tabular-nums"
                   >
-                    {COMPANY_INFO.landlineDisplay} ({lang === 'ar' ? 'أرضي' : 'Landline'})
+                    <span dir="ltr">{COMPANY_INFO.landlineDisplay}</span>
+                    <span>({lang === 'ar' ? 'أرضي' : 'Landline'})</span>
                   </a>
                 </div>
               </li>
@@ -173,23 +173,37 @@ export function Footer({
               </li>
               {COMPANY_INFO.branches.map((branch, idx) => (
                 <li key={idx}>
-                  <a
-                    href={branch.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-2.5 rounded-lg transition-colors hover:text-[#D4AF37]"
-                  >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37] transition-transform group-hover:scale-110" aria-hidden="true" />
-                    <div>
-                      <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E8CA7A] group-hover:text-[#D4AF37]">
-                        <span>{branch.label[lang]}</span>
-                        <ExternalLink className="h-3 w-3 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                  {branch.mapUrl ? (
+                    <a
+                      href={branch.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-2.5 rounded-lg transition-colors hover:text-[#D4AF37]"
+                    >
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37] transition-transform group-hover:scale-110" aria-hidden="true" />
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E8CA7A] group-hover:text-[#D4AF37]">
+                          <span>{branch.label[lang]}</span>
+                          <ExternalLink className="h-3 w-3 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                        </div>
+                        <div className="text-xs leading-relaxed text-slate-300 transition-colors group-hover:text-[#D4AF37]">
+                          {branch.address[lang]}
+                        </div>
                       </div>
-                      <div className="text-xs leading-relaxed text-slate-300 transition-colors group-hover:text-[#D4AF37]">
-                        {branch.address[lang]}
+                    </a>
+                  ) : (
+                    <div className="flex items-start gap-2.5 rounded-lg">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                      <div>
+                        <div className="text-xs font-bold text-[#E8CA7A]">
+                          {branch.label[lang]}
+                        </div>
+                        <div className="text-xs leading-relaxed text-slate-300">
+                          {branch.address[lang]}
+                        </div>
                       </div>
                     </div>
-                  </a>
+                  )}
                 </li>
               ))}
               <li className="flex items-start gap-2.5">
