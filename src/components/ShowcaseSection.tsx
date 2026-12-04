@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ExternalLink,
   X,
@@ -247,18 +248,19 @@ export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSecti
       </div>
 
       {/* Structured Case Study Lightbox Modal */}
-      {selectedItem && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="showcase-modal-title"
-          onClick={() => setSelectedItem(null)}
-        >
+      {selectedItem &&
+        createPortal(
           <div
-            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="showcase-modal-title"
+            onClick={() => setSelectedItem(null)}
           >
+            <div
+              className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
@@ -352,8 +354,9 @@ export function ShowcaseSection({ lang, onRequestSimilarProject }: ShowcaseSecti
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }
